@@ -1,5 +1,3 @@
-'use client';
-
 import { CheckCircle, Code, Database, ExternalLink, Server } from 'lucide-react';
 import certificates from '@/data/certificate.json';
 

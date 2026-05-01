@@ -1,11 +1,13 @@
-'use client';
-
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Hero() {
   return (
-  <section className="relative min-h-screen flex items-center justify-center bg-slate-950 overflow-hidden bg-grid scroll-mt-24">
+  <section
+      id="hero"
+      aria-labelledby="hero-heading"
+      className="relative min-h-screen flex items-center justify-center bg-slate-950 overflow-hidden bg-grid scroll-mt-24"
+    >
       <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-transparent to-slate-950" />
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden">
@@ -22,6 +24,7 @@ export default function Hero() {
         </div>
 
         <h1
+          id="hero-heading"
           className="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight px-4 sm:px-0 text-glow"
           style={{ animationDelay: '0.4s' }}
         >

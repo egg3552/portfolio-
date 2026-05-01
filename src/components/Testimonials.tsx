@@ -1,5 +1,3 @@
-'use client';
-
 import { Star } from 'lucide-react';
 
 interface Testimonial {
@@ -25,7 +23,11 @@ const testimonials: Testimonial[] = [
 
 export default function Testimonials() {
   return (
-  <section className="py-20 px-6 sm:px-8 bg-slate-900 scroll-mt-24">
+  <section
+      id="testimonials"
+      aria-label="Client testimonials"
+      className="py-20 px-6 sm:px-8 bg-slate-900 scroll-mt-24"
+    >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16 px-4 sm:px-0">
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">What Clients Say</h2>
