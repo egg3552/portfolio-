@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const SITE_URL = "https://egg3552.github.io/portfolio-/";
+const SITE_URL = "https://maportfolio.dev/";
 const SITE_NAME = "Matthew Alden Portfolio";
 const TITLE = "Matthew Alden | Full-Stack Web Developer";
 const DESCRIPTION =

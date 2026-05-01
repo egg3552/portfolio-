@@ -6,7 +6,7 @@ import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
-const SITE_URL = 'https://egg3552.github.io/portfolio-/';
+const SITE_URL = 'https://maportfolio.dev/';
 
 const personJsonLd = {
   '@context': 'https://schema.org',

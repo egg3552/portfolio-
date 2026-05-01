@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
-const SITE_URL = "https://egg3552.github.io/portfolio-/";
+const SITE_URL = "https://maportfolio.dev/";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
