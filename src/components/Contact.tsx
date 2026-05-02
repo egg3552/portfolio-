@@ -1,4 +1,4 @@
-import { Briefcase, Link as LinkIcon, Mail, MessageCircleMore } from 'lucide-react';
+import { Mail } from 'lucide-react';
 
 export default function Contact() {
   return (
@@ -22,43 +22,6 @@ export default function Contact() {
                 <p className="text-sm sm:text-base text-white font-medium">contact@yourdomain.com</p>
               </div>
             </a>
-          </div>
-
-          {/* Social Links */}
-          <div>
-            <h3 className="text-lg sm:text-lg font-bold text-white mb-4 text-center">Follow Me</h3>
-            <div className="flex gap-4 flex-wrap justify-center">
-              <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-12 h-12 flex items-center justify-center bg-slate-800 border border-slate-700 rounded-lg hover:bg-blue-600 hover:border-blue-500 transition-colors"
-                aria-label="GitHub"
-                title="GitHub"
-              >
-                <LinkIcon className="text-white" size={20} />
-              </a>
-              <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-12 h-12 flex items-center justify-center bg-slate-800 border border-slate-700 rounded-lg hover:bg-blue-600 hover:border-blue-500 transition-colors"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-              >
-                <Briefcase className="text-white" size={20} />
-              </a>
-              <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-12 h-12 flex items-center justify-center bg-slate-800 border border-slate-700 rounded-lg hover:bg-blue-600 hover:border-blue-500 transition-colors"
-                aria-label="X (formerly Twitter)"
-                title="X (formerly Twitter)"
-              >
-                <MessageCircleMore className="text-white" size={20} />
-              </a>
-            </div>
           </div>
 
           {/* Response Time */}
