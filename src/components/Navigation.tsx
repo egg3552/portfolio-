@@ -19,6 +19,7 @@ export default function Navigation() {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   const links = [
+    { href: '#delivery', label: 'Delivery' },
     { href: '#projects', label: 'Projects' },
     { href: '#about', label: 'About' },
     { href: '#contact', label: 'Contact' },
