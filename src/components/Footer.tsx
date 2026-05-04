@@ -4,17 +4,24 @@ export default function Footer() {
   return (
     <footer className="bg-slate-950 border-t border-slate-800 py-12 px-6 sm:px-8">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 mb-8">
           {/* Brand */}
-          <div className="col-span-2 sm:col-span-1">
+          <div className="sm:col-span-2 md:col-span-1">
             <h3 className="text-lg sm:text-xl font-bold text-white mb-4">Portfolio</h3>
-            <p className="text-sm text-slate-400">[Your portfolio description]</p>
+            <p className="text-sm text-slate-400">
+              Full-stack web developer building modern, responsive websites and applications.
+            </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-semibold text-white mb-4 text-sm sm:text-base">Quick Links</h4>
+            <h3 className="font-semibold text-white mb-4 text-sm sm:text-base">Quick Links</h3>
             <ul className="space-y-2 text-sm text-slate-400">
+              <li>
+                <a href="#delivery" className="hover:text-white transition-colors">
+                  Delivery
+                </a>
+              </li>
               <li>
                 <a href="#projects" className="hover:text-white transition-colors">
                   Projects
@@ -33,40 +40,13 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Services */}
-          <div>
-            <h4 className="font-semibold text-white mb-4 text-sm sm:text-base">Services</h4>
-            <ul className="space-y-2 text-sm text-slate-400">
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Full-Stack Development
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Custom Website Creation
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-white transition-colors">
-                  Frontend & Backend Services
-                </a>
-              </li>
-            </ul>
-          </div>
-
           {/* Contact */}
           <div>
-            <h4 className="font-semibold text-white mb-4 text-sm sm:text-base">Contact</h4>
+            <h3 className="font-semibold text-white mb-4 text-sm sm:text-base">Contact</h3>
             <ul className="space-y-2 text-sm text-slate-400">
               <li>
-                <a href="mailto:your-email@example.com" className="hover:text-white transition-colors">
-                  your-email@example.com
-                </a>
-              </li>
-              <li>
-                <a href="tel:+1234567890" className="hover:text-white transition-colors">
-                  [Your phone number]
+                <a href="mailto:matthewalden2@gmail.com" className="hover:text-white transition-colors">
+                  matthewalden2@gmail.com
                 </a>
               </li>
             </ul>
@@ -75,19 +55,9 @@ export default function Footer() {
 
         {/* Divider */}
         <div className="border-t border-slate-800 pt-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <p className="text-slate-400 text-xs sm:text-sm">
-              &copy; {currentYear} All rights reserved.
-            </p>
-            <div className="flex gap-6 text-xs sm:text-sm text-slate-400 flex-wrap justify-center sm:justify-end">
-              <a href="#" className="hover:text-white transition-colors">
-                Privacy Policy
-              </a>
-              <a href="#" className="hover:text-white transition-colors">
-                Terms of Service
-              </a>
-            </div>
-          </div>
+          <p className="text-slate-400 text-xs sm:text-sm text-center">
+            &copy; {currentYear} Matthew Alden. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
