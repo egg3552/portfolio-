@@ -13,13 +13,13 @@ export default function Contact() {
           <div>
             <h3 className="text-lg sm:text-xl font-bold text-white mb-6 text-center">Contact Information</h3>
             <a
-              href="mailto:contact@yourdomain.com"
+              href="mailto:matthewalden2@gmail.com"
               className="flex items-center gap-4 p-4 bg-slate-800/50 border border-slate-700 rounded-lg hover:border-blue-500/50 transition-colors"
             >
               <Mail size={24} className="text-blue-400 flex-shrink-0" />
               <div>
                 <p className="text-xs sm:text-sm text-slate-400">Email</p>
-                <p className="text-sm sm:text-base text-white font-medium">contact@yourdomain.com</p>
+                <p className="text-sm sm:text-base text-white font-medium">matthewalden2@gmail.com</p>
               </div>
             </a>
           </div>
