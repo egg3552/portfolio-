@@ -106,7 +106,7 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
+      className={`fixed top-0 w-full z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] ${
         isScrolled
           ? 'bg-slate-950/80 backdrop-blur-md border-slate-800'
           : 'bg-transparent border-transparent'
@@ -158,7 +158,7 @@ export default function Navigation() {
         <div
           ref={menuRef}
           id="mobile-menu"
-          className={`absolute top-full left-0 right-0 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 md:hidden transition-all duration-300 ease-in-out ${
+          className={`absolute top-full left-0 right-0 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto transition-all duration-300 ease-in-out ${
             isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
           }`}
         >

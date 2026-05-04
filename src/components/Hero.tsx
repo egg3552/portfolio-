@@ -6,13 +6,13 @@ export default function Hero() {
   <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative min-h-screen flex items-center justify-center bg-slate-950 overflow-hidden bg-grid scroll-mt-24"
+      className="relative min-h-[100dvh] flex items-center justify-center bg-slate-950 overflow-hidden bg-grid scroll-mt-24"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-transparent to-slate-950" />
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 -left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-[spin_20s_linear_infinite]"></div>
-        <div className="absolute -top-1/2 right-0 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-[spin_25s_linear_infinite_reverse]"></div>
+        <div className="absolute top-1/4 -left-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-blue-500/20 rounded-full blur-3xl animate-[spin_20s_linear_infinite]"></div>
+        <div className="absolute -top-1/2 right-0 w-72 h-72 sm:w-96 sm:h-96 bg-purple-500/20 rounded-full blur-3xl animate-[spin_25s_linear_infinite_reverse]"></div>
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 text-center fade-in-up">
@@ -25,7 +25,7 @@ export default function Hero() {
 
         <h1
           id="hero-heading"
-          className="text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight px-4 sm:px-0 text-glow"
+          className="text-4xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight px-4 sm:px-0 text-glow"
           style={{ animationDelay: '0.4s' }}
         >
           Full-Stack Web Developer

@@ -44,7 +44,7 @@ const websiteJsonLd = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-[100dvh] bg-slate-950">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -54,7 +54,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
       <Navigation />
-      <main id="main" className="pt-16">
+      <main id="main" className="pt-[calc(4rem+env(safe-area-inset-top))]">
         <Hero />
         <Delivery />
         <Projects />
