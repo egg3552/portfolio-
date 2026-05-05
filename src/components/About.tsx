@@ -48,7 +48,7 @@ export default function About() {
               </div>
             </div>
 
-            <div className="space-y-4">
+            <div id="qualifications" className="space-y-4 scroll-mt-24">
               {certificates.map((certificate) => (
                 <div key={certificate.id} className="bg-slate-900/50 border border-slate-800 rounded-xl overflow-hidden">
                   <div className="p-5 border-b border-slate-800 flex items-center justify-between gap-4">
