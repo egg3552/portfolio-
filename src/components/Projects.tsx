@@ -38,6 +38,14 @@ const projects: Project[] = [
   },
   {
     id: 4,
+    title: 'Accountancy Portfolio',
+    description: 'A professional portfolio site for accountancy services and client trust.',
+    image: '/projects/accountancy-portfolio.svg',
+    tags: ['Business Website', 'UI Design', 'Frontend'],
+    live: 'https://egg3552.github.io/accountancy-portfolio-piece/',
+  },
+  {
+    id: 4,
     title: 'Ashworth & Hale Solicitors',
     description: 'A professional site for a boutique London law firm, with partner-led services, fixed-fee pricing and clear plain-language guidance.',
     image: '/projects/ashworth-hale.svg',
