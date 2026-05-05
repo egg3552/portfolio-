@@ -1,0 +1,16 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" rx="48" fill="#0F172A"/>
+  <rect x="80" y="90" width="1040" height="620" rx="40" fill="#111827" stroke="#1E293B" stroke-width="4"/>
+  <circle cx="220" cy="220" r="90" fill="#F59E0B" opacity="0.12"/>
+  <circle cx="980" cy="210" r="70" fill="#38BDF8" opacity="0.14"/>
+  <path d="M340 280C340 225.771 383.771 182 438 182H762C816.229 182 860 225.771 860 280V460C860 514.229 816.229 558 762 558H438C383.771 558 340 514.229 340 460V280Z" fill="#1F2937" stroke="#334155" stroke-width="3"/>
+  <path d="M460 350C460 316.863 486.863 290 520 290H680C713.137 290 740 316.863 740 350V390C740 423.137 713.137 450 680 450H520C486.863 450 460 423.137 460 390V350Z" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <path d="M585 458C585 425.415 611.415 399 644 399H704C736.585 399 763 425.415 763 458V486C763 518.585 736.585 545 704 545H644C611.415 545 585 518.585 585 486V458Z" fill="#111827" stroke="#475569" stroke-width="2"/>
+  <path d="M505 330H695" stroke="#F8FAFC" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+  <path d="M505 380H635" stroke="#94A3B8" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+  <path d="M505 430H600" stroke="#94A3B8" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+  <path d="M430 620C430 582.444 460.444 552 498 552H702C739.556 552 770 582.444 770 620V640C770 677.556 739.556 708 702 708H498C460.444 708 430 677.556 430 640V620Z" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <path d="M490 635H710" stroke="#FBBF24" stroke-width="10" stroke-linecap="round"/>
+  <text x="140" y="680" fill="#F8FAFC" font-family="Inter, Arial, sans-serif" font-size="56" font-weight="700">Cafe Portfolio</text>
+  <text x="140" y="730" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="28">Warm, modern cafe web concept</text>
+</svg>

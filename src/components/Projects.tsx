@@ -45,12 +45,20 @@ const projects: Project[] = [
     live: 'https://egg3552.github.io/accountancy-portfolio-piece/',
   },
   {
-    id: 4,
+    id: 5,
     title: 'Ashworth & Hale Solicitors',
     description: 'A professional site for a boutique London law firm, with partner-led services, fixed-fee pricing and clear plain-language guidance.',
     image: '/projects/ashworth-hale.svg',
     tags: ['Professional Services', 'Web Design', 'Frontend'],
     live: 'https://egg3552.github.io/solicitor-portfolio-piece/',
+  },
+  {
+    id: 6,
+    title: 'Cafe Portfolio Piece',
+    description: 'A warm, welcoming cafe website concept highlighting menus, atmosphere, and seasonal specials.',
+    image: '/projects/cafe-portfolio.svg',
+    tags: ['Hospitality', 'Web Design', 'Frontend'],
+    live: 'https://egg3552.github.io/cafe-portfolio-piece/',
   },
   // Add your projects here in this format:
   // {
