@@ -36,6 +36,14 @@ const projects: Project[] = [
     tags: ['Landing Page', 'UI Design', 'Frontend'],
     live: 'https://egg3552.github.io/boardwalk-games/index.html',
   },
+  {
+    id: 4,
+    title: 'Ashworth & Hale Solicitors',
+    description: 'A professional site for a boutique London law firm, with partner-led services, fixed-fee pricing and clear plain-language guidance.',
+    image: '/projects/ashworth-hale.svg',
+    tags: ['Professional Services', 'Web Design', 'Frontend'],
+    live: 'https://egg3552.github.io/solicitor-portfolio-piece/',
+  },
   // Add your projects here in this format:
   // {
   //   id: 1,
