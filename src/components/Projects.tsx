@@ -29,14 +29,6 @@ const projects: Project[] = [
     live: 'https://egg3552.github.io/mentalhealth-project/#resources',
   },
   {
-    id: 3,
-    title: 'Boardwalk Games',
-    description: 'A playful landing page for Boardwalk Games with a focus on community and fun.',
-    image: '/projects/boardwalk-games.svg',
-    tags: ['Landing Page', 'UI Design', 'Frontend'],
-    live: 'https://egg3552.github.io/boardwalk-games/index.html',
-  },
-  {
     id: 4,
     title: 'Accountancy Portfolio',
     description: 'A professional portfolio site for accountancy services and client trust.',
@@ -89,11 +81,11 @@ export default function Projects() {
             <p className="text-slate-500">Edit <code className="bg-slate-800 px-2 py-1 rounded">src/components/Projects.tsx</code> to add your projects.</p>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="flex flex-wrap justify-center gap-8">
             {projects.map((project, index) => (
               <div
                 key={project.id}
-                className="group relative bg-slate-800/50 border border-slate-800 rounded-xl overflow-hidden hover:border-blue-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/10 transform hover:-translate-y-2"
+                className="group relative w-full md:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-slate-800/50 border border-slate-800 rounded-xl overflow-hidden hover:border-blue-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/10 transform hover:-translate-y-2"
                 style={{ animation: `fadeInUp 0.5s ease-out ${index * 0.1}s forwards`, opacity: 0 }}
               >
                 {/* Image */}
