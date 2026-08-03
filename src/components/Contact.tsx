@@ -2,7 +2,7 @@ import { ArrowUpRight, Mail } from 'lucide-react';
 
 export default function Contact() {
   return (
-    <section id="contact" className="scroll-mt-24 border-y border-line bg-paper-deep px-6 py-24 sm:px-8 lg:px-12 lg:py-32">
+    <section id="contact" className="page-gutter scroll-mt-24 border-y border-line bg-paper-deep py-20 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
@@ -23,7 +23,7 @@ export default function Contact() {
             >
               <span className="flex min-w-0 items-center gap-4">
                 <Mail size={21} className="shrink-0 text-accent" aria-hidden="true" />
-                <span className="truncate text-base font-semibold sm:text-xl">matthewalden2@gmail.com</span>
+                <span className="truncate text-sm font-semibold min-[380px]:text-base sm:text-xl">matthewalden2@gmail.com</span>
               </span>
               <ArrowUpRight className="shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
             </a>

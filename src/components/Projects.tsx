@@ -14,7 +14,7 @@ const projects: Project[] = [
     id: 1,
     title: 'Sounds Good Official',
     description: 'A SaaS product I co-founded and built from scratch, spanning product strategy, UX, full-stack development, deployment, and ongoing iteration.',
-    tags: ['SaaS', 'Co-Founder', 'Full-Stack Product'],
+    tags: ['Full Web App', 'Co-Founder', 'Full-Stack Product'],
     live: 'https://www.soundsgoodofficial.co.uk/',
   },
   {
@@ -49,9 +49,9 @@ const projects: Project[] = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="scroll-mt-24 bg-paper px-6 py-24 sm:px-8 lg:px-12 lg:py-32">
+    <section id="projects" className="page-gutter scroll-mt-24 bg-paper py-20 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl">
-        <header className="grid gap-8 border-b border-line pb-12 lg:grid-cols-12 lg:gap-10">
+        <header className="grid gap-8 border-b border-line pb-10 sm:pb-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <p className="section-label text-accent">Selected work</p>
           </div>
@@ -65,10 +65,10 @@ export default function Projects() {
           </div>
         </header>
 
-        <div className="grid gap-x-8 gap-y-16 pt-14 lg:grid-cols-2 lg:gap-y-24">
+        <div className="grid gap-x-8 gap-y-14 pt-10 sm:gap-y-16 sm:pt-14 xl:grid-cols-2 xl:gap-y-24">
           {projects.map((project, index) => {
             const preview = (
-              <div className="flex aspect-[3/2] flex-col justify-between border border-line bg-paper-deep p-6 transition-colors duration-300 group-hover:bg-[#e1dccf] sm:p-8">
+              <div className="flex min-h-[19rem] flex-col justify-between border border-line bg-paper-deep p-6 transition-colors duration-300 group-hover:bg-[#e1dccf] sm:aspect-[16/9] sm:min-h-0 sm:p-8 xl:aspect-[3/2]">
                 <div className="flex items-center justify-between">
                   <span className="section-label text-muted">Project {String(index + 1).padStart(2, '0')}</span>
                   {project.live && (
@@ -81,7 +81,7 @@ export default function Projects() {
                   <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-accent">
                     {project.tags.join(' · ')}
                   </p>
-                  <h3 className="max-w-xl text-3xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-4xl lg:text-5xl">
+                  <h3 className="max-w-xl text-3xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-4xl xl:text-5xl">
                     {project.title}
                   </h3>
                 </div>
@@ -113,7 +113,7 @@ export default function Projects() {
                         href={project.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+                        className="inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                       >
                         Visit live project
                         <ArrowUpRight size={15} aria-hidden="true" />
@@ -124,7 +124,7 @@ export default function Projects() {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+                        className="inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                       >
                         Code
                         <Code size={15} aria-hidden="true" />

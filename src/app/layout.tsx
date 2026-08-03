@@ -3,10 +3,10 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const SITE_URL = "https://maportfolio.dev/";
-const SITE_NAME = "Matthew Alden | Bespoke Web Development";
-const TITLE = "Matthew Alden | Bespoke Web Development";
+const SITE_NAME = "M.A. Studio";
+const TITLE = "M.A. Studio | Bespoke Websites, Web Apps & Tailored SEO";
 const DESCRIPTION =
-  "Founder-led bespoke websites with tailored SEO, full-stack delivery and practical product thinking earned by co-founding SoundsGood.";
+  "Founder-led studio building bespoke brochure websites, full web applications, and tailored SEO for each product.";
 
 const interSans = Inter({
   variable: "--font-inter-sans",
@@ -24,19 +24,24 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
-    template: "%s | Matthew Alden",
+    template: "%s | M.A. Studio",
   },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
   authors: [{ name: "Matthew Alden" }],
   creator: "Matthew Alden",
-  publisher: "Matthew Alden",
+  publisher: "M.A. Studio",
   category: "technology",
   keywords: [
     "Matthew Alden",
+    "M.A. Studio",
+    "MA Studio",
     "Full-stack developer",
     "Web developer",
     "Bespoke websites",
+    "Brochure websites",
+    "Full web apps",
+    "Web application development",
     "SaaS co-founder",
     "Founder-led web development",
     "Tailored SEO",
@@ -78,10 +83,10 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: "/og.png",
+        url: "/og-ma-studio.png",
         width: 1200,
         height: 630,
-        alt: "Matthew Alden | Bespoke Web Development",
+        alt: "M.A. Studio | Bespoke Websites, Web Apps & Tailored SEO",
       },
     ],
   },
@@ -89,7 +94,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og.png"],
+    images: ["/og-ma-studio.png"],
   },
 };
 

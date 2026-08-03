@@ -18,14 +18,14 @@ const credentials = [
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-24 border-t border-line bg-paper-light px-6 py-24 sm:px-8 lg:px-12 lg:py-32">
+    <section id="about" className="page-gutter scroll-mt-24 border-t border-line bg-paper-light py-20 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <p className="section-label text-accent">Profile &amp; expertise</p>
-            <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-ink sm:text-5xl">About Me</h2>
+            <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-ink sm:text-5xl">Meet the founder</h2>
             <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">
-              A snapshot of my skills, experience, and what drives me as a developer.
+              M.A. Studio is founder-led, so you work directly with the person designing and building your product.
             </p>
           </div>
 
@@ -33,7 +33,7 @@ export default function About() {
             <div className="grid gap-12 xl:grid-cols-[1.25fr_0.75fr]">
               <div>
                 <p className="text-xl leading-relaxed tracking-[-0.015em] text-ink sm:text-2xl">
-                  I am a full-stack developer and co-founder of SoundsGood, a SaaS product I built from scratch. That experience spans product thinking, user experience, application architecture, deployment, and ongoing iteration.
+                  I’m Matthew Alden, founder of M.A. Studio and co-founder of SoundsGood, a SaaS product I built from scratch. That experience spans product thinking, user experience, application architecture, deployment, and ongoing iteration.
                 </p>
                 <p className="mt-7 text-base leading-7 text-muted">
                   Trained and certified by the Code Institute, I build complete web applications from the ground up — from the user interface through server-side logic and database management. I focus on clean code, maintainable systems, and useful customer experiences.
@@ -62,7 +62,7 @@ export default function About() {
               </div>
             </div>
 
-            <div id="qualifications" className="mt-20 scroll-mt-24">
+            <div id="qualifications" className="mt-16 scroll-mt-24 sm:mt-20">
               <div className="mb-6 flex items-end justify-between gap-4 border-b border-ink pb-4">
                 <div>
                   <p className="section-label text-accent">Qualifications</p>
@@ -97,7 +97,7 @@ export default function About() {
                       href={certificate.id}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-5 inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+                      className="mt-5 inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                     >
                       View credential
                       <ExternalLink size={15} aria-hidden="true" />

@@ -13,7 +13,7 @@ const config: Config = {
         'paper-light': '#FAF8F2',
         'paper-deep': '#E8E3D7',
         ink: '#1C1C19',
-        muted: '#68665F',
+        muted: '#65635C',
         line: '#D2CDC1',
         accent: '#2447C6',
       },

@@ -1,5 +1,7 @@
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
+import Services from '@/components/Services';
+import Pricing from '@/components/Pricing';
 import Delivery from '@/components/Delivery';
 import Projects from '@/components/Projects';
 import About from '@/components/About';
@@ -15,7 +17,7 @@ const personJsonLd = {
   url: SITE_URL,
   jobTitle: 'Full-Stack Developer and SaaS Co-Founder',
   description:
-    'Founder-led bespoke web development with tailored SEO and full-stack product experience earned by co-founding SoundsGood.',
+    'Founder of M.A. Studio, delivering bespoke brochure websites, full web applications, and product-specific SEO.',
   knowsAbout: [
     'Full-Stack Development',
     'SaaS Product Development',
@@ -35,13 +37,29 @@ const personJsonLd = {
   },
 };
 
+const studioJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'M.A. Studio',
+  url: SITE_URL,
+  founder: { '@type': 'Person', name: 'Matthew Alden' },
+  description:
+    'Founder-led studio building bespoke brochure websites, full web applications, and tailored SEO for each product.',
+  knowsAbout: [
+    'Brochure Website Development',
+    'Full-Stack Web Applications',
+    'Tailored SEO',
+    'Product Design',
+  ],
+};
+
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Matthew Alden | Bespoke Web Development',
+  name: 'M.A. Studio | Bespoke Websites, Web Apps & Tailored SEO',
   url: SITE_URL,
   inLanguage: 'en-GB',
-  author: { '@type': 'Person', name: 'Matthew Alden' },
+  publisher: { '@type': 'Organization', name: 'M.A. Studio' },
 };
 
 export default function Home() {
@@ -53,11 +71,17 @@ export default function Home() {
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(studioJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
       <Navigation />
       <main id="main">
         <Hero />
+        <Services />
+        <Pricing />
         <Delivery />
         <Projects />
         <About />
