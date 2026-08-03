@@ -328,7 +328,7 @@ export default function Pricing() {
 
         <div className="grid gap-10 bg-ink px-6 py-10 text-paper-light sm:px-8 sm:py-12 lg:grid-cols-12 lg:px-12">
           <div className="lg:col-span-5">
-            <p className="section-label text-[#8aa0ff]">Built for ownership</p>
+            <p className="section-label text-accent-light">Built for ownership</p>
             <h3 className="mt-4 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
               Your product. Your code. Your choice of host.
             </h3>
@@ -337,7 +337,7 @@ export default function Pricing() {
             <ul className="grid gap-x-8 sm:grid-cols-2">
               {promises.map((promise) => (
                 <li key={promise} className="flex gap-3 border-b border-paper/20 py-4 text-sm leading-6 text-paper/80">
-                  <Check size={17} className="mt-1 shrink-0 text-[#8aa0ff]" aria-hidden="true" />
+                  <Check size={17} className="mt-1 shrink-0 text-accent-light" aria-hidden="true" />
                   {promise}
                 </li>
               ))}

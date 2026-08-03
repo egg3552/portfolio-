@@ -15,7 +15,8 @@ const config: Config = {
         ink: '#1C1C19',
         muted: '#65635C',
         line: '#D2CDC1',
-        accent: '#2447C6',
+        accent: '#166534',
+        'accent-light': '#86C99D',
       },
       fontFamily: {
         sans: ['var(--font-inter-sans)', 'Arial', 'sans-serif'],

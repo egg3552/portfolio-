@@ -14,7 +14,7 @@ export default function BrandMark({ inverse = false }: BrandMarkProps) {
         M.A.
       </span>
       <span className="text-base font-semibold tracking-[-0.03em] sm:text-lg">
-        Studio<span className={inverse ? 'text-[#8aa0ff]' : 'text-accent'}>.</span>
+        Studio<span className={inverse ? 'text-accent-light' : 'text-accent'}>.</span>
       </span>
     </span>
   );
