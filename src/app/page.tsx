@@ -56,7 +56,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
       <Navigation />
-      <main id="main" className="pt-[calc(4rem+env(safe-area-inset-top))]">
+      <main id="main">
         <Hero />
         <Delivery />
         <Projects />

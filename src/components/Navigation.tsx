@@ -107,9 +107,9 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 z-50 w-full border-b pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] transition-[background-color,border-color,backdrop-filter] duration-300 ${
+      className={`sticky top-0 z-50 isolate w-full border-b pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] transition-[background-color,border-color,backdrop-filter] duration-300 ${
         isScrolled
-          ? 'border-line bg-paper/95 backdrop-blur-md'
+          ? 'border-line bg-paper md:bg-paper/95 md:backdrop-blur-md'
           : 'bg-transparent border-transparent'
       }`}
     >
@@ -159,7 +159,7 @@ export default function Navigation() {
         <div
           ref={menuRef}
           id="mobile-menu"
-          className={`absolute left-0 right-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-paper/98 backdrop-blur-md transition-all duration-200 ease-out md:hidden ${
+          className={`absolute left-0 right-0 top-full max-h-[calc(100dvh_-_4rem_-_env(safe-area-inset-top))] overflow-y-auto border-b border-line bg-paper transition-all duration-200 ease-out md:hidden ${
             isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
           }`}
         >
