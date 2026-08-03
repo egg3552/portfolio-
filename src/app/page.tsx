@@ -13,11 +13,13 @@ const personJsonLd = {
   '@type': 'Person',
   name: 'Matthew Alden',
   url: SITE_URL,
-  jobTitle: 'Full-Stack Web Developer',
+  jobTitle: 'Full-Stack Developer and SaaS Co-Founder',
   description:
-    'Full-stack web developer building modern, responsive websites and web applications. Code Institute certified.',
+    'Founder-led bespoke web development with tailored SEO and full-stack product experience earned by co-founding SoundsGood.',
   knowsAbout: [
     'Full-Stack Development',
+    'SaaS Product Development',
+    'Tailored SEO',
     'React',
     'Next.js',
     'TypeScript',
@@ -36,7 +38,7 @@ const personJsonLd = {
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Matthew Alden Portfolio',
+  name: 'Matthew Alden | Bespoke Web Development',
   url: SITE_URL,
   inLanguage: 'en-GB',
   author: { '@type': 'Person', name: 'Matthew Alden' },
@@ -44,7 +46,7 @@ const websiteJsonLd = {
 
 export default function Home() {
   return (
-    <div className="min-h-[100dvh] bg-slate-950">
+    <div className="min-h-[100dvh] bg-paper text-ink">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

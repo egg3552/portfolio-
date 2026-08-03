@@ -3,10 +3,10 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const SITE_URL = "https://maportfolio.dev/";
-const SITE_NAME = "Matthew Alden Portfolio";
-const TITLE = "Matthew Alden | Full-Stack Web Developer";
+const SITE_NAME = "Matthew Alden | Bespoke Web Development";
+const TITLE = "Matthew Alden | Bespoke Web Development";
 const DESCRIPTION =
-  "Full-stack web developer building modern, responsive websites and web applications with React, Next.js, Python and Django. Code Institute certified.";
+  "Founder-led bespoke websites with tailored SEO, full-stack delivery and practical product thinking earned by co-founding SoundsGood.";
 
 const interSans = Inter({
   variable: "--font-inter-sans",
@@ -36,6 +36,10 @@ export const metadata: Metadata = {
     "Matthew Alden",
     "Full-stack developer",
     "Web developer",
+    "Bespoke websites",
+    "SaaS co-founder",
+    "Founder-led web development",
+    "Tailored SEO",
     "Portfolio",
     "React developer",
     "Next.js developer",
@@ -72,17 +76,26 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     siteName: SITE_NAME,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Matthew Alden | Bespoke Web Development",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
+    images: ["/og.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#020617",
-  colorScheme: "dark",
+  themeColor: "#F3F0E7",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -98,7 +111,7 @@ export default function RootLayout({
       lang="en"
   className={`${interSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-[100dvh] flex flex-col">{children}</body>
+      <body className="min-h-[100dvh] flex flex-col font-sans">{children}</body>
     </html>
   );
 }

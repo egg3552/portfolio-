@@ -8,15 +8,19 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-      },
       colors: {
-        'brand-primary': '#3b82f6',
-        'brand-secondary': '#8b5cf6',
-      }
+        paper: '#F3F0E7',
+        'paper-light': '#FAF8F2',
+        'paper-deep': '#E8E3D7',
+        ink: '#1C1C19',
+        muted: '#68665F',
+        line: '#D2CDC1',
+        accent: '#2447C6',
+      },
+      fontFamily: {
+        sans: ['var(--font-inter-sans)', 'Arial', 'sans-serif'],
+        mono: ['var(--font-jetbrains-mono)', 'monospace'],
+      },
     },
   },
   plugins: [],

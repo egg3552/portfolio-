@@ -107,21 +107,21 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] ${
+      className={`fixed top-0 z-50 w-full border-b pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] transition-[background-color,border-color,backdrop-filter] duration-300 ${
         isScrolled
-          ? 'bg-slate-950/80 backdrop-blur-md border-slate-800'
+          ? 'border-line bg-paper/95 backdrop-blur-md'
           : 'bg-transparent border-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8 lg:px-12">
         <Link
           href="/"
-          className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent transition-transform hover:scale-105 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500"
+          className="text-base font-semibold tracking-[-0.025em] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-lg"
         >
-          Portfolio
+          Matthew Alden<span className="text-accent">.</span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden items-center gap-7 md:flex">
           {links.map((link) => {
             const isActive = activeSection === link.href;
             return (
@@ -129,8 +129,8 @@ export default function Navigation() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'true' : undefined}
-                className={`transition-colors font-medium relative after:content-[''] after:absolute after:left-0 after:bottom-[-4px] after:h-[2px] after:bg-blue-500 after:transition-all after:duration-300 hover:text-white hover:after:w-full focus-visible:outline-none focus-visible:text-white focus-visible:after:w-full ${
-                  isActive ? 'text-white after:w-full' : 'text-slate-300 after:w-0'
+                className={`relative text-sm font-medium transition-colors after:absolute after:bottom-[-7px] after:left-0 after:h-px after:bg-accent after:transition-all after:duration-200 hover:text-ink hover:after:w-full focus-visible:outline-none focus-visible:text-ink focus-visible:after:w-full ${
+                  isActive ? 'text-ink after:w-full' : 'text-muted after:w-0'
                 }`}
               >
                 {link.label}
@@ -139,16 +139,16 @@ export default function Navigation() {
           })}
           <a
             href="#contact"
-            className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-all duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+            className="border border-ink bg-ink px-5 py-2.5 text-sm font-semibold text-paper-light transition-colors hover:bg-accent hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
           >
-            Hire Me
+            Start a project
           </a>
         </div>
 
         <button
           ref={toggleButtonRef}
           onClick={toggleMenu}
-          className="md:hidden text-white p-2 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+          className="p-2 text-ink transition-colors hover:bg-paper-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
           aria-label="Toggle menu"
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
@@ -159,11 +159,11 @@ export default function Navigation() {
         <div
           ref={menuRef}
           id="mobile-menu"
-          className={`absolute top-full left-0 right-0 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto transition-all duration-300 ease-in-out ${
+          className={`absolute left-0 right-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-paper/98 backdrop-blur-md transition-all duration-200 ease-out md:hidden ${
             isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
           }`}
         >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-1">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-5 sm:px-8">
             {links.map((link) => {
               const isActive = activeSection === link.href;
               return (
@@ -171,8 +171,8 @@ export default function Navigation() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`transition-colors font-medium block text-base py-3 rounded-md hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
-                    isActive ? 'text-white' : 'text-slate-300'
+                  className={`block border-b border-line py-3 text-base font-medium transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    isActive ? 'text-ink' : 'text-muted'
                   }`}
                   onClick={closeMenu}
                 >
@@ -182,10 +182,10 @@ export default function Navigation() {
             })}
             <a
               href="#contact"
-              className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors inline-block w-fit text-base mt-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+              className="mt-4 inline-block w-fit border border-ink bg-ink px-6 py-3 text-base font-semibold text-paper-light transition-colors hover:border-accent hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               onClick={closeMenu}
             >
-              Hire Me
+              Start a project
             </a>
           </div>
         </div>

@@ -1,11 +1,9 @@
-import { Code, ExternalLink } from 'lucide-react';
-import Image from 'next/image';
+import { ArrowUpRight, Code } from 'lucide-react';
 
 interface Project {
   id: number;
   title: string;
   description: string;
-  image: string;
   tags: string[];
   live?: string;
   github?: string;
@@ -15,16 +13,14 @@ const projects: Project[] = [
   {
     id: 1,
     title: 'Sounds Good Official',
-    description: 'Official website for Sounds Good, showcasing the brand and latest updates.',
-    image: '/projects/soundsgood.svg',
-    tags: ['Web Design', 'UI/UX', 'Frontend'],
+    description: 'A SaaS product I co-founded and built from scratch, spanning product strategy, UX, full-stack development, deployment, and ongoing iteration.',
+    tags: ['SaaS', 'Co-Founder', 'Full-Stack Product'],
     live: 'https://www.soundsgoodofficial.co.uk/',
   },
   {
     id: 2,
     title: 'Mental Health Project',
     description: 'A mental health awareness site with resources and guidance for wellbeing.',
-    image: '/projects/mentalhealth.svg',
     tags: ['Accessibility', 'Content Strategy', 'Frontend'],
     live: 'https://egg3552.github.io/mentalhealth-project/#resources',
   },
@@ -32,7 +28,6 @@ const projects: Project[] = [
     id: 4,
     title: 'Accountancy Portfolio',
     description: 'A professional portfolio site for accountancy services and client trust.',
-    image: '/projects/accountancy-portfolio.svg',
     tags: ['Business Website', 'UI Design', 'Frontend'],
     live: 'https://egg3552.github.io/accountancy-portfolio-piece/',
   },
@@ -40,7 +35,6 @@ const projects: Project[] = [
     id: 5,
     title: 'Ashworth & Hale Solicitors',
     description: 'A professional site for a boutique London law firm, with partner-led services, fixed-fee pricing and clear plain-language guidance.',
-    image: '/projects/ashworth-hale.svg',
     tags: ['Professional Services', 'Web Design', 'Frontend'],
     live: 'https://egg3552.github.io/solicitor-portfolio-piece/',
   },
@@ -48,86 +42,81 @@ const projects: Project[] = [
     id: 6,
     title: 'Cafe Portfolio Piece',
     description: 'A warm, welcoming cafe website concept highlighting menus, atmosphere, and seasonal specials.',
-    image: '/projects/cafe-portfolio.svg',
     tags: ['Hospitality', 'Web Design', 'Frontend'],
     live: 'https://egg3552.github.io/cafe-portfolio-piece/',
   },
-  // Add your projects here in this format:
-  // {
-  //   id: 1,
-  //   title: 'Project Name',
-  //   description: 'Project description',
-  //   image: 'https://images.unsplash.com/...',
-  //   tags: ['Tag1', 'Tag2'],
-  //   live: 'https://example.com',
-  //   github: 'https://github.com/...',
-  // },
 ];
 
 export default function Projects() {
   return (
-  <section id="projects" className="py-20 px-6 sm:px-8 bg-slate-900 scroll-mt-24">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16 px-4 sm:px-0">
-          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4 text-glow">Featured Projects</h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-            A selection of my work, showcasing my skills in creating modern web experiences.
-          </p>
-        </div>
-
-        {projects.length === 0 ? (
-          <div className="text-center py-16 px-4 bg-slate-950/50 border border-slate-800 rounded-xl">
-            <p className="text-slate-400 text-lg mb-4">No projects added yet. Stay tuned!</p>
-            <p className="text-slate-500">Edit <code className="bg-slate-800 px-2 py-1 rounded">src/components/Projects.tsx</code> to add your projects.</p>
+    <section id="projects" className="scroll-mt-24 bg-paper px-6 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <header className="grid gap-8 border-b border-line pb-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
+            <p className="section-label text-accent">Selected work</p>
           </div>
-        ) : (
-          <div className="flex flex-wrap justify-center gap-8">
-            {projects.map((project, index) => (
-              <div
-                key={project.id}
-                className="group relative w-full md:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] bg-slate-800/50 border border-slate-800 rounded-xl overflow-hidden hover:border-blue-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-blue-500/10 transform hover:-translate-y-2"
-                style={{ animation: `fadeInUp 0.5s ease-out ${index * 0.1}s forwards`, opacity: 0 }}
-              >
-                {/* Image */}
-                <div className="relative h-48 overflow-hidden">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
+          <div className="lg:col-span-8">
+            <h2 className="text-4xl font-semibold tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
+              Featured Projects
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+              Working products and focused portfolio pieces, each linked directly to the live experience.
+            </p>
+          </div>
+        </header>
+
+        <div className="grid gap-x-8 gap-y-16 pt-14 lg:grid-cols-2 lg:gap-y-24">
+          {projects.map((project, index) => {
+            const preview = (
+              <div className="flex aspect-[3/2] flex-col justify-between border border-line bg-paper-deep p-6 transition-colors duration-300 group-hover:bg-[#e1dccf] sm:p-8">
+                <div className="flex items-center justify-between">
+                  <span className="section-label text-muted">Project {String(index + 1).padStart(2, '0')}</span>
+                  {project.live && (
+                    <span className="flex h-10 w-10 items-center justify-center border border-ink text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                      <ArrowUpRight size={19} aria-hidden="true" />
+                    </span>
+                  )}
                 </div>
+                <div>
+                  <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-accent">
+                    {project.tags.join(' · ')}
+                  </p>
+                  <h3 className="max-w-xl text-3xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-4xl lg:text-5xl">
+                    {project.title}
+                  </h3>
+                </div>
+              </div>
+            );
 
-                {/* Content */}
-                <div className="p-6 relative">
-                  <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
-                  <p className="text-slate-300 text-sm mb-4 line-clamp-3">{project.description}</p>
+            return (
+              <article key={project.id} className="group">
+                {project.live ? (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    aria-label={`View ${project.title} live`}
+                  >
+                    {preview}
+                  </a>
+                ) : (
+                  preview
+                )}
 
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-block px-3 py-1 bg-slate-700 border border-slate-600 text-slate-300 text-xs rounded-full"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                <div className="mt-5 border-t border-line pt-5">
+                  <p className="max-w-xl text-sm leading-6 text-muted">{project.description}</p>
 
-                  {/* Links */}
-                  <div className="flex gap-3">
+                  <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
                     {project.live && (
                       <a
                         href={project.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors"
+                        className="inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                       >
-                        <ExternalLink size={16} />
-                        Live Demo
+                        Visit live project
+                        <ArrowUpRight size={15} aria-hidden="true" />
                       </a>
                     )}
                     {project.github && (
@@ -135,18 +124,18 @@ export default function Projects() {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-slate-700 hover:bg-slate-600 text-white text-sm font-medium rounded-lg transition-colors"
+                        className="inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                       >
-                        <Code size={16} />
                         Code
+                        <Code size={15} aria-hidden="true" />
                       </a>
                     )}
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

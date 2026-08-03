@@ -1,33 +1,37 @@
-import { Mail } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 
 export default function Contact() {
   return (
-  <section id="contact" className="py-20 px-6 sm:px-8 bg-slate-900 scroll-mt-24">
-      <div className="max-w-2xl mx-auto">
-        <div className="text-center mb-12 px-4 sm:px-0">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">Get in Touch</h2>
-        </div>
-
-        <div className="space-y-6 md:space-y-8">
-          <div>
-            <h3 className="text-lg sm:text-xl font-bold text-white mb-6 text-center">Contact Information</h3>
-            <a
-              href="mailto:matthewalden2@gmail.com"
-              className="flex items-center gap-4 p-4 bg-slate-800/50 border border-slate-700 rounded-lg hover:border-blue-500/50 transition-colors"
-            >
-              <Mail size={24} className="text-blue-400 flex-shrink-0" />
-              <div>
-                <p className="text-xs sm:text-sm text-slate-400">Email</p>
-                <p className="text-sm sm:text-base text-white font-medium">matthewalden2@gmail.com</p>
-              </div>
-            </a>
+    <section id="contact" className="scroll-mt-24 border-y border-line bg-paper-deep px-6 py-24 sm:px-8 lg:px-12 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
+            <p className="section-label text-accent">Contact</p>
+            <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">
+              Have a project in mind? Send the details and I’ll get back to you promptly.
+            </p>
           </div>
 
-          {/* Response Time */}
-          <div className="p-4 bg-blue-500/10 border border-blue-500/30 rounded-lg">
-            <p className="text-blue-300 text-sm sm:text-base text-center">
-              <span className="font-semibold">Response Time:</span> Under an hour
-            </p>
+          <div className="lg:col-span-8">
+            <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.05em] text-ink sm:text-5xl lg:text-7xl">
+              Let’s build something clear, useful, and made to last.
+            </h2>
+
+            <a
+              href="mailto:matthewalden2@gmail.com"
+              className="group mt-12 flex items-center justify-between gap-5 border-y border-ink py-5 text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              <span className="flex min-w-0 items-center gap-4">
+                <Mail size={21} className="shrink-0 text-accent" aria-hidden="true" />
+                <span className="truncate text-base font-semibold sm:text-xl">matthewalden2@gmail.com</span>
+              </span>
+              <ArrowUpRight className="shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+            </a>
+
+            <div className="mt-5 flex items-center gap-3 text-sm text-muted">
+              <span className="h-2 w-2 bg-accent" aria-hidden="true" />
+              <span><strong className="font-semibold text-ink">Typical response:</strong> Within one business hour</span>
+            </div>
           </div>
         </div>
       </div>

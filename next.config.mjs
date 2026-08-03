@@ -21,6 +21,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "**.pixabay.com",
       },
+      {
+        protocol: "https",
+        hostname: "pdf.ms.credential.net",
+      },
     ],
   },
 };
