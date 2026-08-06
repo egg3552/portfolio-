@@ -1,0 +1,233 @@
+import type { Metadata } from 'next';
+import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import Footer from '@/components/Footer';
+import Navigation from '@/components/Navigation';
+import { getProject, projects } from '@/data/projects';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+
+  if (!project) {
+    return {};
+  }
+
+  const title = `${project.title} case study`;
+
+  return {
+    title,
+    description: project.summary,
+    alternates: { canonical: `/work/${project.slug}/` },
+    openGraph: {
+      type: 'article',
+      title,
+      description: project.summary,
+      url: `/work/${project.slug}/`,
+      images: [{ url: project.desktopImage, alt: `${project.title} desktop interface` }],
+    },
+  };
+}
+
+export default async function ProjectCaseStudy({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = getProject(slug);
+
+  if (!project) {
+    notFound();
+  }
+
+  const position = projects.findIndex((item) => item.slug === project.slug) + 1;
+
+  return (
+    <div className="min-h-[100dvh] bg-paper text-ink">
+      <Navigation />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <article>
+          <header className="page-gutter border-b border-line pb-16 pt-14 sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-24">
+            <div className="mx-auto max-w-7xl">
+              <Link
+                href="/#projects"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+              >
+                <ArrowLeft size={16} aria-hidden="true" />
+                Back to projects
+              </Link>
+
+              <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
+                <div className="lg:col-span-4">
+                  <p className="section-label text-accent">Case study {String(position).padStart(2, '0')}</p>
+                  <p className="section-label mt-4 text-muted">{project.contextLabel}</p>
+                </div>
+                <div className="lg:col-span-8">
+                  <h1 className="max-w-5xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-ink sm:text-6xl lg:text-8xl">
+                    {project.title}
+                  </h1>
+                  <p className="mt-7 max-w-3xl text-lg leading-8 text-muted sm:text-xl">
+                    {project.summary}
+                  </p>
+                  <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-12 items-center gap-2 border border-ink bg-ink px-5 text-sm font-semibold text-paper-light transition-colors hover:border-accent hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+                      aria-label={`Visit ${project.title} live (opens in a new tab)`}
+                    >
+                      Visit live product
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                    <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
+                      {project.tags.join(' · ')}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <section aria-labelledby="project-context" className="page-gutter py-16 sm:py-20 lg:py-24">
+            <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-4">
+                <p className="section-label text-accent">The brief</p>
+                <h2 id="project-context" className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
+                  Context, role and commercial problem
+                </h2>
+              </div>
+              <dl className="grid gap-10 lg:col-span-8 sm:grid-cols-2">
+                <div className="border-t border-ink pt-4">
+                  <dt className="section-label text-muted">Context</dt>
+                  <dd className="mt-4 text-base leading-7 text-ink">{project.context}</dd>
+                </div>
+                <div className="border-t border-ink pt-4">
+                  <dt className="section-label text-muted">My role</dt>
+                  <dd className="mt-4 text-base leading-7 text-ink">{project.role}</dd>
+                </div>
+                <div className="border-t border-line pt-4 sm:col-span-2">
+                  <dt className="section-label text-muted">Problem</dt>
+                  <dd className="mt-4 max-w-3xl text-xl leading-8 tracking-[-0.015em] text-ink sm:text-2xl">
+                    {project.problem}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section aria-labelledby="interface-heading" className="page-gutter border-y border-ink bg-ink py-16 text-paper sm:py-20 lg:py-24">
+            <div className="mx-auto max-w-7xl">
+              <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+                <div className="lg:col-span-4">
+                  <p className="section-label text-accent-light">Live interface</p>
+                </div>
+                <div className="lg:col-span-8">
+                  <h2 id="interface-heading" className="text-4xl font-semibold tracking-[-0.045em] text-paper-light sm:text-5xl">
+                    Built for desktop and mobile
+                  </h2>
+                  <p className="mt-5 max-w-2xl text-base leading-7 text-paper/65">
+                    These screenshots were captured from the live deployed project, not from a design mock-up.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(220px,0.28fr)] lg:gap-10">
+                <figure>
+                  <div className="overflow-hidden border border-paper/25 bg-paper-light p-2 sm:p-3">
+                    <Image
+                      src={project.desktopImage}
+                      alt={`${project.title} shown at desktop width`}
+                      width={1425}
+                      height={891}
+                      sizes="(min-width: 1024px) 950px, 100vw"
+                      className="h-auto w-full"
+                    />
+                  </div>
+                  <figcaption className="section-label mt-3 text-paper/50">Desktop interface</figcaption>
+                </figure>
+
+                <figure className="mx-auto w-full max-w-[390px] lg:max-w-none">
+                  <div className="overflow-hidden border border-paper/25 bg-paper-light p-2">
+                    <Image
+                      src={project.mobileImage}
+                      alt={`${project.title} shown at mobile width`}
+                      width={390}
+                      height={844}
+                      sizes="(min-width: 1024px) 300px, 390px"
+                      className="h-auto w-full"
+                    />
+                  </div>
+                  <figcaption className="section-label mt-3 text-paper/50">Mobile interface</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="delivery-heading" className="page-gutter py-16 sm:py-20 lg:py-24">
+            <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-4">
+                <p className="section-label text-accent">What was delivered</p>
+                <h2 id="delivery-heading" className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
+                  Functionality and decisions
+                </h2>
+              </div>
+              <div className="grid gap-12 lg:col-span-8 xl:grid-cols-2">
+                <section>
+                  <h3 className="section-label border-b border-ink pb-4 text-muted">Important functionality</h3>
+                  <ul>
+                    {project.functionality.map((item) => (
+                      <li key={item} className="flex gap-3 border-b border-line py-4 text-sm leading-6 text-ink">
+                        <Check size={17} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+                <section>
+                  <h3 className="section-label border-b border-ink pb-4 text-muted">Technical and product decisions</h3>
+                  <ol>
+                    {project.decisions.map((decision, index) => (
+                      <li key={decision} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-line py-4 text-sm leading-6 text-ink">
+                        <span className="font-mono text-xs text-accent">{String(index + 1).padStart(2, '0')}</span>
+                        <span>{decision}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="outcome-heading" className="page-gutter border-t border-line bg-paper-deep py-16 sm:py-20 lg:py-24">
+            <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-4">
+                <p className="section-label text-accent">Outcome</p>
+              </div>
+              <div className="lg:col-span-8">
+                <h2 id="outcome-heading" className="max-w-4xl text-3xl font-semibold leading-tight tracking-[-0.04em] text-ink sm:text-5xl">
+                  {project.outcome}
+                </h2>
+              </div>
+            </div>
+          </section>
+        </article>
+      </main>
+      <Footer />
+    </div>
+  );
+}

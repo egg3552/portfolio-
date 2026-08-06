@@ -3,17 +3,17 @@ import Image from 'next/image';
 import certificates from '@/data/certificate.json';
 
 const skills = [
-  { category: 'Frontend', icon: <Code size={18} aria-hidden="true" />, items: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Bootstrap', 'jQuery'] },
-  { category: 'Backend', icon: <Server size={18} aria-hidden="true" />, items: ['Python', 'Django', 'Flask', 'Node.js'] },
-  { category: 'Databases', icon: <Database size={18} aria-hidden="true" />, items: ['PostgreSQL', 'MongoDB', 'MySQL'] },
-  { category: 'Tools & Deployment', icon: <Check size={18} aria-hidden="true" />, items: ['Git', 'GitHub', 'Heroku', 'AWS', 'Docker'] },
+  { category: 'Product engineering', icon: <Code size={18} aria-hidden="true" />, items: ['TypeScript', 'React', 'Next.js', 'Application architecture'] },
+  { category: 'Secure applications', icon: <Server size={18} aria-hidden="true" />, items: ['Authentication', 'Role-based permissions', 'Server-side validation', 'API integrations'] },
+  { category: 'Data & workflows', icon: <Database size={18} aria-hidden="true" />, items: ['PostgreSQL', 'Relational modelling', 'Job-status workflows', 'MongoDB'] },
+  { category: 'Production delivery', icon: <Check size={18} aria-hidden="true" />, items: ['Testing', 'GitHub Actions', 'Heroku', 'Docker', 'Tailored SEO'] },
 ];
 
 const credentials = [
   'Code Institute Certified Full-Stack Developer',
-  'Expertise in both frontend and backend development',
-  'Focused on building responsive, user-friendly websites',
-  'Committed to clean code and industry best practices',
+  'Co-founder and engineer of the live SoundsGood SaaS product',
+  'Full-stack delivery across authentication, databases and business workflows',
+  'Direct founder involvement from project scope through production deployment',
 ];
 
 export default function About() {
@@ -38,6 +38,19 @@ export default function About() {
                 <p className="mt-7 text-base leading-7 text-muted">
                   Trained and certified by the Code Institute, I build complete web applications from the ground up — from the user interface through server-side logic and database management. I focus on clean code, maintainable systems, and useful customer experiences.
                 </p>
+
+                <a
+                  href="https://github.com/egg3552"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Matthew Alden's GitHub profile (opens in a new tab)"
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+                >
+                  <Code size={17} aria-hidden="true" />
+                  GitHub profile
+                  <ExternalLink size={14} aria-hidden="true" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
 
                 <ul className="mt-10 border-t border-line">
                   {credentials.map((credential) => (
@@ -97,10 +110,12 @@ export default function About() {
                       href={certificate.id}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`View ${certificate.name} credential (opens in a new tab)`}
                       className="mt-5 inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                     >
                       View credential
                       <ExternalLink size={15} aria-hidden="true" />
+                      <span className="sr-only">(opens in a new tab)</span>
                     </a>
                   </div>
                 </article>

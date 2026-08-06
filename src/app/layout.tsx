@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const SITE_URL = "https://maportfolio.dev/";
@@ -8,15 +8,19 @@ const TITLE = "M.A. Studio | Bespoke Websites, Web Apps & Tailored SEO";
 const DESCRIPTION =
   "Founder-led studio building bespoke brochure websites, full web applications, and tailored SEO for each product.";
 
-const interSans = Inter({
+const interSans = localFont({
+  src: "./fonts/inter-latin-variable.woff2",
   variable: "--font-inter-sans",
-  subsets: ["latin"],
+  weight: "100 900",
+  style: "normal",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin-variable.woff2",
   variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
+  weight: "100 800",
+  style: "normal",
   display: "swap",
 });
 
@@ -116,7 +120,15 @@ export default function RootLayout({
       lang="en"
   className={`${interSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-[100dvh] flex flex-col font-sans">{children}</body>
+      <body className="min-h-[100dvh] flex flex-col font-sans">
+        <a
+          href="#main"
+          className="fixed left-3 top-[calc(env(safe-area-inset-top)+0.75rem)] z-[10000] -translate-y-24 border border-ink bg-paper-light px-4 py-3 text-sm font-semibold text-ink transition-transform focus:translate-y-0 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+        >
+          Skip to main content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

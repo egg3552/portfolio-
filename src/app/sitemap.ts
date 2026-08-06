@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { projects } from "@/data/projects";
 
 export const dynamic = "force-static";
 
@@ -7,6 +8,13 @@ const SITE_URL = "https://maportfolio.dev/";
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
+  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
+    url: `${SITE_URL}work/${project.slug}/`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: project.slug === "fieldflow-property-care" || project.slug === "soundsgood" ? 0.9 : 0.7,
+  }));
+
   return [
     {
       url: SITE_URL,
@@ -14,35 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    {
-      url: `${SITE_URL}#services`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}#pricing`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}#projects`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}#about`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}#contact`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.7,
-    },
+    ...projectRoutes,
   ];
 }

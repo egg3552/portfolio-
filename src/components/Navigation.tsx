@@ -6,11 +6,11 @@ import { Menu, X } from 'lucide-react';
 import BrandMark from './BrandMark';
 
 const links = [
-  { href: '#services', label: 'Services' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#services', sectionId: 'services', label: 'Services' },
+  { href: '/#projects', sectionId: 'projects', label: 'Projects' },
+  { href: '/#pricing', sectionId: 'pricing', label: 'Pricing' },
+  { href: '/#about', sectionId: 'about', label: 'About' },
+  { href: '/#contact', sectionId: 'contact', label: 'Contact' },
 ];
 
 export default function Navigation() {
@@ -34,15 +34,15 @@ export default function Navigation() {
 
   useEffect(() => {
     const sections = links
-      .map((link) => document.querySelector(link.href))
-      .filter((s): s is Element => s !== null);
+      .map((link) => document.getElementById(link.sectionId))
+      .filter((s): s is HTMLElement => s !== null);
     if (sections.length === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActiveSection(`#${entry.target.id}`);
+            setActiveSection(entry.target.id);
           }
         });
       },
@@ -124,9 +124,9 @@ export default function Navigation() {
 
         <div className="hidden items-center gap-5 lg:flex xl:gap-7">
           {links.map((link) => {
-            const isActive = activeSection === link.href;
+            const isActive = activeSection === link.sectionId;
             return (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'true' : undefined}
@@ -135,15 +135,15 @@ export default function Navigation() {
                 }`}
               >
                 {link.label}
-              </a>
+              </Link>
             );
           })}
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="inline-flex min-h-11 items-center border border-ink bg-ink px-4 text-sm font-semibold text-paper-light transition-colors hover:border-accent hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent xl:px-5"
           >
             Start a project
-          </a>
+          </Link>
         </div>
 
         <button
@@ -166,9 +166,9 @@ export default function Navigation() {
         >
           <div className="page-gutter mx-auto flex max-w-7xl flex-col gap-1 py-5">
             {links.map((link) => {
-              const isActive = activeSection === link.href;
+              const isActive = activeSection === link.sectionId;
               return (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'true' : undefined}
@@ -178,16 +178,16 @@ export default function Navigation() {
                   onClick={closeMenu}
                 >
                   {link.label}
-                </a>
+                </Link>
               );
             })}
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="mt-4 inline-flex min-h-12 w-full items-center justify-center border border-ink bg-ink px-6 text-base font-semibold text-paper-light transition-colors hover:border-accent hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-fit"
               onClick={closeMenu}
             >
               Start a project
-            </a>
+            </Link>
           </div>
         </div>
       </div>

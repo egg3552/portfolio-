@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import BrandMark from './BrandMark';
 
 export default function Footer() {
@@ -19,12 +20,12 @@ export default function Footer() {
           <div className="lg:col-span-3">
             <h3 className="section-label text-paper/60">Quick Links</h3>
             <ul className="mt-3 text-sm text-paper/70">
-              <li><a href="#services" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Services</a></li>
-              <li><a href="#pricing" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Pricing</a></li>
-              <li><a href="#delivery" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Delivery</a></li>
-              <li><a href="#projects" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Projects</a></li>
-              <li><a href="#about" className="inline-flex min-h-11 items-center transition-colors hover:text-white">About</a></li>
-              <li><a href="#contact" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Contact</a></li>
+              <li><Link href="/#services" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Services</Link></li>
+              <li><Link href="/#projects" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Projects</Link></li>
+              <li><Link href="/#delivery" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Delivery</Link></li>
+              <li><Link href="/#pricing" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Pricing</Link></li>
+              <li><Link href="/#about" className="inline-flex min-h-11 items-center transition-colors hover:text-white">About</Link></li>
+              <li><Link href="/#contact" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Contact</Link></li>
             </ul>
           </div>
 

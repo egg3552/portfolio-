@@ -1,9 +1,10 @@
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
-import Pricing from '@/components/Pricing';
-import Delivery from '@/components/Delivery';
 import Projects from '@/components/Projects';
+import TrustSignals from '@/components/TrustSignals';
+import Delivery from '@/components/Delivery';
+import Pricing from '@/components/Pricing';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
@@ -78,12 +79,13 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
       <Navigation />
-      <main id="main">
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Services />
-        <Pricing />
-        <Delivery />
         <Projects />
+        <TrustSignals />
+        <Delivery />
+        <Pricing />
         <About />
         <Contact />
       </main>

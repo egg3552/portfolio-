@@ -1,0 +1,214 @@
+export interface Project {
+  slug: string;
+  title: string;
+  contextLabel: string;
+  summary: string;
+  tags: string[];
+  live: string;
+  desktopImage: string;
+  mobileImage: string;
+  context: string;
+  role: string;
+  problem: string;
+  functionality: string[];
+  decisions: string[];
+  outcome: string;
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'fieldflow-property-care',
+    title: 'FieldFlow Property Care',
+    contextLabel: 'Fictional product demonstration',
+    summary:
+      'A full-stack property-care booking and job-management application featuring secure authentication, customer and administrator portals, role-based permissions, PostgreSQL persistence, appointment tracking and a complete job-status workflow.',
+    tags: ['Full Web App', 'Portfolio Demo', 'Job Management'],
+    live: 'https://fieldflow-property-care-c1beac7768c8.herokuapp.com/',
+    desktopImage: '/projects/fieldflow-desktop.png',
+    mobileImage: '/projects/fieldflow-mobile.png',
+    context:
+      'A self-directed portfolio demonstration for a fictional local property-care company. The product is clearly labelled as a demonstration and does not represent a real business, customer base or review history.',
+    role:
+      'End-to-end product planning, interface design, application architecture, full-stack development, database design, testing and production deployment.',
+    problem:
+      'Property-maintenance requests often become fragmented across phone calls and email. The concept needed one clear workflow for submitting a job, confirming an appointment and following progress through completion.',
+    functionality: [
+      'Secure customer authentication and protected account access',
+      'Separate customer and administrator portals',
+      'Role-based permissions enforced around protected actions',
+      'Job requests, appointment tracking and customer-visible updates',
+      'A complete status workflow from request to completion',
+      'PostgreSQL persistence for users, appointments and job records',
+    ],
+    decisions: [
+      'Kept public marketing, customer tasks and administrator work clearly separated.',
+      'Modelled job status as an explicit workflow so progress stays consistent and auditable.',
+      'Placed permission checks at the server boundary instead of relying on hidden interface controls.',
+      'Used prominent demo notices and fictional contact details to prevent portfolio content being mistaken for a real service.',
+    ],
+    outcome:
+      'A deployed, working demonstration covering the full journey from public request through customer tracking and administrator management. The outcome is product evidence, not a claim of commercial performance.',
+  },
+  {
+    slug: 'soundsgood',
+    title: 'SoundsGood',
+    contextLabel: 'Live SaaS product',
+    summary:
+      'A travel-planning SaaS product I co-founded and built from scratch, spanning product strategy, UX, full-stack development, deployment and ongoing iteration.',
+    tags: ['Full Web App', 'Co-Founder', 'SaaS Product'],
+    live: 'https://www.soundsgoodofficial.co.uk/',
+    desktopImage: '/projects/soundsgood-desktop.png',
+    mobileImage: '/projects/soundsgood-mobile.png',
+    context:
+      'A live consumer travel-planning product designed to help people turn destination ideas and personal preferences into usable itineraries.',
+    role:
+      'Co-founder responsible across product direction, user experience, full-stack engineering, deployment and continued product development.',
+    problem:
+      'Trip planning is spread across discovery tools, saved lists, maps and notes. SoundsGood brings preference-led discovery and itinerary generation into one connected experience.',
+    functionality: [
+      'Anonymous planning with a free monthly allowance',
+      'Swipe-based place discovery shaped by user preferences',
+      'AI-assisted itineraries with routes, timing and budget context',
+      'Saved itineraries, collaboration and budget tracking for subscribers',
+      'Google Places data integrated into destination discovery',
+      'Free, monthly and annual product tiers',
+    ],
+    decisions: [
+      'Allowed visitors to try the principal planning journey without creating an account.',
+      'Separated place discovery from itinerary generation to keep each decision focused.',
+      'Designed responsive flows around the mobile context in which people commonly plan and use trips.',
+      'Made free and paid boundaries visible before users invest time in the product.',
+    ],
+    outcome:
+      'A live SaaS product with working free and paid journeys. It remains under active iteration; no unverified user, revenue or conversion figures are claimed here.',
+  },
+  {
+    slug: 'mental-wellness',
+    title: 'Mental Wellness',
+    contextLabel: 'Independent support guide',
+    summary:
+      'A dependency-free UK mental-health support guide designed around urgent routes, accessible navigation and clear next steps.',
+    tags: ['Accessibility', 'Content Strategy', 'Frontend'],
+    live: 'https://egg3552.github.io/mentalhealth-project/',
+    desktopImage: '/projects/mental-health-desktop.png',
+    mobileImage: '/projects/mental-health-mobile.png',
+    context:
+      'An independent information project that signposts established UK support services. It does not provide counselling, diagnosis or medical advice.',
+    role:
+      'Information architecture, content hierarchy, accessible interaction design, frontend implementation, testing and GitHub Pages deployment.',
+    problem:
+      'People looking for mental-health support may be distressed, uncertain or short on time. The interface needed to prioritise immediate danger, urgent clinical help and listening services without forcing visitors through dense content.',
+    functionality: [
+      'Persistent emergency guidance and direct call actions',
+      'Routes for immediate danger, urgent help, listening and ongoing support',
+      'UK-wide signposting with nation-specific guidance where required',
+      'Keyboard-accessible navigation and visible focus treatment',
+      'Responsive, dependency-free static delivery',
+    ],
+    decisions: [
+      'Put safety-critical actions before explanatory content.',
+      'Used plain-language choices instead of diagnostic categories.',
+      'Kept navigation usable without JavaScript and respected reduced-motion preferences.',
+      'Linked visitors to established services rather than presenting the site as a care provider.',
+    ],
+    outcome:
+      'A live support guide that makes high-priority routes easy to find across mobile and desktop. It is a portfolio information project, not a healthcare service.',
+  },
+  {
+    slug: 'northbridge-accountancy',
+    title: 'Northbridge Accountancy',
+    contextLabel: 'Fictional business concept',
+    summary:
+      'A professional-services website concept exploring trust, service clarity, pricing and conversion for a modern accountancy practice.',
+    tags: ['Business Website', 'UI Design', 'Frontend'],
+    live: 'https://egg3552.github.io/accountancy-portfolio-piece/',
+    desktopImage: '/projects/accountancy-desktop.png',
+    mobileImage: '/projects/accountancy-mobile.png',
+    context:
+      'A fictional portfolio concept created to demonstrate positioning and frontend delivery for an accountancy firm. Its firms, figures, accreditations and case studies are illustrative.',
+    role:
+      'Brand direction, information architecture, responsive interface design and frontend development.',
+    problem:
+      'Accountancy websites must communicate rigour without becoming cold or difficult to scan. The concept needed to explain services, working process and pricing while maintaining a credible professional tone.',
+    functionality: [
+      'Structured service and expertise sections',
+      'Process, pricing, case-study and FAQ content',
+      'Responsive enquiry calls to action',
+      'Editorial layouts for financial insight content',
+      'Mobile navigation and accessible section structure',
+    ],
+    decisions: [
+      'Used restrained colour and strong typographic hierarchy to convey precision.',
+      'Grouped commercial information around likely client questions.',
+      'Kept the build static and fast for a brochure-site use case.',
+    ],
+    outcome:
+      'A deployed portfolio concept demonstrating a complete professional-services journey. It does not represent a real firm or verified commercial results.',
+  },
+  {
+    slug: 'ashworth-hale-solicitors',
+    title: 'Ashworth & Hale Solicitors',
+    contextLabel: 'Fictional business concept',
+    summary:
+      'A boutique legal-services website concept with partner-led practice areas, fixed-fee information and plain-language guidance.',
+    tags: ['Professional Services', 'Web Design', 'Frontend'],
+    live: 'https://egg3552.github.io/solicitor-portfolio-piece/',
+    desktopImage: '/projects/solicitor-desktop.png',
+    mobileImage: '/projects/solicitor-mobile.png',
+    context:
+      'A fictional portfolio piece built to demonstrate design and frontend engineering for a boutique legal practice. The firm, people, accreditations, reviews and results shown are illustrative.',
+    role:
+      'Positioning, content structure, interface design, responsive frontend implementation and deployment.',
+    problem:
+      'Legal-service visitors need reassurance, relevance and fee clarity quickly. The concept balances a premium editorial presentation with direct access to practice areas and enquiry routes.',
+    functionality: [
+      'Practice-area navigation and detailed service summaries',
+      'Partner profiles and approach content',
+      'Fixed-fee explanations and common questions',
+      'Responsive enquiry pathways',
+      'Clear fictional-portfolio disclosure',
+    ],
+    decisions: [
+      'Used editorial typography and restrained motion to support an established, considered tone.',
+      'Placed service and fee information before long-form firm content.',
+      'Made the portfolio status visible so illustrative trust signals cannot be mistaken for real claims.',
+    ],
+    outcome:
+      'A live professional-services concept demonstrating content depth and responsive presentation. It makes no claim to represent a regulated firm or real client outcomes.',
+  },
+  {
+    slug: 'luna-stone-cafe',
+    title: 'Luna & Stone Café',
+    contextLabel: 'Fictional hospitality concept',
+    summary:
+      'A warm hospitality website concept presenting menus, atmosphere, opening hours and a future click-and-collect journey.',
+    tags: ['Hospitality', 'Web Design', 'Frontend'],
+    live: 'https://egg3552.github.io/cafe-portfolio-piece/',
+    desktopImage: '/projects/cafe-desktop.png',
+    mobileImage: '/projects/cafe-mobile.png',
+    context:
+      'A fictional café concept created to demonstrate visual direction and frontend delivery for an independent hospitality brand.',
+    role:
+      'Brand concept, interface design, responsive frontend development and deployment.',
+    problem:
+      'A café website has to communicate atmosphere while answering practical questions quickly: what is served, where the venue is and when it is open.',
+    functionality: [
+      'Menu highlights and seasonal feature content',
+      'Visit information and opening hours',
+      'Responsive image-led gallery',
+      'Future click-and-collect and launch-waitlist interface concepts',
+      'Mobile navigation and direct location actions',
+    ],
+    decisions: [
+      'Balanced warm imagery with high-contrast practical information.',
+      'Kept menu, location and hours close to the principal journey.',
+      'Labelled ordering as forthcoming rather than presenting a non-working transaction flow as live.',
+    ],
+    outcome:
+      'A deployed hospitality concept showing how brand character and practical conversion paths can coexist. It is not a real café or operating ordering service.',
+  },
+];
+
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug);
+}
