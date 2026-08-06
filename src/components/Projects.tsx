@@ -18,6 +18,13 @@ const projects: Project[] = [
     live: 'https://www.soundsgoodofficial.co.uk/',
   },
   {
+    id: 7,
+    title: 'FieldFlow Property Care',
+    description: 'A full-stack property-care booking and job-management application featuring secure authentication, customer and administrator portals, role-based permissions, PostgreSQL persistence, appointment tracking and a complete job-status workflow.',
+    tags: ['Full Web App', 'Portfolio Demo', 'Job Management'],
+    live: 'https://fieldflow-property-care-c1beac7768c8.herokuapp.com/',
+  },
+  {
     id: 2,
     title: 'Mental Health Project',
     description: 'A mental health awareness site with resources and guidance for wellbeing.',
