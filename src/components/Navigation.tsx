@@ -111,7 +111,7 @@ export default function Navigation() {
       className={`page-gutter sticky top-0 z-50 isolate w-full border-b pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-300 ${
         isScrolled
           ? 'border-line bg-paper md:bg-paper/95 md:backdrop-blur-md'
-          : 'bg-transparent border-transparent'
+          : 'border-line bg-paper md:border-transparent md:bg-transparent'
       }`}
     >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between py-3 sm:py-4">
@@ -160,7 +160,7 @@ export default function Navigation() {
         <div
           ref={menuRef}
           id="mobile-menu"
-          className={`mobile-menu-viewport absolute left-0 right-0 top-full overflow-y-auto border-b border-line bg-paper transition-all duration-200 ease-out lg:hidden ${
+          className={`mobile-menu-viewport absolute left-0 right-0 top-full z-10 overflow-y-auto border-b border-line bg-paper transition-all duration-200 ease-out lg:hidden ${
             isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
           }`}
         >

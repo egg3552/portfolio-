@@ -123,7 +123,7 @@ export default function RootLayout({
       <body className="min-h-[100dvh] flex flex-col font-sans">
         <a
           href="#main"
-          className="fixed left-3 top-[calc(env(safe-area-inset-top)+0.75rem)] z-[10000] -translate-y-24 border border-ink bg-paper-light px-4 py-3 text-sm font-semibold text-ink transition-transform focus:translate-y-0 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+          className="skip-link border border-ink bg-paper-light text-sm font-semibold text-ink focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-accent"
         >
           Skip to main content
         </a>
