@@ -1,4 +1,5 @@
-import { LayoutTemplate, PanelsTopLeft, Search } from 'lucide-react';
+import { ArrowRight, LayoutTemplate, PanelsTopLeft, Search } from 'lucide-react';
+import Link from 'next/link';
 
 const services = [
   {
@@ -8,6 +9,7 @@ const services = [
     description:
       'Completely bespoke, responsive sites that explain your offer clearly, build trust, and turn attention into enquiries.',
     detail: 'Focused scopes available with 48-hour delivery',
+    href: '/services/bespoke-websites/',
   },
   {
     icon: <PanelsTopLeft size={20} aria-hidden="true" />,
@@ -16,6 +18,7 @@ const services = [
     description:
       'Purpose-built digital products with polished interfaces, secure backend logic, databases, accounts, and integrations.',
     detail: 'Full-stack product design and development',
+    href: '/services/web-app-development/',
   },
   {
     icon: <Search size={20} aria-hidden="true" />,
@@ -24,6 +27,7 @@ const services = [
     description:
       'A product-specific SEO approach shaped around your audience, market, search intent, content, and technical foundations.',
     detail: 'Tailored to each product — never one-size-fits-all',
+    href: '/services/tailored-seo/',
   },
 ];
 
@@ -69,6 +73,13 @@ export default function Services() {
               <p className="section-label mt-10 border-t border-line pt-5 text-ink lg:mt-auto">
                 {service.detail}
               </p>
+              <Link
+                href={service.href}
+                className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+              >
+                Explore the service
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
             </article>
           ))}
         </div>

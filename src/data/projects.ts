@@ -1,6 +1,8 @@
 export interface Project {
   slug: string;
   title: string;
+  seoTitle: string;
+  seoDescription: string;
   contextLabel: string;
   summary: string;
   tags: string[];
@@ -13,12 +15,17 @@ export interface Project {
   functionality: string[];
   decisions: string[];
   outcome: string;
+  serviceSlug: 'bespoke-websites' | 'web-app-development';
+  serviceLabel: string;
 }
 
 export const projects: Project[] = [
   {
     slug: 'fieldflow-property-care',
     title: 'FieldFlow Property Care',
+    seoTitle: 'Property Care Web App Case Study',
+    seoDescription:
+      'See how M.A. Studio designed and built a secure property-care booking and job-management web app with customer and administrator portals.',
     contextLabel: 'Fictional product demonstration',
     summary:
       'A full-stack property-care booking and job-management application featuring secure authentication, customer and administrator portals, role-based permissions, PostgreSQL persistence, appointment tracking and a complete job-status workflow.',
@@ -48,10 +55,15 @@ export const projects: Project[] = [
     ],
     outcome:
       'A deployed, working demonstration covering the full journey from public request through customer tracking and administrator management. The outcome is product evidence, not a claim of commercial performance.',
+    serviceSlug: 'web-app-development',
+    serviceLabel: 'Custom web application development',
   },
   {
     slug: 'soundsgood',
     title: 'SoundsGood',
+    seoTitle: 'Travel Planning SaaS Case Study',
+    seoDescription:
+      'A full-stack case study of SoundsGood, a live travel-planning SaaS product covering strategy, UX, application development and deployment.',
     contextLabel: 'Live SaaS product',
     summary:
       'A travel-planning SaaS product I co-founded and built from scratch, spanning product strategy, UX, full-stack development, deployment and ongoing iteration.',
@@ -81,10 +93,15 @@ export const projects: Project[] = [
     ],
     outcome:
       'A live SaaS product with working free and paid journeys. It remains under active iteration; no unverified user, revenue or conversion figures are claimed here.',
+    serviceSlug: 'web-app-development',
+    serviceLabel: 'Custom web application development',
   },
   {
     slug: 'mental-wellness',
     title: 'Mental Wellness',
+    seoTitle: 'Accessible Mental Health Website Case Study',
+    seoDescription:
+      'An accessibility-led case study showing how a clear, dependency-free website can signpost people to established UK mental-health support.',
     contextLabel: 'Independent support guide',
     summary:
       'A dependency-free UK mental-health support guide designed around urgent routes, accessible navigation and clear next steps.',
@@ -113,10 +130,15 @@ export const projects: Project[] = [
     ],
     outcome:
       'A live support guide that makes high-priority routes easy to find across mobile and desktop. It is a portfolio information project, not a healthcare service.',
+    serviceSlug: 'bespoke-websites',
+    serviceLabel: 'Bespoke website design and development',
   },
   {
     slug: 'northbridge-accountancy',
     title: 'Northbridge Accountancy',
+    seoTitle: 'Accountancy Website Case Study',
+    seoDescription:
+      'A bespoke accountancy website concept demonstrating clear service positioning, pricing, trust signals and responsive enquiry journeys.',
     contextLabel: 'Fictional business concept',
     summary:
       'A professional-services website concept exploring trust, service clarity, pricing and conversion for a modern accountancy practice.',
@@ -144,10 +166,15 @@ export const projects: Project[] = [
     ],
     outcome:
       'A deployed portfolio concept demonstrating a complete professional-services journey. It does not represent a real firm or verified commercial results.',
+    serviceSlug: 'bespoke-websites',
+    serviceLabel: 'Bespoke website design and development',
   },
   {
     slug: 'ashworth-hale-solicitors',
     title: 'Ashworth & Hale Solicitors',
+    seoTitle: 'Solicitor Website Design Case Study',
+    seoDescription:
+      'A solicitor website design concept combining plain-language practice areas, fixed-fee information and responsive enquiry journeys.',
     contextLabel: 'Fictional business concept',
     summary:
       'A boutique legal-services website concept with partner-led practice areas, fixed-fee information and plain-language guidance.',
@@ -175,10 +202,15 @@ export const projects: Project[] = [
     ],
     outcome:
       'A live professional-services concept demonstrating content depth and responsive presentation. It makes no claim to represent a regulated firm or real client outcomes.',
+    serviceSlug: 'bespoke-websites',
+    serviceLabel: 'Bespoke website design and development',
   },
   {
     slug: 'luna-stone-cafe',
     title: 'Luna & Stone Café',
+    seoTitle: 'Café Website Design Case Study',
+    seoDescription:
+      'A café website design concept combining menus, opening hours, atmosphere and responsive visit information for an independent brand.',
     contextLabel: 'Fictional hospitality concept',
     summary:
       'A warm hospitality website concept presenting menus, atmosphere, opening hours and a future click-and-collect journey.',
@@ -206,6 +238,8 @@ export const projects: Project[] = [
     ],
     outcome:
       'A deployed hospitality concept showing how brand character and practical conversion paths can coexist. It is not a real café or operating ordering service.',
+    serviceSlug: 'bespoke-websites',
+    serviceLabel: 'Bespoke website design and development',
   },
 ];
 

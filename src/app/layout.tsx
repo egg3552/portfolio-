@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
 import "./globals.css";
-
-const SITE_URL = "https://maportfolio.dev/";
-const SITE_NAME = "M.A. Studio";
-const TITLE = "M.A. Studio | Bespoke Websites, Web Apps & Tailored SEO";
-const DESCRIPTION =
-  "Founder-led studio building bespoke brochure websites, full web applications, and tailored SEO for each product.";
 
 const interSans = localFont({
   src: "./fonts/inter-latin-variable.woff2",
@@ -25,40 +25,20 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(`${SITE_URL}/`),
   title: {
-    default: TITLE,
+    default: SITE_TITLE,
     template: "%s | M.A. Studio",
   },
-  description: DESCRIPTION,
+  description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  authors: [{ name: "Matthew Alden" }],
+  authors: [{ name: "Matthew Alden", url: SITE_URL }],
   creator: "Matthew Alden",
   publisher: "M.A. Studio",
   category: "technology",
-  keywords: [
-    "Matthew Alden",
-    "M.A. Studio",
-    "MA Studio",
-    "Full-stack developer",
-    "Web developer",
-    "Bespoke websites",
-    "Brochure websites",
-    "Full web apps",
-    "Web application development",
-    "SaaS co-founder",
-    "Founder-led web development",
-    "Tailored SEO",
-    "Portfolio",
-    "React developer",
-    "Next.js developer",
-    "Python developer",
-    "Django developer",
-    "Code Institute",
-    "Web design",
-    "Frontend developer",
-    "Backend developer",
-  ],
+  verification: {
+    google: "UeAjI7Pa7xqrwP2kBDsSTZXxx60xhbMJ2gFTHiKw3us",
+  },
   alternates: {
     canonical: "/",
   },
@@ -81,24 +61,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: SITE_URL,
-    title: TITLE,
-    description: DESCRIPTION,
+    url: `${SITE_URL}/`,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     siteName: SITE_NAME,
     images: [
       {
-        url: "/og-ma-studio.png",
+        url: "/og-ma-studio-green.png",
         width: 1200,
         height: 630,
-        alt: "M.A. Studio | Bespoke Websites, Web Apps & Tailored SEO",
+        alt: SITE_TITLE,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/og-ma-studio.png"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/og-ma-studio-green.png"],
   },
 };
 

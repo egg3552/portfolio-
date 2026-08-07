@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
-import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Footer from '@/components/Footer';
+import JsonLd from '@/components/JsonLd';
 import Navigation from '@/components/Navigation';
 import { getProject, projects } from '@/data/projects';
+import {
+  ORGANIZATION_ID,
+  PERSON_ID,
+  WEBSITE_ID,
+  absoluteUrl,
+} from '@/lib/site';
 
 export const dynamicParams = false;
 
@@ -25,18 +32,32 @@ export async function generateMetadata({
     return {};
   }
 
-  const title = `${project.title} case study`;
+  const title = project.seoTitle;
+  const pageUrl = `/work/${project.slug}/`;
+  const image = {
+    url: project.desktopImage,
+    width: 1425,
+    height: 891,
+    alt: `${project.title} desktop interface`,
+  };
 
   return {
     title,
-    description: project.summary,
-    alternates: { canonical: `/work/${project.slug}/` },
+    description: project.seoDescription,
+    alternates: { canonical: pageUrl },
     openGraph: {
-      type: 'article',
+      type: 'website',
       title,
-      description: project.summary,
-      url: `/work/${project.slug}/`,
-      images: [{ url: project.desktopImage, alt: `${project.title} desktop interface` }],
+      description: project.seoDescription,
+      url: pageUrl,
+      siteName: 'M.A. Studio',
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: project.seoDescription,
+      images: [image],
     },
   };
 }
@@ -54,9 +75,73 @@ export default async function ProjectCaseStudy({
   }
 
   const position = projects.findIndex((item) => item.slug === project.slug) + 1;
+  const pageUrl = absoluteUrl(`/work/${project.slug}/`);
+  const caseStudyJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        '@id': `${pageUrl}#case-study`,
+        name: project.title,
+        headline: project.seoTitle,
+        description: project.seoDescription,
+        url: pageUrl,
+        inLanguage: 'en-GB',
+        genre: 'Case study',
+        keywords: project.tags,
+        image: {
+          '@type': 'ImageObject',
+          url: absoluteUrl(project.desktopImage),
+          width: 1425,
+          height: 891,
+        },
+        author: { '@id': PERSON_ID },
+        creator: { '@id': PERSON_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        isPartOf: { '@id': WEBSITE_ID },
+        mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+        about: {
+          '@type': 'Service',
+          name: project.serviceLabel,
+          url: absoluteUrl(`/services/${project.serviceSlug}/`),
+        },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: project.seoTitle,
+        description: project.seoDescription,
+        inLanguage: 'en-GB',
+        isPartOf: { '@id': WEBSITE_ID },
+        primaryImageOfPage: absoluteUrl(project.desktopImage),
+        mainEntity: { '@id': `${pageUrl}#case-study` },
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: absoluteUrl('/'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: project.title,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="min-h-[100dvh] bg-paper text-ink">
+      <JsonLd data={caseStudyJsonLd} />
       <Navigation />
       <main id="main" tabIndex={-1} className="outline-none">
         <article>
@@ -222,6 +307,37 @@ export default async function ProjectCaseStudy({
                 <h2 id="outcome-heading" className="max-w-4xl text-3xl font-semibold leading-tight tracking-[-0.04em] text-ink sm:text-5xl">
                   {project.outcome}
                 </h2>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="related-service-heading" className="page-gutter border-t border-ink bg-ink py-16 text-paper sm:py-20 lg:py-24">
+            <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-4">
+                <p className="section-label text-accent-light">Related service</p>
+              </div>
+              <div className="lg:col-span-8">
+                <h2 id="related-service-heading" className="max-w-4xl text-3xl font-semibold tracking-[-0.04em] text-paper-light sm:text-5xl">
+                  {project.serviceLabel}
+                </h2>
+                <p className="mt-5 max-w-2xl text-base leading-7 text-paper/65">
+                  See how M.A. Studio scopes this kind of work, what the service includes, and where its boundaries sit.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-4">
+                  <Link
+                    href={`/services/${project.serviceSlug}/`}
+                    className="inline-flex min-h-12 items-center gap-2 border border-paper bg-paper px-5 text-sm font-semibold text-ink transition-colors hover:border-accent-light hover:bg-accent-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent-light"
+                  >
+                    Explore the service
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/#contact"
+                    className="inline-flex min-h-12 items-center border border-paper/40 px-5 text-sm font-semibold text-paper-light transition-colors hover:border-accent-light hover:text-accent-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent-light"
+                  >
+                    Start a project
+                  </Link>
+                </div>
               </div>
             </div>
           </section>

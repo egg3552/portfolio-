@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="page-gutter bg-ink pb-[calc(3rem+env(safe-area-inset-bottom))] pt-12 text-paper sm:pt-14">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 border-b border-paper/20 pb-12 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="sm:col-span-2 lg:col-span-6">
+          <div className="sm:col-span-2 lg:col-span-5">
             <div className="text-2xl font-semibold tracking-[-0.03em] text-paper-light">
               <BrandMark inverse />
             </div>
@@ -18,9 +18,18 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
+            <h3 className="section-label text-paper/60">Services</h3>
+            <ul className="mt-3 text-sm text-paper/70">
+              <li><Link href="/services/bespoke-websites/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Bespoke websites</Link></li>
+              <li><Link href="/services/web-app-development/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Web app development</Link></li>
+              <li><Link href="/services/tailored-seo/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Tailored SEO</Link></li>
+            </ul>
+          </div>
+
+          <div className="lg:col-span-2">
             <h3 className="section-label text-paper/60">Quick Links</h3>
             <ul className="mt-3 text-sm text-paper/70">
-              <li><Link href="/#services" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Services</Link></li>
+              <li><Link href="/services/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">All services</Link></li>
               <li><Link href="/#projects" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Projects</Link></li>
               <li><Link href="/#delivery" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Delivery</Link></li>
               <li><Link href="/#pricing" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Pricing</Link></li>
@@ -29,7 +38,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h3 className="section-label text-paper/60">Contact</h3>
             <a
               href="mailto:matthewalden2@gmail.com"

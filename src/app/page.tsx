@@ -8,76 +8,101 @@ import Pricing from '@/components/Pricing';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import JsonLd from '@/components/JsonLd';
+import {
+  ORGANIZATION_ID,
+  PERSON_ID,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  WEBSITE_ID,
+  absoluteUrl,
+} from '@/lib/site';
 
-const SITE_URL = 'https://maportfolio.dev/';
-
-const personJsonLd = {
+const homepageJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Matthew Alden',
-  url: SITE_URL,
-  jobTitle: 'Full-Stack Developer and SaaS Co-Founder',
-  description:
-    'Founder of M.A. Studio, delivering bespoke brochure websites, full web applications, and product-specific SEO.',
-  knowsAbout: [
-    'Full-Stack Development',
-    'SaaS Product Development',
-    'Tailored SEO',
-    'React',
-    'Next.js',
-    'TypeScript',
-    'Python',
-    'Django',
-    'PostgreSQL',
-    'Web Design',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': PERSON_ID,
+      name: 'Matthew Alden',
+      url: absoluteUrl('/#about'),
+      jobTitle: 'Full-Stack Developer and SaaS Co-Founder',
+      description:
+        'Founder of M.A. Studio, delivering bespoke business websites, custom web applications, and tailored SEO.',
+      sameAs: ['https://github.com/egg3552'],
+      worksFor: { '@id': ORGANIZATION_ID },
+      knowsAbout: [
+        'Full-Stack Development',
+        'SaaS Product Development',
+        'Tailored SEO',
+        'React',
+        'Next.js',
+        'TypeScript',
+        'Python',
+        'Django',
+        'PostgreSQL',
+        'Web Design',
+      ],
+      alumniOf: {
+        '@type': 'EducationalOrganization',
+        name: 'Code Institute',
+        url: 'https://codeinstitute.net/',
+      },
+    },
+    {
+      '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      email: 'matthewalden2@gmail.com',
+      founder: { '@id': PERSON_ID },
+      description: SITE_DESCRIPTION,
+      logo: {
+        '@type': 'ImageObject',
+        url: absoluteUrl('/og-ma-studio-green.png'),
+        width: 1200,
+        height: 630,
+      },
+      sameAs: ['https://github.com/egg3552'],
+      areaServed: {
+        '@type': 'Country',
+        name: 'United Kingdom',
+      },
+      knowsAbout: [
+        'Bespoke Business Websites',
+        'Custom Web Application Development',
+        'Tailored SEO',
+        'Product Design',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      name: SITE_NAME,
+      alternateName: 'MA Studio',
+      url: `${SITE_URL}/`,
+      inLanguage: 'en-GB',
+      publisher: { '@id': ORGANIZATION_ID },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      inLanguage: 'en-GB',
+      isPartOf: { '@id': WEBSITE_ID },
+      about: [{ '@id': ORGANIZATION_ID }, { '@id': PERSON_ID }],
+    },
   ],
-  alumniOf: {
-    '@type': 'EducationalOrganization',
-    name: 'Code Institute',
-    url: 'https://codeinstitute.net/',
-  },
-};
-
-const studioJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'M.A. Studio',
-  url: SITE_URL,
-  founder: { '@type': 'Person', name: 'Matthew Alden' },
-  description:
-    'Founder-led studio building bespoke brochure websites, full web applications, and tailored SEO for each product.',
-  knowsAbout: [
-    'Brochure Website Development',
-    'Full-Stack Web Applications',
-    'Tailored SEO',
-    'Product Design',
-  ],
-};
-
-const websiteJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'M.A. Studio | Bespoke Websites, Web Apps & Tailored SEO',
-  url: SITE_URL,
-  inLanguage: 'en-GB',
-  publisher: { '@type': 'Organization', name: 'M.A. Studio' },
 };
 
 export default function Home() {
   return (
     <div className="min-h-[100dvh] bg-paper text-ink">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(studioJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-      />
+      <JsonLd data={homepageJsonLd} />
       <Navigation />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
