@@ -7,8 +7,8 @@ export default function Footer() {
   return (
     <footer className="page-gutter bg-ink pb-[calc(3rem+env(safe-area-inset-bottom))] pt-12 text-paper sm:pt-14">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-12 border-b border-paper/20 pb-12 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="sm:col-span-2 lg:col-span-5">
+        <div className="grid gap-x-6 gap-y-12 border-b border-paper/20 pb-12 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="sm:col-span-2 lg:col-span-4">
             <div className="text-2xl font-semibold tracking-[-0.03em] text-paper-light">
               <BrandMark inverse />
             </div>
@@ -38,11 +38,11 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-3">
             <h3 className="section-label text-paper/60">Contact</h3>
             <a
               href="mailto:matthewalden2@gmail.com"
-              className="mt-3 inline-flex min-h-11 items-center border-b border-paper/40 text-sm text-paper/70 transition-colors hover:border-white hover:text-white"
+              className="mt-3 inline-flex min-h-11 max-w-full items-center break-all border-b border-paper/40 text-sm text-paper/70 transition-colors hover:border-white hover:text-white"
             >
               matthewalden2@gmail.com
             </a>

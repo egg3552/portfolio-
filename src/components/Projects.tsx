@@ -5,7 +5,7 @@ import { projects } from '@/data/projects';
 
 export default function Projects() {
   return (
-    <section id="projects" className="page-gutter scroll-mt-24 bg-paper py-20 sm:py-24 lg:py-32">
+    <section id="projects" className="page-gutter bg-paper py-20 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <header className="grid gap-8 border-b border-line pb-10 sm:pb-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
@@ -21,21 +21,21 @@ export default function Projects() {
           </div>
         </header>
 
-        <div className="grid gap-x-8 gap-y-14 pt-10 sm:gap-y-16 sm:pt-14 xl:grid-cols-2 xl:gap-y-24">
+        <div className="grid gap-x-8 gap-y-14 pt-10 sm:gap-y-16 sm:pt-14 lg:grid-cols-2 lg:gap-y-24">
           {projects.map((project, index) => (
             <article key={project.slug} className="group">
               <Link
                 href={`/work/${project.slug}/`}
                 className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                aria-label={`Read the ${project.title} case study`}
+                aria-label={`Project ${String(index + 1).padStart(2, '0')}: Read the ${project.title} case study`}
               >
-                <div className="relative aspect-[4/3] overflow-hidden border border-line bg-paper-deep">
+                <div className="relative aspect-[16/10] overflow-hidden border border-line bg-paper-deep">
                   <Image
                     src={project.desktopImage}
                     alt={`${project.title} desktop homepage`}
                     fill
-                    sizes="(min-width: 1280px) 600px, (min-width: 768px) 80vw, 100vw"
-                    className="object-cover object-top grayscale-[22%] transition duration-500 group-hover:scale-[1.015] group-hover:grayscale-0"
+                    sizes="(min-width: 1440px) 624px, (min-width: 1024px) 45vw, 100vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
                   />
                   <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-ink/70 to-transparent p-5 text-white sm:p-6">
                     <span className="section-label text-white">Project {String(index + 1).padStart(2, '0')}</span>
@@ -69,7 +69,7 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-11 items-center gap-2 border-b border-line text-sm font-semibold text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
-                    aria-label={`Visit ${project.title} live (opens in a new tab)`}
+                    aria-label={`Visit live project (opens in a new tab): ${project.title}`}
                   >
                     Visit live project
                     <ArrowUpRight size={15} aria-hidden="true" />

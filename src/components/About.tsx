@@ -18,7 +18,7 @@ const credentials = [
 
 export default function About() {
   return (
-    <section id="about" className="page-gutter scroll-mt-24 border-t border-line bg-paper-light py-20 sm:py-24 lg:py-32">
+    <section id="about" className="page-gutter border-t border-line bg-paper-light py-20 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
@@ -43,7 +43,7 @@ export default function About() {
                   href="https://github.com/egg3552"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="View Matthew Alden's GitHub profile (opens in a new tab)"
+                  aria-label="GitHub profile (opens in a new tab): Matthew Alden"
                   className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                 >
                   <Code size={17} aria-hidden="true" />
@@ -75,7 +75,7 @@ export default function About() {
               </div>
             </div>
 
-            <div id="qualifications" className="mt-16 scroll-mt-24 sm:mt-20">
+            <div id="qualifications" className="mt-16 sm:mt-20">
               <div className="mb-6 flex items-end justify-between gap-4 border-b border-ink pb-4">
                 <div>
                   <p className="section-label text-accent">Qualifications</p>
@@ -110,7 +110,7 @@ export default function About() {
                       href={certificate.id}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`View ${certificate.name} credential (opens in a new tab)`}
+                      aria-label={`View credential (opens in a new tab): ${certificate.name}`}
                       className="mt-5 inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                     >
                       View credential

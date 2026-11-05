@@ -1,4 +1,5 @@
-import { Check, ChevronDown, CreditCard, Server, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, CreditCard, Server, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 interface Product {
@@ -156,7 +157,7 @@ export default function Pricing() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="page-gutter scroll-mt-24 border-y border-line bg-paper py-20 sm:py-24 lg:py-32"
+      className="page-gutter border-y border-line bg-paper py-20 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl">
         <header className="grid gap-8 border-b border-ink pb-10 sm:pb-12 lg:grid-cols-12 lg:gap-10">
@@ -190,7 +191,7 @@ export default function Pricing() {
               </h3>
               <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 {product.from && <span className="text-sm font-semibold text-muted">From</span>}
-                <span className="text-5xl font-semibold tracking-[-0.055em] text-ink">{product.price}</span>
+                <span className="text-[clamp(2rem,10vw,3rem)] font-semibold tracking-[-0.055em] text-ink">{product.price}</span>
               </div>
               <p className="section-label mt-3 text-muted">{product.priceNote}</p>
 
@@ -208,6 +209,7 @@ export default function Pricing() {
               <details className="group border-b border-ink">
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-semibold text-ink marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
                   Full scope and boundaries
+                  <span className="sr-only"> for {product.name}</span>
                   <ChevronDown size={17} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
                 <ul className="pb-3">
@@ -219,6 +221,14 @@ export default function Pricing() {
                   <p className="mb-5 border-l-2 border-accent pl-4 text-sm leading-6 text-muted">{product.includedNote}</p>
                 )}
               </details>
+              <Link
+                href="/#contact"
+                aria-label={`Discuss this package: ${product.name}`}
+                className="mt-6 inline-flex min-h-12 items-center justify-center gap-3 bg-ink px-5 py-3 text-sm font-semibold text-paper-light transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              >
+                Discuss this package
+                <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
+              </Link>
             </article>
           ))}
         </div>

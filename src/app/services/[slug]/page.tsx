@@ -164,7 +164,7 @@ export default async function ServiceDetailPage({
                 <p className="section-label text-accent">{service.eyebrow}</p>
               </div>
               <div className="lg:col-span-8">
-                <h1 className="max-w-5xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-ink sm:text-6xl lg:text-8xl">
+                <h1 className="max-w-5xl text-4xl font-semibold leading-[1.06] tracking-[-0.055em] text-ink sm:text-6xl lg:text-7xl xl:text-8xl">
                   {service.title}
                 </h1>
                 <p className="mt-7 max-w-3xl text-lg leading-8 text-muted sm:text-xl">

@@ -6,7 +6,7 @@ export default function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="hero-viewport page-gutter relative bg-paper scroll-mt-24"
+      className="hero-viewport page-gutter relative bg-paper"
     >
       <div className="hero-viewport mx-auto flex w-full max-w-7xl flex-col justify-between pb-8 pt-12 sm:pb-10 sm:pt-16 lg:pb-12 lg:pt-20">
         <div className="grid flex-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -18,7 +18,7 @@ export default function Hero() {
 
             <h1
               id="hero-heading"
-              className="max-w-5xl text-[clamp(2.75rem,6.5vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.055em] text-ink"
+              className="max-w-5xl text-[clamp(2.5rem,6.5vw,6.5rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-ink"
             >
               Brochure websites.
               <span className="block font-normal text-muted">Full web apps.</span>
@@ -61,7 +61,7 @@ export default function Hero() {
 
         <Link
           href="#services"
-          aria-label="Scroll to the services section"
+          aria-label="Scroll to explore services"
           className="mt-10 inline-flex min-h-11 w-fit items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:mt-12"
         >
           Scroll to explore

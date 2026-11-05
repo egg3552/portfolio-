@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import BrandMark from './BrandMark';
@@ -14,11 +15,31 @@ const links = [
 ];
 
 export default function Navigation() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const root = document.documentElement;
+    const previousHeight = root.style.getPropertyValue('--navigation-height');
+    const updateHeight = () => {
+      root.style.setProperty('--navigation-height', `${nav.getBoundingClientRect().height}px`);
+    };
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(nav);
+    return () => {
+      observer.disconnect();
+      if (previousHeight) root.style.setProperty('--navigation-height', previousHeight);
+      else root.style.removeProperty('--navigation-height');
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,8 +54,8 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
-    const sections = links
-      .map((link) => document.getElementById(link.sectionId))
+    const sections = ['hero', ...links.map((link) => link.sectionId)]
+      .map((id) => document.getElementById(id))
       .filter((s): s is HTMLElement => s !== null);
     if (sections.length === 0) return;
 
@@ -50,13 +71,10 @@ export default function Navigation() {
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!isOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -64,21 +82,6 @@ export default function Navigation() {
         setIsOpen(false);
         toggleButtonRef.current?.focus();
         return;
-      }
-      if (e.key === 'Tab' && menuRef.current) {
-        const focusables = menuRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled])'
-        );
-        if (focusables.length === 0) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
       }
     };
 
@@ -95,11 +98,16 @@ export default function Navigation() {
 
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('mousedown', handlePointerDown);
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsOpen(false);
+    };
+    desktop.addEventListener('change', closeOnDesktop);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('mousedown', handlePointerDown);
+      desktop.removeEventListener('change', closeOnDesktop);
     };
   }, [isOpen]);
 
@@ -108,13 +116,20 @@ export default function Navigation() {
 
   return (
     <nav
+      ref={navRef}
+      aria-label="Primary navigation"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setIsOpen(false);
+        }
+      }}
       className={`page-gutter sticky top-0 z-50 isolate w-full border-b pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-300 ${
         isScrolled
           ? 'border-line bg-paper md:bg-paper/95 md:backdrop-blur-md'
           : 'border-line bg-paper md:border-transparent md:bg-transparent'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between py-3 sm:py-4">
+      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 py-3 sm:py-4">
         <Link
           href="/"
           className="inline-flex min-h-11 items-center text-base font-semibold tracking-[-0.025em] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-lg"
@@ -122,7 +137,7 @@ export default function Navigation() {
           <BrandMark />
         </Link>
 
-        <div className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <div className="hidden min-w-0 flex-wrap items-center gap-x-5 gap-y-2 lg:flex xl:gap-x-7">
           {links.map((link) => {
             const isActive = activeSection === link.sectionId;
             return (
@@ -160,9 +175,8 @@ export default function Navigation() {
         <div
           ref={menuRef}
           id="mobile-menu"
-          className={`mobile-menu-viewport absolute left-0 right-0 top-full z-10 overflow-y-auto border-b border-line bg-paper transition-all duration-200 ease-out lg:hidden ${
-            isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
-          }`}
+          hidden={!isOpen}
+          className="mobile-menu-viewport absolute left-0 right-0 top-full z-10 overflow-y-auto overscroll-contain border-b border-line bg-paper shadow-lg lg:hidden"
         >
           <div className="page-gutter mx-auto flex max-w-7xl flex-col gap-1 py-5">
             {links.map((link) => {

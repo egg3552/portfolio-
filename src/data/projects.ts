@@ -72,27 +72,27 @@ export const projects: Project[] = [
     desktopImage: '/projects/soundsgood-desktop.png',
     mobileImage: '/projects/soundsgood-mobile.png',
     context:
-      'A live consumer travel-planning product designed to help people turn destination ideas and personal preferences into usable itineraries.',
+      'A live consumer travel-planning product designed to help people discover places, organise favourites by city and plan their own days.',
     role:
       'Co-founder responsible across product direction, user experience, full-stack engineering, deployment and continued product development.',
     problem:
-      'Trip planning is spread across discovery tools, saved lists, maps and notes. SoundsGood brings preference-led discovery and itinerary generation into one connected experience.',
+      'Trip planning is spread across discovery tools, saved lists, maps and notes. SoundsGood connects place discovery, city collections and manual day planning in one experience.',
     functionality: [
-      'Anonymous planning with a free monthly allowance',
-      'Swipe-based place discovery shaped by user preferences',
-      'AI-assisted itineraries with routes, timing and budget context',
-      'Saved itineraries, collaboration and budget tracking for subscribers',
+      'Interactive public preview of swipe-based place discovery',
+      'Swipe-based discovery with destination and budget filters',
+      'City-organised favourites with notes and visited markers',
+      'Manual day planning, collaborative trips and social features',
       'Google Places data integrated into destination discovery',
-      'Free, monthly and annual product tiers',
+      'Monthly and annual subscriptions with secure checkout',
     ],
     decisions: [
-      'Allowed visitors to try the principal planning journey without creating an account.',
-      'Separated place discovery from itinerary generation to keep each decision focused.',
+      'Offered an interactive sample so visitors can explore the discovery experience before subscribing.',
+      'Kept place discovery, city collections and manual day planning connected while giving each task a clear focus.',
       'Designed responsive flows around the mobile context in which people commonly plan and use trips.',
-      'Made free and paid boundaries visible before users invest time in the product.',
+      'Made subscription requirements visible before visitors start the planning journey.',
     ],
     outcome:
-      'A live SaaS product with working free and paid journeys. It remains under active iteration; no unverified user, revenue or conversion figures are claimed here.',
+      'A live subscription product with an interactive public preview, place discovery and personal trip collections. It remains under active iteration; no unverified user, revenue or conversion figures are claimed here.',
     serviceSlug: 'web-app-development',
     serviceLabel: 'Custom web application development',
   },

@@ -161,7 +161,7 @@ export default async function ProjectCaseStudy({
                   <p className="section-label mt-4 text-muted">{project.contextLabel}</p>
                 </div>
                 <div className="lg:col-span-8">
-                  <h1 className="max-w-5xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-ink sm:text-6xl lg:text-8xl">
+                  <h1 className="max-w-5xl text-4xl font-semibold leading-[1.06] tracking-[-0.055em] text-ink sm:text-6xl lg:text-7xl xl:text-8xl">
                     {project.title}
                   </h1>
                   <p className="mt-7 max-w-3xl text-lg leading-8 text-muted sm:text-xl">
@@ -173,7 +173,7 @@ export default async function ProjectCaseStudy({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-12 items-center gap-2 border border-ink bg-ink px-5 text-sm font-semibold text-paper-light transition-colors hover:border-accent hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
-                      aria-label={`Visit ${project.title} live (opens in a new tab)`}
+                      aria-label={`Visit live product (opens in a new tab): ${project.title}`}
                     >
                       Visit live product
                       <ArrowUpRight size={16} aria-hidden="true" />
@@ -237,13 +237,13 @@ export default async function ProjectCaseStudy({
                     <Image
                       src={project.desktopImage}
                       alt={`${project.title} shown at desktop width`}
-                      width={1425}
-                      height={891}
+                      width={project.slug === 'soundsgood' ? 1440 : 1425}
+                      height={project.slug === 'soundsgood' ? 900 : 891}
                       sizes="(min-width: 1024px) 950px, 100vw"
                       className="h-auto w-full"
                     />
                   </div>
-                  <figcaption className="section-label mt-3 text-paper/50">Desktop interface</figcaption>
+                  <figcaption className="section-label mt-3 text-paper/70">Desktop interface</figcaption>
                 </figure>
 
                 <figure className="mx-auto w-full max-w-[390px] lg:max-w-none">
@@ -257,7 +257,7 @@ export default async function ProjectCaseStudy({
                       className="h-auto w-full"
                     />
                   </div>
-                  <figcaption className="section-label mt-3 text-paper/50">Mobile interface</figcaption>
+                  <figcaption className="section-label mt-3 text-paper/70">Mobile interface</figcaption>
                 </figure>
               </div>
             </div>

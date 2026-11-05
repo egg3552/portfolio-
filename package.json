@@ -8,13 +8,16 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/normalize-static-export.mjs",
     "export": "next build",
+    "postexport": "node scripts/normalize-static-export.mjs",
+    "test:export": "node --test scripts/normalize-static-export.test.mjs",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
     "lucide-react": "^1.14.0",
-    "next": "16.2.12",
+    "next": "16.4.5",
     "react": "18.2.0",
     "react-dom": "18.2.0"
   },
@@ -24,9 +27,9 @@
     "@types/react-dom": "^18",
     "autoprefixer": "^10.4.19",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.2.12",
-    "postcss": "8.5.18",
-    "sharp": "0.35.0",
+    "eslint-config-next": "16.4.5",
+    "postcss": "8.5.32",
+    "sharp": "0.35.5",
     "tailwindcss": "^3.4.7",
     "typescript": "^5"
   },

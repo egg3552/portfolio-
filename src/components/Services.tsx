@@ -36,7 +36,7 @@ export default function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="page-gutter scroll-mt-24 border-y border-line bg-paper-light py-20 sm:py-24 lg:py-32"
+      className="page-gutter border-y border-line bg-paper-light py-20 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl">
         <header className="grid gap-8 lg:grid-cols-12 lg:gap-10">

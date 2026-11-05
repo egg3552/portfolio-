@@ -4,7 +4,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(5rem + env(safe-area-inset-top));
+  scroll-padding-top: calc(var(--navigation-height, 4.75rem) + 0.75rem);
   background: #f3f0e7;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -14,10 +14,24 @@ body {
   background-color: #f3f0e7;
   color: #1c1c19;
   overflow-x: clip;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep keyboard focus visible on links in every colour scheme. */
+:where(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+h1, h2, h3, h4 {
+  overflow-wrap: anywhere;
+}
+
+.grid > * {
+  min-width: 0;
 }
 
 body::before {
@@ -68,13 +82,11 @@ body::before {
   }
 
   .hero-viewport {
-    min-height: calc(100vh - 4rem);
-    min-height: calc(100dvh - 4rem);
+    min-height: calc(100svh - var(--navigation-height, 4.75rem));
   }
 
   .mobile-menu-viewport {
-    max-height: calc(100vh - 4.25rem - env(safe-area-inset-top));
-    max-height: calc(100dvh - 4.25rem - env(safe-area-inset-top));
+    max-height: calc(100svh - var(--navigation-height, 4.25rem));
   }
 
   .section-label {
