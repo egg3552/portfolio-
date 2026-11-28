@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 html {
+  --navigation-height: calc(4.25rem + 1px + env(safe-area-inset-top, 0px));
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--navigation-height, 4.75rem) + 0.75rem);
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
   background: #f3f0e7;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -82,11 +83,12 @@ body::before {
   }
 
   .hero-viewport {
-    min-height: calc(100svh - var(--navigation-height, 4.75rem));
+    min-height: calc(100svh - var(--navigation-height));
   }
 
   .mobile-menu-viewport {
-    max-height: calc(100svh - var(--navigation-height, 4.25rem));
+    max-height: calc(100dvh - var(--navigation-height));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   .section-label {
@@ -114,6 +116,10 @@ body::before {
 }
 
 @media (min-width: 640px) {
+  html {
+    --navigation-height: calc(4.75rem + 1px + env(safe-area-inset-top, 0px));
+  }
+
   .page-gutter {
     padding-left: max(2rem, env(safe-area-inset-left));
     padding-right: max(2rem, env(safe-area-inset-right));
@@ -121,6 +127,10 @@ body::before {
 }
 
 @media (min-width: 1024px) {
+  html {
+    scroll-padding-top: calc(var(--navigation-height) + 0.75rem);
+  }
+
   .page-gutter {
     padding-left: max(3rem, env(safe-area-inset-left));
     padding-right: max(3rem, env(safe-area-inset-right));

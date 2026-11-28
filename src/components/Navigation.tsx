@@ -33,7 +33,7 @@ export default function Navigation() {
     };
     updateHeight();
     const observer = new ResizeObserver(updateHeight);
-    observer.observe(nav);
+    observer.observe(nav, { box: 'border-box' });
     return () => {
       observer.disconnect();
       if (previousHeight) root.style.setProperty('--navigation-height', previousHeight);
@@ -123,10 +123,10 @@ export default function Navigation() {
           setIsOpen(false);
         }
       }}
-      className={`page-gutter sticky top-0 z-50 isolate w-full border-b pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-300 ${
+      className={`page-gutter relative z-50 isolate w-full border-b pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color,backdrop-filter] duration-300 lg:sticky lg:top-0 ${
         isScrolled
-          ? 'border-line bg-paper md:bg-paper/95 md:backdrop-blur-md'
-          : 'border-line bg-paper md:border-transparent md:bg-transparent'
+          ? 'border-line bg-paper lg:bg-paper/95 lg:backdrop-blur-md'
+          : 'border-line bg-paper lg:border-transparent lg:bg-transparent'
       }`}
     >
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 py-3 sm:py-4">
