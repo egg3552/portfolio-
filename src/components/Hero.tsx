@@ -20,13 +20,13 @@ export default function Hero() {
               id="hero-heading"
               className="max-w-5xl text-[clamp(2.5rem,6.5vw,6.5rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-ink"
             >
-              Brochure websites.
-              <span className="block font-normal text-muted">Full web apps.</span>
-              <span className="block font-normal text-accent">Tailored SEO.</span>
+              Web apps.
+              <span className="block font-normal text-muted">iOS apps.</span>
+              <span className="block font-normal text-accent">Android apps.</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:mt-8 sm:text-xl">
-              M.A. Studio designs, builds, tests, and deploys completely bespoke digital products, with an SEO approach tailored to each one.
+              I design and build custom apps for founders and businesses. Whether your customers need to book on their phones or your team needs one place to manage the work, I build both sides of the product.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
@@ -49,11 +49,11 @@ export default function Hero() {
           <aside className="border-t border-line pt-7 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0" aria-label="M.A. Studio approach">
             <p className="section-label text-accent">One studio, full-stack delivery</p>
             <p className="mt-5 text-2xl font-medium leading-snug tracking-[-0.025em] text-ink sm:text-3xl">
-              Built with product experience earned by taking SoundsGood from idea to working SaaS.
+              As co-founder of SoundsGood, I built tools for travellers to discover places, save favourites and plan trips together.
             </p>
             <div className="mt-10 border-t border-line pt-5">
               <p className="text-sm leading-relaxed text-muted">
-                Strategy, UX, frontend, backend, deployment, and iteration — handled directly from first brief to launch.
+                You work directly with me on the screens your customers use and the software that runs behind them.
               </p>
             </div>
           </aside>

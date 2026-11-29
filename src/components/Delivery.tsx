@@ -3,18 +3,18 @@ import { Clock, ShieldCheck, Zap } from 'lucide-react';
 const points = [
   {
     icon: <Zap size={19} aria-hidden="true" />,
-    title: 'Fast turnaround',
-    description: 'Agreed brochure-site scopes can move from approved brief and content to launch in as little as two days.',
+    title: 'Define the first release',
+    description: 'We map one complete journey, such as booking a visit, and agree which screens and features belong in the first version.',
   },
   {
     icon: <ShieldCheck size={19} aria-hidden="true" />,
-    title: 'Production standards',
-    description: 'Clean, responsive, accessible code that meets the same standards as a longer build.',
+    title: 'Try a working build',
+    description: 'Use the app with sample data and walk through the same tasks as your customers or staff. Your feedback shapes the next build.',
   },
   {
     icon: <Clock size={19} aria-hidden="true" />,
-    title: 'Clear timeline',
-    description: 'The delivery window begins after the brief, content, assets, scope, and kickoff approval are complete.',
+    title: 'Prepare for launch',
+    description: 'We check the agreed devices and workflows, prepare the web deployment or store submission, and walk through the code handover.',
   },
 ];
 
@@ -30,7 +30,7 @@ export default function Delivery() {
           <div className="lg:col-span-4">
             <p className="section-label flex items-center gap-2 text-accent">
               <Clock size={14} aria-hidden="true" />
-              48-hour brochure website delivery
+              App development process
             </p>
           </div>
           <div className="lg:col-span-8">
@@ -38,10 +38,10 @@ export default function Delivery() {
               id="delivery-heading"
               className="max-w-4xl text-4xl font-semibold leading-[1.04] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl"
             >
-              Focused brochure websites can launch in as little as 48 hours.
+              From your first brief to your first release.
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              This fast-track window applies only to agreed brochure website scopes once the brief, content, assets, and kickoff approval are complete. Full web apps receive a clear timeline based on product scope.
+              You work with the developer at each milestone. Before coding begins, we agree what the app should do, where it will run and how you’ll test it.
             </p>
           </div>
         </div>

@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: "/og-ma-studio-green.png",
+        url: "/og-ma-studio-apps.png",
         width: 1200,
         height: 630,
         alt: SITE_TITLE,
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/og-ma-studio-green.png"],
+    images: ["/og-ma-studio-apps.png"],
   },
 };
 

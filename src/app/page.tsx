@@ -30,7 +30,7 @@ const homepageJsonLd = {
       url: absoluteUrl('/#about'),
       jobTitle: 'Full-Stack Developer and SaaS Co-Founder',
       description:
-        'Founder of M.A. Studio, delivering bespoke business websites, custom web applications, and tailored SEO.',
+        'Founder of M.A. Studio, building custom web, iOS and Android applications for clients.',
       sameAs: ['https://github.com/egg3552'],
       worksFor: { '@id': ORGANIZATION_ID },
       knowsAbout: [
@@ -61,7 +61,7 @@ const homepageJsonLd = {
       description: SITE_DESCRIPTION,
       logo: {
         '@type': 'ImageObject',
-        url: absoluteUrl('/og-ma-studio-green.png'),
+        url: absoluteUrl('/og-ma-studio-apps.png'),
         width: 1200,
         height: 630,
       },
@@ -71,7 +71,8 @@ const homepageJsonLd = {
         name: 'United Kingdom',
       },
       knowsAbout: [
-        'Bespoke Business Websites',
+        'iOS App Development',
+        'Android App Development',
         'Custom Web Application Development',
         'Tailored SEO',
         'Product Design',

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { services } from '@/data/services';
 import BrandMark from './BrandMark';
 
 export default function Footer() {
@@ -13,16 +14,16 @@ export default function Footer() {
               <BrandMark inverse />
             </div>
             <p className="mt-4 max-w-md text-sm leading-6 text-paper/60">
-              Brochure websites, full web apps, and product-specific SEO — designed and built by a founder-led studio.
+              Custom web, iOS and Android apps for clients across the UK. Designed and built by Matthew Alden.
             </p>
           </div>
 
           <div className="lg:col-span-3">
             <h3 className="section-label text-paper/60">Services</h3>
             <ul className="mt-3 text-sm text-paper/70">
-              <li><Link href="/services/bespoke-websites/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Bespoke websites</Link></li>
-              <li><Link href="/services/web-app-development/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Web app development</Link></li>
-              <li><Link href="/services/tailored-seo/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Tailored SEO</Link></li>
+              {services.map((service) => (
+                <li key={service.slug}><Link href={`/services/${service.slug}/`} className="inline-flex min-h-11 items-center transition-colors hover:text-white">{service.shortTitle}</Link></li>
+              ))}
             </ul>
           </div>
 
@@ -51,7 +52,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-2 pt-7 text-xs text-paper/60 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {currentYear} M.A. Studio. All rights reserved.</p>
-          <p>Websites · Web apps · SEO · UK-wide</p>
+          <p>Web · iOS · Android · UK-wide</p>
         </div>
       </div>
     </footer>

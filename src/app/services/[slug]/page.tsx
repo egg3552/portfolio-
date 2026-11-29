@@ -33,7 +33,7 @@ export async function generateMetadata({
 
   const pagePath = `/services/${service.slug}/`;
   const image = {
-    url: '/og-ma-studio-green.png',
+    url: '/og-ma-studio-apps.png',
     width: 1200,
     height: 630,
     alt: `${service.shortTitle} from M.A. Studio`,

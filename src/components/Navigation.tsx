@@ -85,7 +85,7 @@ export default function Navigation() {
       }
     };
 
-    const handlePointerDown = (e: MouseEvent) => {
+    const handlePointerDown = (e: PointerEvent) => {
       const target = e.target as Node;
       if (
         menuRef.current?.contains(target) ||
@@ -97,7 +97,7 @@ export default function Navigation() {
     };
 
     document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('pointerdown', handlePointerDown);
     const desktop = window.matchMedia('(min-width: 1024px)');
     const closeOnDesktop = () => {
       if (desktop.matches) setIsOpen(false);
@@ -106,7 +106,7 @@ export default function Navigation() {
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
       desktop.removeEventListener('change', closeOnDesktop);
     };
   }, [isOpen]);
@@ -123,16 +123,16 @@ export default function Navigation() {
           setIsOpen(false);
         }
       }}
-      className={`page-gutter relative z-50 isolate w-full border-b pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color,backdrop-filter] duration-300 lg:sticky lg:top-0 ${
+      className={`page-gutter site-navigation relative z-50 isolate w-full border-b pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color,backdrop-filter] duration-300 lg:sticky lg:top-0 ${
         isScrolled
           ? 'border-line bg-paper lg:bg-paper/95 lg:backdrop-blur-md'
           : 'border-line bg-paper lg:border-transparent lg:bg-transparent'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 py-3 sm:py-4">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-[8px] py-3 sm:py-4 lg:flex-wrap lg:gap-2">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center text-base font-semibold tracking-[-0.025em] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-lg"
+          className="inline-flex min-h-11 items-center whitespace-nowrap text-base font-semibold tracking-[-0.025em] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-lg"
         >
           <BrandMark />
         </Link>
@@ -164,7 +164,7 @@ export default function Navigation() {
         <button
           ref={toggleButtonRef}
           onClick={toggleMenu}
-          className="flex h-11 w-11 items-center justify-center text-ink transition-colors hover:bg-paper-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
+          className="flex h-[44px] w-[44px] shrink-0 items-center justify-center text-ink transition-colors hover:bg-paper-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"

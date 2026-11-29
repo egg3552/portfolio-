@@ -13,16 +13,16 @@ export default function Projects() {
           </div>
           <div className="lg:col-span-8">
             <h2 className="text-4xl font-semibold tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
-              Featured projects
+              Selected web applications
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-              Working products and clearly labelled portfolio concepts, documented through real interfaces and truthful project context.
+              Explore a property-care booking demo and SoundsGood, the travel planning product I co-founded. Each case study explains what I built and lets you try it.
             </p>
           </div>
         </header>
 
         <div className="grid gap-x-8 gap-y-14 pt-10 sm:gap-y-16 sm:pt-14 lg:grid-cols-2 lg:gap-y-24">
-          {projects.map((project, index) => (
+          {projects.filter((project) => project.serviceSlug === 'web-app-development').map((project, index) => (
             <article key={project.slug} className="group">
               <Link
                 href={`/work/${project.slug}/`}

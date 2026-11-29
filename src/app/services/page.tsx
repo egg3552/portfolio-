@@ -11,9 +11,9 @@ import {
   absoluteUrl,
 } from '@/lib/site';
 
-const title = 'Web Design, Web Apps & SEO Services UK';
+const title = 'Web, iOS & Android App Development Services UK';
 const description =
-  'Explore M.A. Studio services for bespoke business websites, custom web applications and tailored SEO across the UK.';
+  'Explore M.A. Studio services for custom web applications, iOS apps and Android apps across the UK.';
 const pageUrl = absoluteUrl('/services/');
 
 export const metadata: Metadata = {
@@ -28,10 +28,10 @@ export const metadata: Metadata = {
     siteName: 'M.A. Studio',
     images: [
       {
-        url: '/og-ma-studio-green.png',
+        url: '/og-ma-studio-apps.png',
         width: 1200,
         height: 630,
-        alt: 'M.A. Studio bespoke website, web app and SEO services',
+        alt: 'M.A. Studio web, iOS and Android app development',
       },
     ],
   },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/og-ma-studio-green.png'],
+    images: ['/og-ma-studio-apps.png'],
   },
 };
 
@@ -126,10 +126,10 @@ export default function ServicesPage() {
               </div>
               <div className="lg:col-span-8">
                 <h1 className="max-w-5xl text-4xl font-semibold leading-[1.06] tracking-[-0.055em] text-ink sm:text-6xl lg:text-7xl xl:text-8xl">
-                  Bespoke websites, web apps and tailored SEO.
+                  Custom apps for web, iOS and Android.
                 </h1>
                 <p className="mt-7 max-w-3xl text-lg leading-8 text-muted sm:text-xl">
-                  Three connected services for businesses that need a credible public presence, useful software, or a stronger search foundation—planned and delivered directly by the founder.
+                  Explore development for the platforms your customers and team use. Bespoke websites and search optimisation are also available for the public side of your business.
                 </p>
               </div>
             </div>
@@ -218,7 +218,7 @@ export default function ServicesPage() {
                 Not sure which scope fits?
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
-                Describe the problem, budget range and ideal launch date. The first reply can establish whether the work is a website, an application or a smaller SEO-led improvement.
+                Describe the problem, budget range and ideal launch date. Tell me who will use the app and what they need to get done.
               </p>
               <Link
                 href="/#contact"

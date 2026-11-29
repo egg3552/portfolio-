@@ -87,6 +87,7 @@ body::before {
   }
 
   .mobile-menu-viewport {
+    max-height: calc(100vh - var(--navigation-height));
     max-height: calc(100dvh - var(--navigation-height));
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
@@ -138,6 +139,11 @@ body::before {
 }
 
 @media (max-width: 639px) {
+  .site-navigation {
+    padding-left: max(min(6vw, 24px), env(safe-area-inset-left, 0px));
+    padding-right: max(min(6vw, 24px), env(safe-area-inset-right, 0px));
+  }
+
   .section-label {
     line-height: 1.45;
     letter-spacing: 0.12em;

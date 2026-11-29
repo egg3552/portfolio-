@@ -1,10 +1,10 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
 
 const enquiryHref =
-  'mailto:matthewalden2@gmail.com?subject=Project%20enquiry%20%E2%80%94%20M.A.%20Studio&body=Service%20needed%3A%0A%0ABudget%20range%3A%0A%0AIdeal%20launch%20date%3A%0A%0AProject%20overview%3A%0A';
+  'mailto:matthewalden2@gmail.com?subject=Project%20enquiry%20%E2%80%94%20M.A.%20Studio&body=Target%20platforms%20(web,%20iOS,%20Android)%3A%0A%0ABudget%20range%3A%0A%0AIdeal%20launch%20date%3A%0A%0AWho%20will%20use%20the%20app%20and%20what%20should%20they%20be%20able%20to%20do%3A%0A';
 
 const briefPrompts = [
-  { label: 'Service', value: 'Website, web app or tailored SEO' },
+  { label: 'Platforms', value: 'Web, iOS, Android or a combination' },
   { label: 'Investment', value: 'The working budget range' },
   { label: 'Timeline', value: 'The ideal launch date' },
 ];
@@ -23,7 +23,7 @@ export default function Contact() {
 
           <div className="lg:col-span-8">
             <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.05em] text-ink sm:text-5xl lg:text-7xl">
-              Let’s build something clear, useful, and made to last.
+              What should your app help people do?
             </h2>
 
             <a

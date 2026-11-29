@@ -26,25 +26,6 @@ interface OptionalService {
 const products: Product[] = [
   {
     number: '01',
-    name: 'Bespoke business website',
-    price: '£500',
-    priceNote: 'Fixed introductory price',
-    headlineItems: [
-      'Completely bespoke design',
-      'Up to five public-facing pages',
-      'Responsive across mobile, tablet and desktop',
-      'Tailored SEO',
-      'Deployment and launch',
-    ],
-    detailItems: [
-      'Contact forms and essential business functionality',
-      '30 days of post-launch bug-fix support',
-      'Complete ownership of the custom website code after final payment',
-      'No restrictive website builders or platform lock-in',
-    ],
-  },
-  {
-    number: '02',
     name: 'Starter business web app',
     price: '£2,500',
     from: true,
@@ -66,6 +47,23 @@ const products: Product[] = [
       'Deployment and launch',
       '30 days of post-launch bug-fix support',
       'Complete ownership of the custom application code after final payment',
+    ],
+  },
+  {
+    number: '02',
+    name: 'iOS and Android apps',
+    price: 'By quote',
+    priceNote: 'One platform or both',
+    suitableFor: 'For a customer app, a mobile companion to an existing service or a tool your team uses in the field.',
+    headlineItems: [
+      'A first release built around your users’ main tasks',
+      'Mobile screen design and backend integration',
+      'Test builds for the agreed platforms',
+      'App Store or Google Play submission support',
+    ],
+    detailItems: [
+      'We agree supported devices, integrations and testing milestones before quoting.',
+      'Your written scope sets out the release plan, handover and ongoing support.',
     ],
   },
   {
@@ -169,10 +167,10 @@ export default function Pricing() {
               id="pricing-heading"
               className="max-w-4xl text-4xl font-semibold leading-[1.04] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl"
             >
-              Clear scope. Clear investment. No platform lock-in.
+              What will your app cost?
             </h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">
-              Headline scope is shown below. Starting prices are confirmed through a written project scope before work begins; open each package for the full boundary.
+              Web apps start at £2,500. For iOS and Android, we quote around the devices, features and backend your first release needs.
             </p>
           </div>
         </header>
@@ -240,7 +238,7 @@ export default function Pricing() {
               Flexible infrastructure
             </h3>
             <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
-              Hosting and domain management are optional. Your website, application and domain remain transferable.
+              For a standalone website, see the <Link className="underline underline-offset-4" href="/services/bespoke-websites/">£500 business website package</Link>. Hosting and domain management are optional. Your website, application and domain remain transferable.
             </p>
           </div>
           <div className="divide-y divide-line border-y border-line lg:col-span-8">

@@ -1,33 +1,33 @@
-import { ArrowRight, LayoutTemplate, PanelsTopLeft, Search } from 'lucide-react';
+import { ArrowRight, PanelsTopLeft, Smartphone, TabletSmartphone } from 'lucide-react';
 import Link from 'next/link';
 
 const services = [
   {
-    icon: <LayoutTemplate size={20} aria-hidden="true" />,
-    number: '01',
-    title: 'Brochure websites',
-    description:
-      'Completely bespoke, responsive sites that explain your offer clearly, build trust, and turn attention into enquiries.',
-    detail: 'Focused scopes available with 48-hour delivery',
-    href: '/services/bespoke-websites/',
-  },
-  {
     icon: <PanelsTopLeft size={20} aria-hidden="true" />,
-    number: '02',
-    title: 'Full web apps',
+    number: '01',
+    title: 'Web apps',
     description:
-      'Purpose-built digital products with polished interfaces, secure backend logic, databases, accounts, and integrations.',
-    detail: 'Full-stack product design and development',
+      'Give customers a place to book, or your team a dashboard to manage jobs, payments and records from a browser.',
+    detail: 'Portals, dashboards and SaaS products',
     href: '/services/web-app-development/',
   },
   {
-    icon: <Search size={20} aria-hidden="true" />,
-    number: '03',
-    title: 'Tailored SEO',
+    icon: <Smartphone size={20} aria-hidden="true" />,
+    number: '02',
+    title: 'iOS apps',
     description:
-      'A product-specific SEO approach shaped around your audience, market, search intent, content, and technical foundations.',
-    detail: 'Tailored to each product — never one-size-fits-all',
-    href: '/services/tailored-seo/',
+      'Put your service on iPhone, from the first sign-in to the tasks customers come back for. Try a working build with your testers before launch.',
+    detail: 'iPhone design and TestFlight builds',
+    href: '/services/ios-app-development/',
+  },
+  {
+    icon: <TabletSmartphone size={20} aria-hidden="true" />,
+    number: '03',
+    title: 'Android apps',
+    description:
+      'Help customers or field teams get work done on Android. Plan for the screens they carry, the permissions they need and the connections they use.',
+    detail: 'Device testing and Google Play release',
+    href: '/services/android-app-development/',
   },
 ];
 
@@ -48,10 +48,10 @@ export default function Services() {
               id="services-heading"
               className="max-w-4xl text-4xl font-semibold leading-[1.04] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl"
             >
-              Digital work shaped around your product.
+              Where will people use your app?
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              From focused company sites to complete applications, every build combines bespoke development with SEO tailored to what you sell and who needs it.
+              Start with the job your users need to do. We can build for one platform first or connect web and mobile through a shared backend.
             </p>
           </div>
         </header>
