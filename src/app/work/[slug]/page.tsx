@@ -34,11 +34,12 @@ export async function generateMetadata({
 
   const title = project.seoTitle;
   const pageUrl = `/work/${project.slug}/`;
+  const isIosApp = project.serviceSlug === 'ios-app-development';
   const image = {
     url: project.desktopImage,
-    width: 1425,
-    height: 891,
-    alt: `${project.title} desktop interface`,
+    width: isIosApp ? 900 : 1425,
+    height: isIosApp ? 1200 : 891,
+    alt: `${project.title} ${isIosApp ? "iPad" : "desktop"} interface`,
   };
 
   return {
@@ -74,6 +75,8 @@ export default async function ProjectCaseStudy({
     notFound();
   }
 
+  const isIosApp = project.serviceSlug === 'ios-app-development';
+  const liveLabel = isIosApp ? 'View on the App Store' : 'Visit live product';
   const position = projects.findIndex((item) => item.slug === project.slug) + 1;
   const pageUrl = absoluteUrl(`/work/${project.slug}/`);
   const caseStudyJsonLd = {
@@ -92,8 +95,8 @@ export default async function ProjectCaseStudy({
         image: {
           '@type': 'ImageObject',
           url: absoluteUrl(project.desktopImage),
-          width: 1425,
-          height: 891,
+          width: isIosApp ? 900 : 1425,
+          height: isIosApp ? 1200 : 891,
         },
         author: { '@id': PERSON_ID },
         creator: { '@id': PERSON_ID },
@@ -173,9 +176,9 @@ export default async function ProjectCaseStudy({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-12 items-center gap-2 border border-ink bg-ink px-5 text-sm font-semibold text-paper-light transition-colors hover:border-accent hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
-                      aria-label={`Visit live product (opens in a new tab): ${project.title}`}
+                      aria-label={`${liveLabel} (opens in a new tab): ${project.title}`}
                     >
-                      Visit live product
+                      {liveLabel}
                       <ArrowUpRight size={16} aria-hidden="true" />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>
@@ -223,41 +226,41 @@ export default async function ProjectCaseStudy({
                 </div>
                 <div className="lg:col-span-8">
                   <h2 id="interface-heading" className="text-4xl font-semibold tracking-[-0.045em] text-paper-light sm:text-5xl">
-                    Built for desktop and mobile
+                    {isIosApp ? 'Built for iPad and iPhone' : 'Built for desktop and mobile'}
                   </h2>
                   <p className="mt-5 max-w-2xl text-base leading-7 text-paper/65">
-                    These screenshots were captured from the live deployed project, not from a design mock-up.
+                    {isIosApp ? 'Screenshots from the published App Store listing.' : 'These screenshots were captured from the live deployed project, not from a design mock-up.'}
                   </p>
                 </div>
               </div>
 
               <div className="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(220px,0.28fr)] lg:gap-10">
-                <figure>
+                <figure className={isIosApp ? 'mx-auto w-full max-w-md' : undefined}>
                   <div className="overflow-hidden border border-paper/25 bg-paper-light p-2 sm:p-3">
                     <Image
                       src={project.desktopImage}
-                      alt={`${project.title} shown at desktop width`}
-                      width={project.slug === 'soundsgood' ? 1440 : 1425}
-                      height={project.slug === 'soundsgood' ? 900 : 891}
+                      alt={`${project.title} ${isIosApp ? 'on iPad' : 'shown at desktop width'}`}
+                      width={isIosApp ? 900 : project.slug === 'soundsgood' ? 1440 : 1425}
+                      height={isIosApp ? 1200 : project.slug === 'soundsgood' ? 900 : 891}
                       sizes="(min-width: 1024px) 950px, 100vw"
                       className="h-auto w-full"
                     />
                   </div>
-                  <figcaption className="section-label mt-3 text-paper/70">Desktop interface</figcaption>
+                  <figcaption className="section-label mt-3 text-paper/70">{isIosApp ? 'iPad library' : 'Desktop interface'}</figcaption>
                 </figure>
 
                 <figure className="mx-auto w-full max-w-[390px] lg:max-w-none">
                   <div className="overflow-hidden border border-paper/25 bg-paper-light p-2">
                     <Image
                       src={project.mobileImage}
-                      alt={`${project.title} shown at mobile width`}
-                      width={390}
-                      height={844}
+                      alt={`${project.title} ${isIosApp ? 'keyboard on iPhone' : 'shown at mobile width'}`}
+                      width={isIosApp ? 506 : 390}
+                      height={isIosApp ? 1100 : 844}
                       sizes="(min-width: 1024px) 300px, 390px"
                       className="h-auto w-full"
                     />
                   </div>
-                  <figcaption className="section-label mt-3 text-paper/70">Mobile interface</figcaption>
+                  <figcaption className="section-label mt-3 text-paper/70">{isIosApp ? 'iPhone keyboard' : 'Mobile interface'}</figcaption>
                 </figure>
               </div>
             </div>

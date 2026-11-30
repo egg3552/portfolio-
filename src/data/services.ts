@@ -106,7 +106,7 @@ export const services: ServicePage[] = [
       { title: 'Test on iPhone', description: 'Invite testers through TestFlight and review how the app behaves with real inputs.' },
       { title: 'Submit for review', description: 'Prepare screenshots, privacy information and a release build for your developer account.' },
     ],
-    proofSlugs: ['soundsgood'],
+    proofSlugs: ['frostoji', 'soundsgood'],
     investmentLabel: 'Quoted for your iOS release',
     investmentDescription: 'The quote sets out the screens, backend work, supported devices and release support for your first version.',
     boundaryNote: 'Apple reviews submissions. We agree a target submission date and plan for review feedback before scheduling the public launch.',

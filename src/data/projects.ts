@@ -15,11 +15,38 @@ export interface Project {
   functionality: string[];
   decisions: string[];
   outcome: string;
-  serviceSlug: 'bespoke-websites' | 'web-app-development';
+  serviceSlug: 'bespoke-websites' | 'web-app-development' | 'ios-app-development';
   serviceLabel: string;
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'frostoji',
+    title: 'Frostoji Kaomoji Keyboard',
+    seoTitle: 'Frostoji Kaomoji Keyboard for iPhone and iPad',
+    seoDescription: 'Explore Frostoji, Matthew Alden’s iOS keyboard for finding, creating and typing Japanese text faces. See the app on iPhone and iPad and visit the App Store.',
+    contextLabel: 'Published iOS app',
+    summary: 'An iPhone and iPad keyboard for Japanese text faces. Find a kaomoji, make one of your own, or type a favourite straight into a conversation.',
+    tags: ['iOS', 'iPadOS', 'Keyboard extension'],
+    live: 'https://apps.apple.com/gb/app/frostoji-kaomoji-keyboard/id6839859173',
+    desktopImage: '/projects/frostoji-ipad-library.jpg',
+    mobileImage: '/projects/frostoji-iphone-keyboard.jpg',
+    context: 'Kaomoji use text characters to express a mood. Frostoji pairs a searchable library with a keyboard for writing them in compatible apps.',
+    role: 'I published Frostoji for iPhone and iPad under my name, Matthew Alden.',
+    problem: 'A face made from unusual characters is hard to recreate from memory. Finding one in the middle of a conversation should take just a few taps.',
+    functionality: [
+      'Search 713 faces across 17 categories, including animals and greetings.',
+      'Save favourites, organise collections and return to recently used faces from the keyboard.',
+      'Build a face by choosing eyes, a mouth, arms and decorations.',
+    ],
+    decisions: [
+      'Offer both tap-to-copy in the app and direct typing through the keyboard.',
+      'Keep saved faces on the device so the keyboard works offline with Full Access switched off.',
+    ],
+    outcome: 'Frostoji is available on the App Store. It is free to download, with a monthly Frostoji Plus subscription that unlocks the library, keyboard and face studio.',
+    serviceSlug: 'ios-app-development',
+    serviceLabel: 'iOS app development',
+  },
   {
     slug: 'fieldflow-property-care',
     title: 'FieldFlow Property Care',
