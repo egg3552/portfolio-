@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Analytics from "@/components/Analytics";
 import {
   OG_IMAGE,
   SITE_DESCRIPTION,
@@ -106,6 +107,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
+        <Analytics />
       </body>
     </html>
   );

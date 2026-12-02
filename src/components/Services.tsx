@@ -102,13 +102,22 @@ export default function Services() {
             </Link>{' '}
             for UK businesses.
           </p>
-          <Link
-            href="/services/"
-            className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-          >
-            View all services
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link
+              href="/solutions/"
+              className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 border-b border-line text-sm font-semibold text-muted transition-colors hover:border-accent hover:text-accent"
+            >
+              Browse by UK sector
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <Link
+              href="/services/"
+              className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              View all services
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

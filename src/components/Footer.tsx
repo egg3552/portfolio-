@@ -36,6 +36,7 @@ export default function Footer() {
             <h3 className="section-label text-paper/60">Explore</h3>
             <ul className="mt-3 text-sm text-paper/70">
               <li><Link href="/services/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">All services</Link></li>
+              <li><Link href="/solutions/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">UK solutions</Link></li>
               <li><Link href="/work/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Case studies</Link></li>
               <li><Link href="/tools/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Free UK tools</Link></li>
               <li><Link href="/guides/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">UK buyer guides</Link></li>

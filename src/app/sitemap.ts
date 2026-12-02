@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { guides } from "@/data/guides";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
+import { solutions } from "@/data/solutions";
 import { OG_IMAGE, SITE_LAST_UPDATED, absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -12,6 +13,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: service.updatedAt,
     changeFrequency: "monthly",
     priority: 0.9,
+  }));
+
+  const solutionRoutes: MetadataRoute.Sitemap = solutions.map((solution) => ({
+    url: absoluteUrl(`/solutions/${solution.slug}/`),
+    lastModified: solution.updatedAt,
+    changeFrequency: "monthly",
+    priority: 0.85,
   }));
 
   const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
@@ -68,6 +76,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     ...serviceRoutes,
+    {
+      url: absoluteUrl("/solutions/"),
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...solutionRoutes,
     {
       url: absoluteUrl("/work/"),
       lastModified: SITE_LAST_UPDATED,

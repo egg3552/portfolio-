@@ -41,6 +41,12 @@ export default function NotFound() {
               Explore services
             </Link>
             <Link
+              href="/solutions/"
+              className="inline-flex min-h-12 items-center border border-line px-6 py-3 text-sm font-semibold transition-colors hover:border-ink hover:bg-paper-light"
+            >
+              UK solutions
+            </Link>
+            <Link
               href="/work/"
               className="inline-flex min-h-12 items-center border border-line px-6 py-3 text-sm font-semibold transition-colors hover:border-ink hover:bg-paper-light"
             >

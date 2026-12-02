@@ -461,6 +461,299 @@ export const guides: Guide[] = [
     relatedServiceSlugs: ['tailored-seo', 'bespoke-websites', 'web-app-development'],
     relatedProjectSlugs: ['mental-wellness', 'northbridge-accountancy'],
   },
+  {
+    slug: 'freelance-app-developer-vs-uk-agency',
+    title: 'Freelance app developer vs UK agency: an honest comparison',
+    metaTitle: 'Freelance App Developer vs UK Agency Guide',
+    metaDescription:
+      'Compare hiring a UK freelance app studio vs a traditional agency across price, communication speed, code ownership and risk for SMEs and startups.',
+    eyebrow: 'Hiring guide',
+    summary:
+      'When a larger UK digital agency justifies its overhead — and when working directly with a founder-led full-stack studio ships faster at a fraction of the cost.',
+    publishedAt: '2026-12-02',
+    updatedAt: '2026-12-02',
+    readingTime: '5 min read',
+    sections: [
+      {
+        id: 'agency-vs-studio-comparison',
+        heading: 'Side-by-side comparison for UK founders and SMEs',
+        paragraphs: [
+          'Choosing between a freelance developer or boutique studio and a multi-department UK agency is rarely about who writes better code. It is about communication distance, overhead structure, and how big your first release genuinely needs to be.',
+        ],
+        table: {
+          caption: 'Founder-led UK studio vs traditional UK digital agency',
+          headers: ['Factor', 'Founder-led UK studio (e.g. M.A. Studio)', 'Traditional UK digital agency'],
+          rows: [
+            [
+              'Typical v1 budget',
+              'Web apps from £2,500–£10,000+; £500 bespoke websites.',
+              'Often £15,000–£60,000+ due to multi-role overheads.',
+            ],
+            [
+              'Who you speak with',
+              'Directly with the engineer designing and building the product.',
+              'Sales director first, then account manager relaying to developers.',
+            ],
+            [
+              'Decision speed',
+              'Same-day clarifications; typical email replies within one business hour.',
+              'Weekly status calls and formal change-request cycles.',
+            ],
+            [
+              'Best fit',
+              'SME portals, booking systems, startup MVPs, focused mobile apps.',
+              'Enterprise procurement needing 6+ specialists in parallel.',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'when-an-agency-makes-sense',
+        heading: 'When a larger agency is the better choice',
+        paragraphs: [
+          'If you need ISO-certified enterprise procurement, a 24/7 SLA operations desk, or six engineers shipping separate iOS, Android, data-science and DevOps workstreams simultaneously under a strict corporate deadline, a larger UK agency is worth its price.',
+        ],
+      },
+      {
+        id: 'when-founder-led-wins',
+        heading: 'When a founder-led UK studio delivers more value',
+        paragraphs: [
+          'For most independent UK businesses and seed-stage founders, every extra layer between you and the person writing the code adds cost and slows down feedback. Working directly with a full-stack developer means requirements do not get distorted through handovers, and your budget goes straight into working software.',
+          'To keep solo-studio risk low, look for three non-negotiables: a clear written scope before work begins, staged milestone payments tied to a working demonstration, and complete source-code ownership transferred to you after final payment.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What happens if I want to hire an in-house developer later?',
+        answer:
+          'Because M.A. Studio transfers full ownership of clean, standard TypeScript/React/Next.js or Django/PostgreSQL source code after final payment, another developer can take over cleanly without vendor lock-in.',
+      },
+      {
+        question: 'Are freelance UK studio quotes fixed or billed hourly?',
+        answer:
+          'At M.A. Studio, every project is quoted against a written scope with clear milestone payments (50/50 for websites; 50/25/25 for web applications) rather than unpredictable open-ended day rates.',
+      },
+      {
+        question: 'Can a single studio handle both design and backend engineering?',
+        answer:
+          'Yes — M.A. Studio designs the responsive user interface and builds the authentication, database, permissions and deployment together so both halves fit cleanly.',
+      },
+    ],
+    relatedServiceSlugs: ['web-app-development', 'ios-app-development', 'bespoke-websites'],
+    relatedProjectSlugs: ['soundsgood', 'fieldflow-property-care'],
+  },
+  {
+    slug: 'how-long-does-it-take-to-build-an-app-uk',
+    title: 'How long does it take to build a web or mobile app in the UK?',
+    metaTitle: 'How Long Does It Take to Build an App UK?',
+    metaDescription:
+      'Realistic UK timelines for bespoke websites, custom web apps and iOS/Android launches — including discovery, testing, App Store and Play review.',
+    eyebrow: 'Timeline planning',
+    summary:
+      'Realistic week-by-week delivery windows for bespoke business websites, custom web apps and iOS/Android releases — plus the bottlenecks that most often delay launches.',
+    publishedAt: '2026-12-02',
+    updatedAt: '2026-12-02',
+    readingTime: '5 min read',
+    sections: [
+      {
+        id: 'realistic-uk-timelines',
+        heading: 'Realistic UK build timelines by project type',
+        paragraphs: [
+          'Timelines depend far more on clarity of scope and decision speed than on coding speed alone. Here are realistic end-to-end windows once the written brief and core content are agreed:',
+        ],
+        table: {
+          caption: 'Typical UK website, web app and mobile app timelines',
+          headers: ['Project type', 'Typical window', 'Key stages included'],
+          rows: [
+            [
+              'Bespoke business website (up to 5 pages)',
+              '48 hours – 2 weeks',
+              'Content mapping, responsive design, build, technical SEO and launch checks (48h option once brief & assets are complete).',
+            ],
+            [
+              'Starter business web app (£2,500+)',
+              '3 – 5 weeks',
+              'Written scope, database & auth setup, one dashboard & core workflow, testing and production deployment.',
+            ],
+            [
+              'Expanded SaaS / multi-role web app (£5,000+)',
+              '5 – 9 weeks',
+              'Multiple roles, Stripe billing, email automation, external API integrations and staging sign-off.',
+            ],
+            [
+              'Custom iOS or Android app',
+              '4 – 10 weeks',
+              'Screen journeys, backend API integration, TestFlight / Play Console testing and store review cycles.',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'hidden-timeline-delays',
+        heading: 'Four things that quietly add weeks to a launch',
+        paragraphs: [
+          'Even a fast engineering build stalls if external dependencies are left until the final week:',
+        ],
+        bullets: [
+          'Apple Developer D-U-N-S verification: UK Limited companies need a D-U-N-S number before enrolling in the Apple Developer Program, which can take 1–2 weeks.',
+          'Google Play closed testing: New personal Play Console accounts require 12 testers opted in for 14 continuous days before production approval.',
+          'Waiting on third-party API keys, domain registrar access or Stripe identity checks.',
+          'Changing core user roles mid-build instead of locking version one and placing nice-to-have ideas into version two.',
+        ],
+      },
+      {
+        id: 'how-to-launch-faster',
+        heading: 'How to hit your target launch date reliably',
+        paragraphs: [
+          'Start developer-account enrolment and domain setup during week one rather than launch week, prepare sample data early so you can test the working build realistically, and use our free App Store & Google Play Launch Checklist to track external lead times alongside engineering milestones.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can a bespoke UK business website really launch in 48 hours?',
+        answer:
+          'Yes, for an agreed brochure-site scope of up to five pages once the brief, copy, assets and kickoff approval are complete. Larger custom web apps and mobile apps follow multi-week milestone schedules.',
+      },
+      {
+        question: 'When should I register my Apple Developer and Google Play accounts?',
+        answer:
+          'At the very start of the project — ideally the same week you approve the scope — so identity verification and testing tracks never hold back your launch date.',
+      },
+      {
+        question: 'Will I see progress before the final launch week?',
+        answer:
+          'Yes. Web applications include a working demonstration milestone before the second payment stage, and mobile apps include TestFlight or Play Console beta builds on your own phone.',
+      },
+    ],
+    relatedServiceSlugs: ['web-app-development', 'ios-app-development', 'android-app-development'],
+    relatedProjectSlugs: ['fieldflow-property-care', 'frostoji'],
+  },
+  {
+    slug: 'how-to-scope-an-mvp-without-wasting-budget',
+    title: 'How to scope an MVP without wasting budget',
+    metaTitle: 'How to Scope a Startup MVP in the UK',
+    metaDescription:
+      'A practical UK founder guide to scoping a web or mobile MVP without blowing your budget — choosing one core loop, cutting bloat and owning the code.',
+    eyebrow: 'Startup MVP strategy',
+    summary:
+      'A practical framework for UK founders turning a product idea into a focused, buildable version one that validates demand without burning cash on premature features.',
+    publishedAt: '2026-12-02',
+    updatedAt: '2026-12-02',
+    readingTime: '5 min read',
+    sections: [
+      {
+        id: 'define-one-core-loop',
+        heading: '1. Define the single core job version one must prove',
+        paragraphs: [
+          'The most expensive mistake early founders make is treating version one like a finished three-year roadmap. Every extra user role, settings tab and notification preference adds design, database, testing and maintenance cost before you know whether customers will pay.',
+          'Write one sentence describing the core loop: who arrives, what single job they complete, and what value they walk away with. For SoundsGood, that loop was discovering places, saving city favourites and organising a trip day. Everything else came after proving that core journey.',
+        ],
+      },
+      {
+        id: 'must-have-vs-v2',
+        heading: '2. Separate version-one essentials from version-two wishes',
+        paragraphs: [
+          'Use a strict cut line before asking for quotes:',
+        ],
+        bullets: [
+          'Keep in v1: Core user journey, clean authentication, server-side permission checks, reliable database schema, clear pricing/checkout if monetising, and mobile responsiveness.',
+          'Defer to v2: Complex in-app chat, custom analytics builders, multi-language localisation, dark-mode toggles, and native mobile apps if a responsive web app proves the demand first.',
+          'Keep manual behind the scenes at first: If an admin task happens twice a week during beta, handle it cleanly in a simple admin table before spending £2,000 automating it.',
+        ],
+      },
+      {
+        id: 'write-a-one-page-brief',
+        heading: '3. Write a one-page brief any developer can quote honestly',
+        paragraphs: [
+          'A sharp one-page brief beats a vague 30-page deck. List your target platforms (web, iOS, Android), your named user roles (e.g. customer + admin), 5–8 concrete user stories, any external tools it must connect to, your working GBP budget range and ideal launch window.',
+          'You can generate a clean structured starting brief in two minutes using M.A. Studio’s free UK App & Web App Cost Calculator.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the minimum realistic budget for a custom web MVP in the UK?',
+        answer:
+          'At M.A. Studio, focused starter web applications with secure authentication, up to two user roles, one dashboard and one principal workflow begin at £2,500, with expanded SaaS MVPs (payments, integrations, multiple roles) starting at £5,000.',
+      },
+      {
+        question: 'Should I use no-code or custom code for my MVP?',
+        answer:
+          'No-code tools can work for a quick internal prototype, but custom code pays off quickly if you need tailored UX, clean relational data, strong SEO on public pages, and full IP ownership without platform lock-in.',
+      },
+      {
+        question: 'Can you help narrow down my feature list before quoting?',
+        answer:
+          'Yes. Every M.A. Studio build starts by defining the exact version-one boundary in writing so you know what is included, what is deferred, and what each milestone costs.',
+      },
+    ],
+    relatedServiceSlugs: ['web-app-development', 'ios-app-development'],
+    relatedProjectSlugs: ['soundsgood', 'fieldflow-property-care', 'frostoji'],
+  },
+  {
+    slug: 'building-an-offline-ios-keyboard-extension',
+    title: 'Building an offline iOS keyboard extension without Full Access',
+    metaTitle: 'Offline iOS Keyboard Without Full Access',
+    metaDescription:
+      'Technical case notes from Frostoji on shipping an offline iOS and iPadOS keyboard extension without Full Access — privacy, App Groups and UX trade-offs.',
+    eyebrow: 'iOS engineering deep-dive',
+    summary:
+      'Practical engineering and UX decisions behind Frostoji Kaomoji Keyboard — why switching Full Access off builds user trust and how to keep search, favourites and custom faces fast offline.',
+    publishedAt: '2026-12-02',
+    updatedAt: '2026-12-02',
+    readingTime: '6 min read',
+    sections: [
+      {
+        id: 'why-avoid-full-access',
+        heading: 'Why avoiding "Allow Full Access" matters on iOS',
+        paragraphs: [
+          'When an iOS third-party keyboard requests Open Access ("Allow Full Access"), iOS displays a stark system warning telling the user that the developer could transmit everything they type — including passwords and sensitive messages — over the network.',
+          'For a utility like Frostoji Kaomoji Keyboard, users just want to search 713 Japanese text faces, tap favourites and type them straight into Messages or WhatsApp. Requiring network access creates unnecessary privacy friction and hurts onboarding conversion.',
+        ],
+      },
+      {
+        id: 'architecture-for-offline-speed',
+        heading: 'Designing a keyboard extension that stays fast and private',
+        paragraphs: [
+          'iOS keyboard extensions run in a tight memory sandbox compared to a full app. Keeping the keyboard responsive on both iPhone and iPad requires deliberate architectural choices:',
+        ],
+        bullets: [
+          'Bundle the static library locally: Shipping the categorised face dataset inside the app bundle makes browsing and searching instant with zero network latency or API failure modes.',
+          'Use on-device persistence for user state: Keeping favourites, custom-built faces and recently used items stored locally means the keyboard still works cleanly on aeroplanes, on the Tube, or with Full Access disabled.',
+          'Pair direct typing with tap-to-copy: Some users prefer not to install a system keyboard at all; offering instant tap-to-copy inside the main app ensures the product is immediately useful on first launch.',
+          'Respect iOS memory ceilings: Avoid heavy image caches or bloated dependencies inside the keyboard extension target so iOS never terminates the keyboard mid-conversation.',
+        ],
+      },
+      {
+        id: 'lessons-for-uk-app-founders',
+        heading: 'What this teaches founders planning an iOS app',
+        paragraphs: [
+          'Privacy-by-default is both an engineering advantage and a product advantage. Cutting unnecessary permissions speeds up Apple App Review, simplifies App Privacy nutrition labels, removes backend hosting costs for offline tasks and earns immediate user trust.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does an iOS keyboard extension require a backend server?',
+        answer:
+          'Not when the dataset and user collections live on-device. Keeping core utility features local eliminates server latency and lets the keyboard work completely offline.',
+      },
+      {
+        question: 'Can I inspect Frostoji live on the App Store?',
+        answer:
+          'Yes — Frostoji Kaomoji Keyboard is published on the UK App Store for iPhone and iPad, with a full breakdown available on the Frostoji case study page.',
+      },
+      {
+        question: 'Does M.A. Studio build custom iOS apps and extensions for clients?',
+        answer:
+          'Yes. M.A. Studio designs, builds and supports iOS apps from initial screen mapping and TestFlight beta builds through App Store review and submission.',
+      },
+    ],
+    relatedServiceSlugs: ['ios-app-development', 'android-app-development'],
+    relatedProjectSlugs: ['frostoji'],
+  },
 ];
 
 export function getGuide(slug: string) {
