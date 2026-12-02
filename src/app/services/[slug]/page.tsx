@@ -341,11 +341,19 @@ export default async function ServiceDetailPage({
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
-                  href="/#pricing"
+                  href="/tools/app-cost-calculator/"
                   className="inline-flex min-h-12 items-center gap-2 border border-ink px-5 text-sm font-semibold text-ink transition-colors hover:bg-paper-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                 >
-                  See all pricing
+                  Estimate with UK Cost Calculator
                 </Link>
+                {(service.slug === 'ios-app-development' || service.slug === 'android-app-development') && (
+                  <Link
+                    href="/tools/app-launch-checklist/"
+                    className="inline-flex min-h-12 items-center gap-2 border border-line px-5 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-paper-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+                  >
+                    App Launch Checklist
+                  </Link>
+                )}
                 <Link
                   href="/#contact"
                   className="inline-flex min-h-12 items-center gap-2 bg-ink px-6 text-sm font-semibold text-paper-light transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"

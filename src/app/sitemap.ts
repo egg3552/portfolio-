@@ -32,6 +32,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const toolRoutes: MetadataRoute.Sitemap = [
+    {
+      url: absoluteUrl("/tools/"),
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: absoluteUrl("/tools/app-cost-calculator/"),
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.95,
+    },
+    {
+      url: absoluteUrl("/tools/app-launch-checklist/"),
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+  ];
+
   return [
     {
       url: absoluteUrl("/"),
@@ -54,6 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     ...projectRoutes,
+    ...toolRoutes,
     {
       url: absoluteUrl("/guides/"),
       lastModified: SITE_LAST_UPDATED,

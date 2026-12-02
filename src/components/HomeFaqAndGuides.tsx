@@ -42,7 +42,7 @@ export default function HomeFaqAndGuides() {
       <div className="mx-auto max-w-7xl space-y-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-            <p className="section-label text-accent">UK buyer guides</p>
+            <p className="section-label text-accent">Free UK tools &amp; guides</p>
             <h2
               id="guides-faq-heading"
               className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl"
@@ -50,36 +50,87 @@ export default function HomeFaqAndGuides() {
               Clear answers before you scope.
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
-              Plain-English breakdowns on UK app budgets, choosing web vs mobile and avoiding platform lock-in.
+              Estimate your GBP budget, track App Store &amp; Google Play milestones, or read plain-English UK scoping guides.
             </p>
-            <Link
-              href="/guides/"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-            >
-              Read all {guides.length} UK guides
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+              <Link
+                href="/tools/"
+                className="inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+              >
+                Try free UK tools
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <Link
+                href="/guides/"
+                className="inline-flex min-h-11 items-center gap-2 border-b border-line text-sm font-semibold text-muted transition-colors hover:border-accent hover:text-accent"
+              >
+                All {guides.length} guides
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
-          <div className="grid gap-8 border-t border-ink pt-8 lg:col-span-8 lg:border-t-0 lg:pt-0 sm:grid-cols-3">
-            {featuredGuides.map((guide) => (
-              <article key={guide.slug} className="flex flex-col border-t border-line pt-5 lg:border-t lg:border-ink">
-                <p className="section-label text-muted">{guide.eyebrow}</p>
-                <h3 className="mt-3 text-lg font-semibold leading-snug tracking-[-0.02em] text-ink">
-                  <Link href={`/guides/${guide.slug}/`} className="transition-colors hover:text-accent">
-                    {guide.title}
+          <div className="space-y-8 lg:col-span-8">
+            <div className="grid gap-6 sm:grid-cols-2">
+              <article className="flex flex-col border border-ink bg-paper-light p-6">
+                <p className="section-label text-accent">Interactive calculator</p>
+                <h3 className="mt-3 text-xl font-semibold leading-snug tracking-[-0.025em] text-ink">
+                  <Link href="/tools/app-cost-calculator/" className="transition-colors hover:text-accent">
+                    UK App &amp; Web App Cost Calculator
                   </Link>
                 </h3>
-                <p className="mt-3 text-sm leading-6 text-muted">{guide.summary}</p>
+                <p className="mt-2.5 text-sm leading-6 text-muted">
+                  Pick platforms, user roles, payments and integrations for a realistic GBP range tied to M.A. Studio’s tiers.
+                </p>
                 <Link
-                  href={`/guides/${guide.slug}/`}
+                  href="/tools/app-cost-calculator/"
                   className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 border-b border-ink pt-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
                 >
-                  Read guide
+                  Estimate your project
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </article>
-            ))}
+
+              <article className="flex flex-col border border-ink bg-paper-light p-6">
+                <p className="section-label text-accent">Interactive checklist</p>
+                <h3 className="mt-3 text-xl font-semibold leading-snug tracking-[-0.025em] text-ink">
+                  <Link href="/tools/app-launch-checklist/" className="transition-colors hover:text-accent">
+                    App Store &amp; Google Play Launch Checklist
+                  </Link>
+                </h3>
+                <p className="mt-2.5 text-sm leading-6 text-muted">
+                  Track Apple Developer (£79/yr), TestFlight, Play Console testing tracks and UK privacy milestones.
+                </p>
+                <Link
+                  href="/tools/app-launch-checklist/"
+                  className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 border-b border-ink pt-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                >
+                  Open launch checklist
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </article>
+            </div>
+
+            <div className="grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
+              {featuredGuides.map((guide) => (
+                <article key={guide.slug} className="flex flex-col border-t border-line pt-5 lg:border-t lg:border-ink">
+                  <p className="section-label text-muted">{guide.eyebrow}</p>
+                  <h3 className="mt-3 text-lg font-semibold leading-snug tracking-[-0.02em] text-ink">
+                    <Link href={`/guides/${guide.slug}/`} className="transition-colors hover:text-accent">
+                      {guide.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 text-sm leading-6 text-muted">{guide.summary}</p>
+                  <Link
+                    href={`/guides/${guide.slug}/`}
+                    className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 border-b border-ink pt-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                  >
+                    Read guide
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
 

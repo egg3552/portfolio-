@@ -37,6 +37,7 @@ export default function Footer() {
             <ul className="mt-3 text-sm text-paper/70">
               <li><Link href="/services/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">All services</Link></li>
               <li><Link href="/work/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Case studies</Link></li>
+              <li><Link href="/tools/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Free UK tools</Link></li>
               <li><Link href="/guides/" className="inline-flex min-h-11 items-center transition-colors hover:text-white">UK buyer guides</Link></li>
               <li><Link href="/#pricing" className="inline-flex min-h-11 items-center transition-colors hover:text-white">Pricing</Link></li>
               <li><Link href="/#about" className="inline-flex min-h-11 items-center transition-colors hover:text-white">About</Link></li>
@@ -45,9 +46,19 @@ export default function Footer() {
           </div>
 
           <div className="min-w-0 lg:col-span-4">
-            <h3 className="section-label text-paper/60">Popular guides</h3>
+            <h3 className="section-label text-paper/60">Free tools &amp; guides</h3>
             <ul className="mt-3 text-sm text-paper/70">
-              {guides.slice(0, 3).map((guide) => (
+              <li>
+                <Link href="/tools/app-cost-calculator/" className="inline-flex min-h-11 items-center leading-snug transition-colors hover:text-white">
+                  UK App &amp; Web App Cost Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/app-launch-checklist/" className="inline-flex min-h-11 items-center leading-snug transition-colors hover:text-white">
+                  App Store &amp; Google Play Launch Checklist
+                </Link>
+              </li>
+              {guides.slice(0, 2).map((guide) => (
                 <li key={guide.slug}>
                   <Link href={`/guides/${guide.slug}/`} className="inline-flex min-h-11 items-center leading-snug transition-colors hover:text-white">
                     {guide.title}

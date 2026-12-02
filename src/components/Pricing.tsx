@@ -170,7 +170,14 @@ export default function Pricing() {
               What will your app cost?
             </h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">
-              Web apps start at £2,500. For iOS and Android, we quote around the devices, features and backend your first release needs.
+              Web apps start at £2,500. For iOS and Android, we quote around the devices, features and backend your first release needs. Want an interactive ballpark?{' '}
+              <Link
+                href="/tools/app-cost-calculator/"
+                className="font-semibold text-ink underline underline-offset-4 transition-colors hover:text-accent"
+              >
+                Try the UK App Cost Calculator
+              </Link>
+              .
             </p>
           </div>
         </header>

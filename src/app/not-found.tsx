@@ -47,6 +47,12 @@ export default function NotFound() {
               View work
             </Link>
             <Link
+              href="/tools/"
+              className="inline-flex min-h-12 items-center border border-line px-6 py-3 text-sm font-semibold transition-colors hover:border-ink hover:bg-paper-light"
+            >
+              Free tools
+            </Link>
+            <Link
               href="/guides/"
               className="inline-flex min-h-12 items-center border border-line px-6 py-3 text-sm font-semibold transition-colors hover:border-ink hover:bg-paper-light"
             >

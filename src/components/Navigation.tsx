@@ -9,9 +9,9 @@ import BrandMark from './BrandMark';
 const links = [
   { href: '/services/', routePrefix: '/services', sectionId: 'services', label: 'Services' },
   { href: '/work/', routePrefix: '/work', sectionId: 'projects', label: 'Work' },
+  { href: '/tools/', routePrefix: '/tools', label: 'Tools' },
   { href: '/guides/', routePrefix: '/guides', label: 'Guides' },
   { href: '/#pricing', sectionId: 'pricing', label: 'Pricing' },
-  { href: '/#about', sectionId: 'about', label: 'About' },
   { href: '/#contact', sectionId: 'contact', label: 'Contact' },
 ];
 
