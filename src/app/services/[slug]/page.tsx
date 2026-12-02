@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import Navigation from '@/components/Navigation';
+import { getGuide, guides } from '@/data/guides';
 import { getProject, projects } from '@/data/projects';
 import { getService, services } from '@/data/services';
 import {
+  OG_IMAGE,
   ORGANIZATION_ID,
+  SITE_NAME,
   WEBSITE_ID,
   absoluteUrl,
 } from '@/lib/site';
@@ -33,10 +36,10 @@ export async function generateMetadata({
 
   const pagePath = `/services/${service.slug}/`;
   const image = {
-    url: '/og-ma-studio-apps.png',
+    url: OG_IMAGE,
     width: 1200,
     height: 630,
-    alt: `${service.shortTitle} from M.A. Studio`,
+    alt: `${service.shortTitle} from ${SITE_NAME}`,
   };
 
   return {
@@ -45,10 +48,11 @@ export async function generateMetadata({
     alternates: { canonical: pagePath },
     openGraph: {
       type: 'website',
+      locale: 'en_GB',
       title: service.metaTitle,
       description: service.metaDescription,
       url: pagePath,
-      siteName: 'M.A. Studio',
+      siteName: SITE_NAME,
       images: [image],
     },
     twitter: {
@@ -75,6 +79,13 @@ export default async function ServiceDetailPage({
   const proofProjects = service.proofSlugs
     .map((projectSlug) => getProject(projectSlug))
     .filter((project): project is (typeof projects)[number] => Boolean(project));
+  const relatedServices = service.relatedServiceSlugs
+    .map((serviceSlug) => getService(serviceSlug))
+    .filter((item): item is (typeof services)[number] => Boolean(item));
+  const relatedGuides = service.relatedGuideSlugs
+    .map((guideSlug) => getGuide(guideSlug))
+    .filter((item): item is (typeof guides)[number] => Boolean(item));
+
   const pageUrl = absoluteUrl(`/services/${service.slug}/`);
   const serviceJsonLd = {
     '@context': 'https://schema.org',
@@ -95,6 +106,17 @@ export default async function ServiceDetailPage({
           '@type': 'Audience',
           audienceType: service.audienceTitle,
         },
+        ...(service.startingPriceGbp
+          ? {
+              offers: {
+                '@type': 'Offer',
+                price: String(service.startingPriceGbp),
+                priceCurrency: 'GBP',
+                url: pageUrl,
+                description: service.investmentLabel,
+              },
+            }
+          : {}),
       },
       {
         '@type': 'WebPage',
@@ -130,6 +152,18 @@ export default async function ServiceDetailPage({
             item: pageUrl,
           },
         ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: service.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
       },
     ],
   };
@@ -271,7 +305,7 @@ export default async function ServiceDetailPage({
             </div>
             <div className="lg:col-span-8">
               {proofProjects.map((project) => (
-                <article key={project.slug} className="border-t border-ink py-7 first:pt-0 first:border-t-0">
+                <article key={project.slug} className="border-t border-ink py-7 first:border-t-0 first:pt-0">
                   <p className="section-label text-muted">{project.contextLabel}</p>
                   <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
                     {project.title}
@@ -319,6 +353,77 @@ export default async function ServiceDetailPage({
                   Discuss a project
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="service-faq-heading" className="page-gutter border-t border-line bg-paper-light py-16 sm:py-20 lg:py-24">
+          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-4">
+              <p className="section-label text-accent">Common questions</p>
+              <h2 id="service-faq-heading" className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
+                {service.shortTitle} FAQs
+              </h2>
+            </div>
+            <div className="lg:col-span-8">
+              <div className="border-t border-ink">
+                {service.faqs.map((faq) => (
+                  <details key={faq.question} className="group border-b border-line">
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-semibold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
+                      <span>{faq.question}</span>
+                      <ChevronDown size={18} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <p className="pb-5 pr-8 text-sm leading-7 text-muted sm:text-base">{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="service-related-heading" className="page-gutter border-t border-line bg-paper-deep py-16 sm:py-20">
+          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-4">
+              <p className="section-label text-accent">Explore further</p>
+              <h2 id="service-related-heading" className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-ink">
+                Related services &amp; guides
+              </h2>
+            </div>
+            <div className="grid gap-10 lg:col-span-8 sm:grid-cols-2">
+              <div>
+                <h3 className="section-label border-b border-ink pb-3 text-muted">Complementary services</h3>
+                <ul className="mt-4 space-y-4">
+                  {relatedServices.map((rel) => (
+                    <li key={rel.slug} className="border-b border-line pb-4 last:border-b-0">
+                      <Link
+                        href={`/services/${rel.slug}/`}
+                        className="inline-flex items-center gap-2 text-base font-semibold text-ink transition-colors hover:text-accent"
+                      >
+                        {rel.shortTitle}
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </Link>
+                      <p className="mt-1 text-xs text-muted">{rel.investmentLabel}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="section-label border-b border-ink pb-3 text-muted">UK buyer guides</h3>
+                <ul className="mt-4 space-y-4">
+                  {relatedGuides.map((guide) => (
+                    <li key={guide.slug} className="border-b border-line pb-4 last:border-b-0">
+                      <Link
+                        href={`/guides/${guide.slug}/`}
+                        className="inline-flex items-center gap-2 text-base font-semibold text-ink transition-colors hover:text-accent"
+                      >
+                        {guide.title}
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </Link>
+                      <p className="mt-1 text-xs text-muted">{guide.readingTime}</p>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>

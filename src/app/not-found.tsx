@@ -6,6 +6,12 @@ import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
   title: 'Page not found',
+  description:
+    'The page you requested could not be found on M.A. Studio. Explore custom web, iOS and Android development services, case studies or guides.',
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function NotFound() {
@@ -19,14 +25,32 @@ export default function NotFound() {
             Let’s get you back on track.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
-            This page may have moved, or the address may be incorrect. Explore the studio’s services or return to the homepage.
+            This page may have moved, or the address may be incorrect. Explore the studio’s services, case studies or buyer guides, or return to the homepage.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/" className="inline-flex min-h-12 items-center gap-3 bg-ink px-6 py-3 text-sm font-semibold text-paper-light transition-colors hover:bg-accent">
+            <Link
+              href="/"
+              className="inline-flex min-h-12 items-center gap-3 bg-ink px-6 py-3 text-sm font-semibold text-paper-light transition-colors hover:bg-accent"
+            >
               Back to home <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link href="/services/" className="inline-flex min-h-12 items-center border border-ink px-6 py-3 text-sm font-semibold transition-colors hover:bg-paper-light">
+            <Link
+              href="/services/"
+              className="inline-flex min-h-12 items-center border border-ink px-6 py-3 text-sm font-semibold transition-colors hover:bg-paper-light"
+            >
               Explore services
+            </Link>
+            <Link
+              href="/work/"
+              className="inline-flex min-h-12 items-center border border-line px-6 py-3 text-sm font-semibold transition-colors hover:border-ink hover:bg-paper-light"
+            >
+              View work
+            </Link>
+            <Link
+              href="/guides/"
+              className="inline-flex min-h-12 items-center border border-line px-6 py-3 text-sm font-semibold transition-colors hover:border-ink hover:bg-paper-light"
+            >
+              Read guides
             </Link>
           </div>
         </div>

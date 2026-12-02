@@ -10,6 +10,7 @@ import { getProject, projects } from '@/data/projects';
 import {
   ORGANIZATION_ID,
   PERSON_ID,
+  SITE_NAME,
   WEBSITE_ID,
   absoluteUrl,
 } from '@/lib/site';
@@ -37,9 +38,9 @@ export async function generateMetadata({
   const isIosApp = project.serviceSlug === 'ios-app-development';
   const image = {
     url: project.desktopImage,
-    width: isIosApp ? 900 : 1425,
-    height: isIosApp ? 1200 : 891,
-    alt: `${project.title} ${isIosApp ? "iPad" : "desktop"} interface`,
+    width: project.desktopWidth,
+    height: project.desktopHeight,
+    alt: `${project.title} ${isIosApp ? 'iPad' : 'desktop'} interface`,
   };
 
   return {
@@ -47,11 +48,12 @@ export async function generateMetadata({
     description: project.seoDescription,
     alternates: { canonical: pageUrl },
     openGraph: {
-      type: 'website',
+      type: 'article',
+      locale: 'en_GB',
       title,
       description: project.seoDescription,
       url: pageUrl,
-      siteName: 'M.A. Studio',
+      siteName: SITE_NAME,
       images: [image],
     },
     twitter: {
@@ -79,6 +81,40 @@ export default async function ProjectCaseStudy({
   const liveLabel = isIosApp ? 'View on the App Store' : 'Visit live product';
   const position = projects.findIndex((item) => item.slug === project.slug) + 1;
   const pageUrl = absoluteUrl(`/work/${project.slug}/`);
+  const relatedProjects = projects
+    .filter((item) => item.slug !== project.slug)
+    .sort((a, b) => Number(b.category === project.category) - Number(a.category === project.category))
+    .slice(0, 2);
+
+  const softwareAppSchema =
+    project.slug === 'frostoji'
+      ? {
+          '@type': 'MobileApplication',
+          '@id': `${pageUrl}#app`,
+          name: project.title,
+          operatingSystem: 'iOS, iPadOS',
+          applicationCategory: 'UtilitiesApplication',
+          downloadUrl: project.live,
+          url: pageUrl,
+          author: { '@id': PERSON_ID },
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'GBP',
+          },
+        }
+      : project.slug === 'soundsgood'
+        ? {
+            '@type': 'WebApplication',
+            '@id': `${pageUrl}#app`,
+            name: project.title,
+            applicationCategory: 'TravelApplication',
+            operatingSystem: 'All',
+            url: project.live,
+            creator: { '@id': PERSON_ID },
+          }
+        : null;
+
   const caseStudyJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -92,11 +128,12 @@ export default async function ProjectCaseStudy({
         inLanguage: 'en-GB',
         genre: 'Case study',
         keywords: project.tags,
+        dateModified: project.updatedAt,
         image: {
           '@type': 'ImageObject',
           url: absoluteUrl(project.desktopImage),
-          width: isIosApp ? 900 : 1425,
-          height: isIosApp ? 1200 : 891,
+          width: project.desktopWidth,
+          height: project.desktopHeight,
         },
         author: { '@id': PERSON_ID },
         creator: { '@id': PERSON_ID },
@@ -109,6 +146,7 @@ export default async function ProjectCaseStudy({
           url: absoluteUrl(`/services/${project.serviceSlug}/`),
         },
       },
+      ...(softwareAppSchema ? [softwareAppSchema] : []),
       {
         '@type': 'WebPage',
         '@id': `${pageUrl}#webpage`,
@@ -134,6 +172,12 @@ export default async function ProjectCaseStudy({
           {
             '@type': 'ListItem',
             position: 2,
+            name: 'Work',
+            item: absoluteUrl('/work/'),
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
             name: project.title,
             item: pageUrl,
           },
@@ -150,13 +194,35 @@ export default async function ProjectCaseStudy({
         <article>
           <header className="page-gutter border-b border-line pb-16 pt-14 sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-24">
             <div className="mx-auto max-w-7xl">
-              <Link
-                href="/#projects"
-                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
-              >
-                <ArrowLeft size={16} aria-hidden="true" />
-                Back to projects
-              </Link>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <nav aria-label="Breadcrumb">
+                  <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
+                    <li>
+                      <Link className="border-b border-line hover:border-accent hover:text-accent" href="/">
+                        Home
+                      </Link>
+                    </li>
+                    <li aria-hidden="true">/</li>
+                    <li>
+                      <Link className="border-b border-line hover:border-accent hover:text-accent" href="/work/">
+                        Work
+                      </Link>
+                    </li>
+                    <li aria-hidden="true">/</li>
+                    <li aria-current="page" className="text-ink">
+                      {project.title}
+                    </li>
+                  </ol>
+                </nav>
+
+                <Link
+                  href="/work/"
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+                >
+                  <ArrowLeft size={16} aria-hidden="true" />
+                  All case studies
+                </Link>
+              </div>
 
               <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
                 <div className="lg:col-span-4">
@@ -240,8 +306,8 @@ export default async function ProjectCaseStudy({
                     <Image
                       src={project.desktopImage}
                       alt={`${project.title} ${isIosApp ? 'on iPad' : 'shown at desktop width'}`}
-                      width={isIosApp ? 900 : project.slug === 'soundsgood' ? 1440 : 1425}
-                      height={isIosApp ? 1200 : project.slug === 'soundsgood' ? 900 : 891}
+                      width={project.desktopWidth}
+                      height={project.desktopHeight}
                       sizes="(min-width: 1024px) 950px, 100vw"
                       className="h-auto w-full"
                     />
@@ -254,8 +320,8 @@ export default async function ProjectCaseStudy({
                     <Image
                       src={project.mobileImage}
                       alt={`${project.title} ${isIosApp ? 'keyboard on iPhone' : 'shown at mobile width'}`}
-                      width={isIosApp ? 506 : 390}
-                      height={isIosApp ? 1100 : 844}
+                      width={project.mobileWidth}
+                      height={project.mobileHeight}
                       sizes="(min-width: 1024px) 300px, 390px"
                       className="h-auto w-full"
                     />
@@ -341,6 +407,37 @@ export default async function ProjectCaseStudy({
                     Start a project
                   </Link>
                 </div>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="more-projects-heading" className="page-gutter border-t border-line bg-paper-light py-16 sm:py-20">
+            <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-4">
+                <p className="section-label text-accent">More work</p>
+                <h2 id="more-projects-heading" className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-ink">
+                  Other case studies
+                </h2>
+              </div>
+              <div className="grid gap-8 lg:col-span-8 sm:grid-cols-2">
+                {relatedProjects.map((item) => (
+                  <article key={item.slug} className="border-t border-ink pt-5">
+                    <p className="section-label text-muted">{item.contextLabel}</p>
+                    <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ink">
+                      <Link href={`/work/${item.slug}/`} className="transition-colors hover:text-accent">
+                        {item.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">{item.summary}</p>
+                    <Link
+                      href={`/work/${item.slug}/`}
+                      className="mt-5 inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                    >
+                      Read case study
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                  </article>
+                ))}
               </div>
             </div>
           </section>

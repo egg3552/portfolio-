@@ -87,9 +87,10 @@ export default function About() {
                 <article key={certificate.id} className="grid gap-7 border-b border-line py-7 sm:grid-cols-[180px_1fr] sm:items-center">
                   <Image
                     src={certificate.image}
-                    alt={`${certificate.issuer.name} certificate`}
-                    width={180}
-                    height={127}
+                    alt={`${certificate.issuer.name} — ${certificate.name}`}
+                    width={certificate.imageWidth}
+                    height={certificate.imageHeight}
+                    sizes="180px"
                     className="h-auto w-full border border-line bg-white"
                   />
                   <div>

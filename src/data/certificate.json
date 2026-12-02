@@ -2,8 +2,10 @@
   {
     "id": "https://www.credential.net/e8ca34e2-44d3-44f5-bd4c-be33cdb2716f",
     "name": "Skills Bootcamp Certificate of Achievement - Final Project",
-    "description": "Certificate of Achievement as evidence of the completing the final project of the Skills Bootcamp.",
-    "image": "https://pdf.ms.credential.net/v2/certificate/image?env=production&credential=18333ojy&variant=medium",
+    "description": "Certificate of Achievement as evidence of completing the final project of the Skills Bootcamp.",
+    "image": "/certificates/code-institute-final-project.webp",
+    "imageWidth": 540,
+    "imageHeight": 418,
     "issuer": {
       "name": "Code Institute"
     },
@@ -16,8 +18,10 @@
   {
     "id": "https://www.credential.net/81b37735-4beb-4c9a-92ac-0783d9e70894",
     "name": "Skills Bootcamp Certificate of Completion",
-    "description": "Certificate of Achievement as evidence of completing the Skills Bootcamp",
-    "image": "https://pdf.ms.credential.net/v2/certificate/image?env=production&credential=nb0rsd0c&variant=medium",
+    "description": "Certificate of Achievement as evidence of completing the Skills Bootcamp.",
+    "image": "/certificates/code-institute-completion.webp",
+    "imageWidth": 540,
+    "imageHeight": 418,
     "issuer": {
       "name": "Code Institute"
     },

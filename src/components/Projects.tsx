@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { projects } from '@/data/projects';
 
 export default function Projects() {
+  const featuredProjects = projects.filter((project) => project.category === 'app');
+
   return (
     <section id="projects" className="page-gutter bg-paper py-20 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl">
@@ -22,7 +24,7 @@ export default function Projects() {
         </header>
 
         <div className="grid gap-x-8 gap-y-14 pt-10 sm:gap-y-16 sm:pt-14 lg:grid-cols-2 lg:gap-y-24">
-          {projects.filter((project) => project.serviceSlug !== 'bespoke-websites').map((project, index) => (
+          {featuredProjects.map((project, index) => (
             <article key={project.slug} className="group">
               <Link
                 href={`/work/${project.slug}/`}
@@ -32,8 +34,20 @@ export default function Projects() {
                 <div className="relative aspect-[16/10] overflow-hidden border border-line bg-paper-deep">
                   {project.serviceSlug === 'ios-app-development' ? (
                     <div className="flex h-full items-center justify-center gap-3 bg-ink px-4 py-3 sm:gap-5">
-                      <Image src={project.desktopImage} alt={`${project.title} on iPad`} width={900} height={1200} className="h-full w-auto max-w-[62%] object-contain" />
-                      <Image src={project.mobileImage} alt={`${project.title} on iPhone`} width={506} height={1100} className="h-full w-auto max-w-[32%] object-contain" />
+                      <Image
+                        src={project.desktopImage}
+                        alt={`${project.title} on iPad`}
+                        width={project.desktopWidth}
+                        height={project.desktopHeight}
+                        className="h-full w-auto max-w-[62%] object-contain"
+                      />
+                      <Image
+                        src={project.mobileImage}
+                        alt={`${project.title} on iPhone`}
+                        width={project.mobileWidth}
+                        height={project.mobileHeight}
+                        className="h-full w-auto max-w-[32%] object-contain"
+                      />
                     </div>
                   ) : (
                     <Image
@@ -86,6 +100,19 @@ export default function Projects() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-14 flex flex-col justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
+          <p className="text-sm leading-6 text-muted">
+            Want to see bespoke website design concepts for accountancy, legal, hospitality and mental-health sectors too?
+          </p>
+          <Link
+            href="/work/"
+            className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            View all {projects.length} case studies
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

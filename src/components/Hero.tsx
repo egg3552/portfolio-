@@ -10,23 +10,23 @@ export default function Hero() {
     >
       <div className="hero-viewport mx-auto flex w-full max-w-7xl flex-col justify-between pb-8 pt-12 sm:pb-10 sm:pt-16 lg:pb-12 lg:pt-20">
         <div className="grid flex-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="fade-in-up lg:col-span-8">
+          <div className="lg:col-span-8">
             <p className="section-label mb-7 flex items-center gap-3 text-accent">
               <span className="h-px w-6 shrink-0 bg-accent sm:w-9" aria-hidden="true" />
-              <span className="min-w-0">M.A. Studio · Bespoke digital products</span>
+              <span className="min-w-0">M.A. Studio · UK web &amp; mobile app development</span>
             </p>
 
             <h1
               id="hero-heading"
               className="max-w-5xl text-[clamp(2.5rem,6.5vw,6.5rem)] font-semibold leading-[1.02] tracking-[-0.055em] text-ink"
             >
-              Web apps.
-              <span className="block font-normal text-muted">iOS apps.</span>
+              Web apps.{' '}
+              <span className="block font-normal text-muted">iOS apps. </span>
               <span className="block font-normal text-accent">Android apps.</span>
             </h1>
 
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:mt-8 sm:text-xl">
-              I design and build custom apps for founders and businesses. Whether your customers need to book on their phones or your team needs one place to manage the work, I build both sides of the product.
+              I design and build custom apps for UK founders and businesses. Whether your customers need to book on their phones or your team needs one place to manage the work, I build both sides of the product.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row">
@@ -53,7 +53,7 @@ export default function Hero() {
             </p>
             <div className="mt-10 border-t border-line pt-5">
               <p className="text-sm leading-relaxed text-muted">
-                You work directly with me on the screens your customers use and the software that runs behind them.
+                You work directly with Matthew Alden on the screens your customers use and the software that runs behind them.
               </p>
             </div>
           </aside>

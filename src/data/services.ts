@@ -3,6 +3,11 @@ export interface ServiceStep {
   description: string;
 }
 
+export interface ServiceFaq {
+  question: string;
+  answer: string;
+}
+
 export interface ServicePage {
   slug: string;
   shortTitle: string;
@@ -20,6 +25,11 @@ export interface ServicePage {
   investmentLabel: string;
   investmentDescription: string;
   boundaryNote: string;
+  startingPriceGbp?: number;
+  faqs: ServiceFaq[];
+  relatedServiceSlugs: string[];
+  relatedGuideSlugs: string[];
+  updatedAt: string;
 }
 
 export const services: ServicePage[] = [
@@ -28,7 +38,7 @@ export const services: ServicePage[] = [
     shortTitle: 'Web app development',
     metaTitle: 'Custom Web Application Development UK',
     metaDescription:
-      'Custom web application development for UK businesses, including secure accounts, dashboards, databases, workflows and production deployment.',
+      'Custom web application development for UK businesses from £2,500 — customer portals, booking systems, SaaS MVPs, databases and full code ownership.',
     eyebrow: 'Custom web application development',
     title: 'Web applications built around real business workflows.',
     introduction:
@@ -78,17 +88,49 @@ export const services: ServicePage[] = [
       'Starter applications begin at £2,500. Expanded applications begin at £5,000 and complex platforms at £10,000, with every final price tied to a written scope.',
     boundaryNote:
       'A starting price is not a promise of unlimited functionality. User roles, workflows, integrations, payments, data sensitivity, infrastructure and support requirements all affect the final scope and quote.',
+    startingPriceGbp: 2500,
+    faqs: [
+      {
+        question: 'What technology stack do you use for custom web applications?',
+        answer:
+          'Projects are built with proven modern technologies including TypeScript, React, Next.js, Python/Django and PostgreSQL, chosen around your workflows, maintainability and hosting preferences.',
+      },
+      {
+        question: 'Will my web application work on mobile phones and tablets?',
+        answer:
+          'Yes. Every web application is designed responsively for desktop, tablet and mobile browsers so customers and staff can complete tasks smoothly on any device.',
+      },
+      {
+        question: 'Do I own the source code once the web app is launched?',
+        answer:
+          'Yes. Complete ownership of the custom application code transfers to you after final payment, and managed hosting remains completely optional.',
+      },
+      {
+        question: 'How do you keep private customer portals out of Google Search?',
+        answer:
+          'Public marketing pages are configured for search visibility while authenticated dashboards, account pages and admin routes are protected server-side and blocked from indexing.',
+      },
+    ],
+    relatedServiceSlugs: ['ios-app-development', 'android-app-development', 'tailored-seo'],
+    relatedGuideSlugs: [
+      'how-much-does-a-custom-web-app-cost-uk',
+      'web-app-vs-mobile-app-for-small-business',
+    ],
+    updatedAt: '2026-12-02',
   },
   {
     slug: 'ios-app-development',
     shortTitle: 'iOS app development',
     metaTitle: 'Custom iOS App Development UK',
-    metaDescription: 'Custom iPhone apps for UK founders and businesses, from the first screen designs to TestFlight builds and App Store submission.',
+    metaDescription:
+      'Custom iPhone and iPad app development for UK founders and businesses — screen design, backend APIs, TestFlight beta builds and App Store release.',
     eyebrow: 'iOS app development',
     title: 'Bring your service to iPhone.',
-    introduction: 'Let customers book an appointment, manage their membership or pick up where they left off on the web. We design the iPhone experience around the task they want to finish.',
+    introduction:
+      'Let customers book an appointment, manage their membership or pick up where they left off on the web. We design the iPhone experience around the task they want to finish.',
     audienceTitle: 'For services customers return to',
-    audienceDescription: 'An iOS app makes sense when customers have a reason to keep it on their phone. Together we identify that reason and decide what belongs in the first release.',
+    audienceDescription:
+      'An iOS app makes sense when customers have a reason to keep it on their phone. Together we identify that reason and decide what belongs in the first release.',
     outcomes: [
       'A clear path from first launch to the main task',
       'An iPhone interface that accommodates larger text and different screen sizes',
@@ -101,26 +143,70 @@ export const services: ServicePage[] = [
       'App Store listing preparation, submission support and code handover',
     ],
     process: [
-      { title: 'Map the journey', description: 'Choose the first task a customer should be able to complete on their phone.' },
-      { title: 'Try the screens', description: 'Review navigation, forms and permissions before connecting the backend.' },
-      { title: 'Test on iPhone', description: 'Invite testers through TestFlight and review how the app behaves with real inputs.' },
-      { title: 'Submit for review', description: 'Prepare screenshots, privacy information and a release build for your developer account.' },
+      {
+        title: 'Map the journey',
+        description:
+          'Choose the first task a customer should be able to complete on their phone.',
+      },
+      {
+        title: 'Try the screens',
+        description:
+          'Review navigation, forms and permissions before connecting the backend.',
+      },
+      {
+        title: 'Test on iPhone',
+        description:
+          'Invite testers through TestFlight and review how the app behaves with real inputs.',
+      },
+      {
+        title: 'Submit for review',
+        description:
+          'Prepare screenshots, privacy information and a release build for your developer account.',
+      },
     ],
     proofSlugs: ['frostoji', 'soundsgood'],
     investmentLabel: 'Quoted for your iOS release',
-    investmentDescription: 'The quote sets out the screens, backend work, supported devices and release support for your first version.',
-    boundaryNote: 'Apple reviews submissions. We agree a target submission date and plan for review feedback before scheduling the public launch.',
+    investmentDescription:
+      'The quote sets out the screens, backend work, supported devices and release support for your first version.',
+    boundaryNote:
+      'Apple reviews submissions. We agree a target submission date and plan for review feedback before scheduling the public launch.',
+    faqs: [
+      {
+        question: 'Do I need my own Apple Developer account to publish on the App Store?',
+        answer:
+          'Yes. Publishing under your own Apple Developer Program account (£79/year) ensures your business owns the App Store listing, reviews, analytics and subscription payouts directly.',
+      },
+      {
+        question: 'Can we test the iPhone app before it goes live on the App Store?',
+        answer:
+          'Yes. Before App Store submission, you receive TestFlight builds so you and invited testers can try the app on real iPhones and iPads.',
+      },
+      {
+        question: 'Can you connect an iOS app to our existing website or backend?',
+        answer:
+          'Yes. Your iPhone app can integrate with an existing API or share a new backend and database built alongside a web dashboard.',
+      },
+    ],
+    relatedServiceSlugs: ['android-app-development', 'web-app-development'],
+    relatedGuideSlugs: [
+      'how-much-does-it-cost-to-build-an-app-uk',
+      'web-app-vs-mobile-app-for-small-business',
+    ],
+    updatedAt: '2026-12-02',
   },
   {
     slug: 'android-app-development',
     shortTitle: 'Android app development',
     metaTitle: 'Custom Android App Development UK',
-    metaDescription: 'Android apps for UK businesses, including customer services and field tools, with device testing and Google Play release support.',
+    metaDescription:
+      'Custom Android app development for UK businesses — customer apps and mobile field tools with backend sync, device testing and Google Play launch.',
     eyebrow: 'Android app development',
     title: 'Build for the Android devices your users carry.',
-    introduction: 'A field team might need to photograph a completed job. A customer might need to check its status. We design the app and connect it to the records that keep both sides up to date.',
+    introduction:
+      'A field team might need to photograph a completed job. A customer might need to check its status. We design the app and connect it to the records that keep both sides up to date.',
     audienceTitle: 'For customer services and teams on the move',
-    audienceDescription: 'Start with where the work happens. The mix of phones, tablets and network coverage helps determine the right layout, permissions and data handling.',
+    audienceDescription:
+      'Start with where the work happens. The mix of phones, tablets and network coverage helps determine the right layout, permissions and data handling.',
     outcomes: [
       'An interface sized for the devices your users rely on',
       'Clear feedback when a connection drops or a permission is declined',
@@ -133,22 +219,63 @@ export const services: ServicePage[] = [
       'Google Play testing builds, release preparation and code handover',
     ],
     process: [
-      { title: 'Choose the devices', description: 'Identify who uses the app, which devices they carry and where they use them.' },
-      { title: 'Build the core task', description: 'Connect the screens to the data a user needs to complete one journey end to end.' },
-      { title: 'Run a test release', description: 'Share a build with your testers and exercise the agreed device and network conditions.' },
-      { title: 'Prepare the rollout', description: 'Complete listing materials and data disclosures with you, then submit through Play Console.' },
+      {
+        title: 'Choose the devices',
+        description:
+          'Identify who uses the app, which devices they carry and where they use them.',
+      },
+      {
+        title: 'Build the core task',
+        description:
+          'Connect the screens to the data a user needs to complete one journey end to end.',
+      },
+      {
+        title: 'Run a test release',
+        description:
+          'Share a build with your testers and exercise the agreed device and network conditions.',
+      },
+      {
+        title: 'Prepare the rollout',
+        description:
+          'Complete listing materials and data disclosures with you, then submit through Play Console.',
+      },
     ],
     proofSlugs: ['fieldflow-property-care'],
     investmentLabel: 'Quoted for your Android release',
-    investmentDescription: 'Device coverage, integrations and features such as offline access determine the scope and price.',
-    boundaryNote: 'Testing and review requirements depend on the Google Play account and release. We include these steps in the launch plan.',
+    investmentDescription:
+      'Device coverage, integrations and features such as offline access determine the scope and price.',
+    boundaryNote:
+      'Testing and review requirements depend on the Google Play account and release. We include these steps in the launch plan.',
+    faqs: [
+      {
+        question: 'Can Android apps handle poor mobile signal for field engineers?',
+        answer:
+          'Yes. Where field teams work in patchy signal areas, we design clear offline states, retry feedback and clean synchronisation into the written scope from the start.',
+      },
+      {
+        question: 'How does Google Play testing and release work?',
+        answer:
+          'We distribute test builds through Google Play Console testing tracks so your team can test on their actual Android phones and tablets before production rollout.',
+      },
+      {
+        question: 'Can we launch on both Android and iOS together?',
+        answer:
+          'Yes. We can scope a single-platform first release or build Android and iOS together connected to a shared backend and web administration dashboard.',
+      },
+    ],
+    relatedServiceSlugs: ['ios-app-development', 'web-app-development'],
+    relatedGuideSlugs: [
+      'how-much-does-it-cost-to-build-an-app-uk',
+      'web-app-vs-mobile-app-for-small-business',
+    ],
+    updatedAt: '2026-12-02',
   },
   {
     slug: 'bespoke-websites',
     shortTitle: 'Bespoke websites',
-    metaTitle: 'Bespoke Business Websites UK',
+    metaTitle: 'Bespoke Business Websites UK (£500 Fixed)',
     metaDescription:
-      'M.A. Studio designs and builds bespoke, responsive business websites across the UK, with tailored SEO, clear scope and no platform lock-in.',
+      'Bespoke, custom-coded UK business websites for £500 — up to 5 responsive pages, tailored SEO foundations, fast load speeds and full code ownership.',
     eyebrow: 'Bespoke website design and development',
     title: 'Business websites built around what you actually sell.',
     introduction:
@@ -202,13 +329,37 @@ export const services: ServicePage[] = [
       'The package covers a completely bespoke website of up to five agreed public-facing pages. Hosting and domain management remain optional.',
     boundaryNote:
       'The 48-hour option applies only to an agreed brochure-site scope after the brief, content, assets and kickoff approval are complete. E-commerce, accounts, complex integrations and application workflows require a separately scoped web app.',
+    startingPriceGbp: 500,
+    faqs: [
+      {
+        question: 'What is included in the £500 bespoke business website package?',
+        answer:
+          'Up to five agreed public-facing pages, bespoke mobile-and-desktop design and code, contact enquiries, tailored on-page and technical SEO foundations, launch checks and 30 days of bug-fix support.',
+      },
+      {
+        question: 'Am I locked into monthly hosting fees?',
+        answer:
+          'No. Custom code transfers to you after final payment. You can host the site yourself or choose optional managed website hosting for £19 per month.',
+      },
+      {
+        question: 'Why choose a bespoke website over Wix or Squarespace?',
+        answer:
+          'A custom-coded website avoids template sameness, loads faster with cleaner Core Web Vitals, gives full control over technical SEO and structured data, and never locks your site into a proprietary platform.',
+      },
+    ],
+    relatedServiceSlugs: ['tailored-seo', 'web-app-development'],
+    relatedGuideSlugs: [
+      'bespoke-website-vs-wix-squarespace-wordpress',
+      'technical-seo-checklist-for-uk-small-business-websites',
+    ],
+    updatedAt: '2026-12-02',
   },
   {
     slug: 'tailored-seo',
     shortTitle: 'Tailored SEO',
-    metaTitle: 'Tailored SEO for Websites & Web Apps UK',
+    metaTitle: 'Tailored Technical SEO for UK Websites & Apps',
     metaDescription:
-      'Tailored SEO foundations for bespoke websites and public web-app pages, covering search intent, content structure, metadata and technical delivery.',
+      'Tailored on-page and technical SEO for UK websites and web apps — search-intent structure, metadata, XML sitemaps, schema and Search Console setup.',
     eyebrow: 'SEO for bespoke digital products',
     title: 'SEO shaped around the product, audience and commercial goal.',
     introduction:
@@ -258,6 +409,29 @@ export const services: ServicePage[] = [
       'The agreed website or web-app scope includes its tailored SEO foundation. The work is tied to the product being designed and built rather than sold as a generic add-on.',
     boundaryNote:
       'No ethical provider can guarantee rankings. Ongoing content production, digital PR or link acquisition, Business Profile management and continuing monthly optimisation are separate services and are not implied by the build price.',
+    faqs: [
+      {
+        question: 'Is technical SEO included with every M.A. Studio website and web app?',
+        answer:
+          'Yes. Every public-facing website and web application build includes tailored page structure, metadata, canonicals, XML sitemap, structured data and private-route indexing protection.',
+      },
+      {
+        question: 'Do you set up Google Search Console?',
+        answer:
+          'We verify the domain or URL property, ensure robots.txt and sitemap.xml validate cleanly, and provide handover guidance so you can track indexing, impressions and queries directly.',
+      },
+      {
+        question: 'Why don’t you promise #1 Google rankings?',
+        answer:
+          'Google controls rankings and no honest studio can guarantee positions. Instead, we build verifiable technical, speed and content foundations that give your site the strongest start and clear measurement.',
+      },
+    ],
+    relatedServiceSlugs: ['bespoke-websites', 'web-app-development'],
+    relatedGuideSlugs: [
+      'technical-seo-checklist-for-uk-small-business-websites',
+      'bespoke-website-vs-wix-squarespace-wordpress',
+    ],
+    updatedAt: '2026-12-02',
   },
 ];
 

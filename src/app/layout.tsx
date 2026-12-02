@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import {
+  OG_IMAGE,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -39,9 +40,6 @@ export const metadata: Metadata = {
   verification: {
     google: "UeAjI7Pa7xqrwP2kBDsSTZXxx60xhbMJ2gFTHiKw3us",
   },
-  alternates: {
-    canonical: "/",
-  },
   formatDetection: {
     email: false,
     address: false,
@@ -67,7 +65,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     images: [
       {
-        url: "/og-ma-studio-apps.png",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: SITE_TITLE,
@@ -78,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/og-ma-studio-apps.png"],
+    images: [OG_IMAGE],
   },
 };
 
@@ -97,8 +95,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-  className={`${interSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      lang="en-GB"
+      className={`${interSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-[100dvh] flex flex-col font-sans">
         <a

@@ -4,11 +4,16 @@ export interface Project {
   seoTitle: string;
   seoDescription: string;
   contextLabel: string;
+  category: 'app' | 'website';
   summary: string;
   tags: string[];
   live: string;
   desktopImage: string;
+  desktopWidth: number;
+  desktopHeight: number;
   mobileImage: string;
+  mobileWidth: number;
+  mobileHeight: number;
   context: string;
   role: string;
   problem: string;
@@ -17,23 +22,33 @@ export interface Project {
   outcome: string;
   serviceSlug: 'bespoke-websites' | 'web-app-development' | 'ios-app-development';
   serviceLabel: string;
+  updatedAt: string;
 }
 
 export const projects: Project[] = [
   {
     slug: 'frostoji',
     title: 'Frostoji Kaomoji Keyboard',
-    seoTitle: 'Frostoji Kaomoji Keyboard for iPhone and iPad',
-    seoDescription: 'Explore Frostoji, Matthew Alden’s iOS keyboard for finding, creating and typing Japanese text faces. See the app on iPhone and iPad and visit the App Store.',
+    seoTitle: 'Frostoji iOS Kaomoji Keyboard App Case Study',
+    seoDescription:
+      'Explore Frostoji, Matthew Alden’s published iOS and iPadOS keyboard app for finding, creating and typing 713 Japanese text faces offline on iPhone and iPad.',
     contextLabel: 'Published iOS app',
-    summary: 'An iPhone and iPad keyboard for Japanese text faces. Find a kaomoji, make one of your own, or type a favourite straight into a conversation.',
+    category: 'app',
+    summary:
+      'An iPhone and iPad keyboard for Japanese text faces. Find a kaomoji, make one of your own, or type a favourite straight into a conversation.',
     tags: ['iOS', 'iPadOS', 'Keyboard extension'],
     live: 'https://apps.apple.com/gb/app/frostoji-kaomoji-keyboard/id6839859173',
-    desktopImage: '/projects/frostoji-ipad-library.jpg',
-    mobileImage: '/projects/frostoji-iphone-keyboard.jpg',
-    context: 'Kaomoji use text characters to express a mood. Frostoji pairs a searchable library with a keyboard for writing them in compatible apps.',
+    desktopImage: '/projects/frostoji-ipad-library.webp',
+    desktopWidth: 900,
+    desktopHeight: 1200,
+    mobileImage: '/projects/frostoji-iphone-keyboard.webp',
+    mobileWidth: 506,
+    mobileHeight: 1100,
+    context:
+      'Kaomoji use text characters to express a mood. Frostoji pairs a searchable library with a keyboard for writing them in compatible apps.',
     role: 'I published Frostoji for iPhone and iPad under my name, Matthew Alden.',
-    problem: 'A face made from unusual characters is hard to recreate from memory. Finding one in the middle of a conversation should take just a few taps.',
+    problem:
+      'A face made from unusual characters is hard to recreate from memory. Finding one in the middle of a conversation should take just a few taps.',
     functionality: [
       'Search 713 faces across 17 categories, including animals and greetings.',
       'Save favourites, organise collections and return to recently used faces from the keyboard.',
@@ -43,23 +58,30 @@ export const projects: Project[] = [
       'Offer both tap-to-copy in the app and direct typing through the keyboard.',
       'Keep saved faces on the device so the keyboard works offline with Full Access switched off.',
     ],
-    outcome: 'Frostoji is available on the App Store. It is free to download, with a monthly Frostoji Plus subscription that unlocks the library, keyboard and face studio.',
+    outcome:
+      'Frostoji is available on the App Store. It is free to download, with a monthly Frostoji Plus subscription that unlocks the library, keyboard and face studio.',
     serviceSlug: 'ios-app-development',
     serviceLabel: 'iOS app development',
+    updatedAt: '2026-12-02',
   },
   {
     slug: 'fieldflow-property-care',
     title: 'FieldFlow Property Care',
-    seoTitle: 'Property Care Web App Case Study',
+    seoTitle: 'Property Care Booking Web App Case Study',
     seoDescription:
-      'See how M.A. Studio designed and built a secure property-care booking and job-management web app with customer and administrator portals.',
+      'See how M.A. Studio designed and built a secure UK property-care booking and job-management web app with customer and admin portals and PostgreSQL.',
     contextLabel: 'Fictional product demonstration',
+    category: 'app',
     summary:
       'A full-stack property-care booking and job-management application featuring secure authentication, customer and administrator portals, role-based permissions, PostgreSQL persistence, appointment tracking and a complete job-status workflow.',
     tags: ['Full Web App', 'Portfolio Demo', 'Job Management'],
     live: 'https://fieldflow-property-care-c1beac7768c8.herokuapp.com/',
-    desktopImage: '/projects/fieldflow-desktop.png',
-    mobileImage: '/projects/fieldflow-mobile.png',
+    desktopImage: '/projects/fieldflow-desktop.webp',
+    desktopWidth: 1425,
+    desktopHeight: 891,
+    mobileImage: '/projects/fieldflow-mobile.webp',
+    mobileWidth: 375,
+    mobileHeight: 812,
     context:
       'A self-directed portfolio demonstration for a fictional local property-care company. The product is clearly labelled as a demonstration and does not represent a real business, customer base or review history.',
     role:
@@ -84,20 +106,26 @@ export const projects: Project[] = [
       'A deployed, working demonstration covering the full journey from public request through customer tracking and administrator management. The outcome is product evidence, not a claim of commercial performance.',
     serviceSlug: 'web-app-development',
     serviceLabel: 'Custom web application development',
+    updatedAt: '2026-12-02',
   },
   {
     slug: 'soundsgood',
     title: 'SoundsGood',
-    seoTitle: 'Travel Planning SaaS Case Study',
+    seoTitle: 'SoundsGood Travel SaaS Web App Case Study',
     seoDescription:
-      'A full-stack case study of SoundsGood, a live travel-planning SaaS product covering strategy, UX, application development and deployment.',
+      'Full-stack case study of SoundsGood, a live UK travel-planning SaaS product co-founded and engineered by Matthew Alden with subscriptions and Google Places.',
     contextLabel: 'Live SaaS product',
+    category: 'app',
     summary:
       'A travel-planning SaaS product I co-founded and built from scratch, spanning product strategy, UX, full-stack development, deployment and ongoing iteration.',
     tags: ['Full Web App', 'Co-Founder', 'SaaS Product'],
     live: 'https://www.soundsgoodofficial.co.uk/',
-    desktopImage: '/projects/soundsgood-desktop.png',
-    mobileImage: '/projects/soundsgood-mobile.png',
+    desktopImage: '/projects/soundsgood-desktop.webp',
+    desktopWidth: 1440,
+    desktopHeight: 900,
+    mobileImage: '/projects/soundsgood-mobile.webp',
+    mobileWidth: 390,
+    mobileHeight: 844,
     context:
       'A live consumer travel-planning product designed to help people discover places, organise favourites by city and plan their own days.',
     role:
@@ -122,20 +150,26 @@ export const projects: Project[] = [
       'A live subscription product with an interactive public preview, place discovery and personal trip collections. It remains under active iteration; no unverified user, revenue or conversion figures are claimed here.',
     serviceSlug: 'web-app-development',
     serviceLabel: 'Custom web application development',
+    updatedAt: '2026-12-02',
   },
   {
     slug: 'mental-wellness',
     title: 'Mental Wellness',
-    seoTitle: 'Accessible Mental Health Website Case Study',
+    seoTitle: 'Accessible UK Mental Health Site Case Study',
     seoDescription:
-      'An accessibility-led case study showing how a clear, dependency-free website can signpost people to established UK mental-health support.',
+      'Accessibility-led case study of a fast, dependency-free UK mental-health support guide designed around urgent signposting, keyboard access and clear hierarchy.',
     contextLabel: 'Independent support guide',
+    category: 'website',
     summary:
       'A dependency-free UK mental-health support guide designed around urgent routes, accessible navigation and clear next steps.',
     tags: ['Accessibility', 'Content Strategy', 'Frontend'],
     live: 'https://egg3552.github.io/mentalhealth-project/',
-    desktopImage: '/projects/mental-health-desktop.png',
-    mobileImage: '/projects/mental-health-mobile.png',
+    desktopImage: '/projects/mental-health-desktop.webp',
+    desktopWidth: 1425,
+    desktopHeight: 891,
+    mobileImage: '/projects/mental-health-mobile.webp',
+    mobileWidth: 375,
+    mobileHeight: 812,
     context:
       'An independent information project that signposts established UK support services. It does not provide counselling, diagnosis or medical advice.',
     role:
@@ -159,20 +193,26 @@ export const projects: Project[] = [
       'A live support guide that makes high-priority routes easy to find across mobile and desktop. It is a portfolio information project, not a healthcare service.',
     serviceSlug: 'bespoke-websites',
     serviceLabel: 'Bespoke website design and development',
+    updatedAt: '2026-12-02',
   },
   {
     slug: 'northbridge-accountancy',
     title: 'Northbridge Accountancy',
-    seoTitle: 'Accountancy Website Case Study',
+    seoTitle: 'Accountancy Website Design Case Study UK',
     seoDescription:
-      'A bespoke accountancy website concept demonstrating clear service positioning, pricing, trust signals and responsive enquiry journeys.',
+      'Bespoke UK accountancy website concept demonstrating structured service positioning, transparent pricing, trust signals and responsive enquiry journeys.',
     contextLabel: 'Fictional business concept',
+    category: 'website',
     summary:
       'A professional-services website concept exploring trust, service clarity, pricing and conversion for a modern accountancy practice.',
     tags: ['Business Website', 'UI Design', 'Frontend'],
     live: 'https://egg3552.github.io/accountancy-portfolio-piece/',
-    desktopImage: '/projects/accountancy-desktop.png',
-    mobileImage: '/projects/accountancy-mobile.png',
+    desktopImage: '/projects/accountancy-desktop.webp',
+    desktopWidth: 1425,
+    desktopHeight: 891,
+    mobileImage: '/projects/accountancy-mobile.webp',
+    mobileWidth: 375,
+    mobileHeight: 812,
     context:
       'A fictional portfolio concept created to demonstrate positioning and frontend delivery for an accountancy firm. Its firms, figures, accreditations and case studies are illustrative.',
     role:
@@ -195,20 +235,26 @@ export const projects: Project[] = [
       'A deployed portfolio concept demonstrating a complete professional-services journey. It does not represent a real firm or verified commercial results.',
     serviceSlug: 'bespoke-websites',
     serviceLabel: 'Bespoke website design and development',
+    updatedAt: '2026-12-02',
   },
   {
     slug: 'ashworth-hale-solicitors',
     title: 'Ashworth & Hale Solicitors',
-    seoTitle: 'Solicitor Website Design Case Study',
+    seoTitle: 'Solicitor Website Design Case Study UK',
     seoDescription:
-      'A solicitor website design concept combining plain-language practice areas, fixed-fee information and responsive enquiry journeys.',
+      'Bespoke UK solicitor website design concept combining plain-language practice areas, fixed-fee explanations and responsive client enquiry journeys.',
     contextLabel: 'Fictional business concept',
+    category: 'website',
     summary:
       'A boutique legal-services website concept with partner-led practice areas, fixed-fee information and plain-language guidance.',
     tags: ['Professional Services', 'Web Design', 'Frontend'],
     live: 'https://egg3552.github.io/solicitor-portfolio-piece/',
-    desktopImage: '/projects/solicitor-desktop.png',
-    mobileImage: '/projects/solicitor-mobile.png',
+    desktopImage: '/projects/solicitor-desktop.webp',
+    desktopWidth: 1425,
+    desktopHeight: 891,
+    mobileImage: '/projects/solicitor-mobile.webp',
+    mobileWidth: 375,
+    mobileHeight: 812,
     context:
       'A fictional portfolio piece built to demonstrate design and frontend engineering for a boutique legal practice. The firm, people, accreditations, reviews and results shown are illustrative.',
     role:
@@ -231,20 +277,26 @@ export const projects: Project[] = [
       'A live professional-services concept demonstrating content depth and responsive presentation. It makes no claim to represent a regulated firm or real client outcomes.',
     serviceSlug: 'bespoke-websites',
     serviceLabel: 'Bespoke website design and development',
+    updatedAt: '2026-12-02',
   },
   {
     slug: 'luna-stone-cafe',
     title: 'Luna & Stone Café',
-    seoTitle: 'Café Website Design Case Study',
+    seoTitle: 'Café & Hospitality Website Case Study UK',
     seoDescription:
-      'A café website design concept combining menus, opening hours, atmosphere and responsive visit information for an independent brand.',
+      'Independent UK café website design concept combining menus, opening hours, local visit information and warm hospitality storytelling on desktop and mobile.',
     contextLabel: 'Fictional hospitality concept',
+    category: 'website',
     summary:
       'A warm hospitality website concept presenting menus, atmosphere, opening hours and a future click-and-collect journey.',
     tags: ['Hospitality', 'Web Design', 'Frontend'],
     live: 'https://egg3552.github.io/cafe-portfolio-piece/',
-    desktopImage: '/projects/cafe-desktop.png',
-    mobileImage: '/projects/cafe-mobile.png',
+    desktopImage: '/projects/cafe-desktop.webp',
+    desktopWidth: 1425,
+    desktopHeight: 891,
+    mobileImage: '/projects/cafe-mobile.webp',
+    mobileWidth: 375,
+    mobileHeight: 812,
     context:
       'A fictional café concept created to demonstrate visual direction and frontend delivery for an independent hospitality brand.',
     role:
@@ -267,6 +319,7 @@ export const projects: Project[] = [
       'A deployed hospitality concept showing how brand character and practical conversion paths can coexist. It is not a real café or operating ordering service.',
     serviceSlug: 'bespoke-websites',
     serviceLabel: 'Bespoke website design and development',
+    updatedAt: '2026-12-02',
   },
 ];
 

@@ -6,14 +6,16 @@ import JsonLd from '@/components/JsonLd';
 import Navigation from '@/components/Navigation';
 import { services } from '@/data/services';
 import {
+  OG_IMAGE,
   ORGANIZATION_ID,
+  SITE_NAME,
   WEBSITE_ID,
   absoluteUrl,
 } from '@/lib/site';
 
-const title = 'Web, iOS & Android App Development Services UK';
+const title = 'App & Web Development Services UK';
 const description =
-  'Explore M.A. Studio services for custom web applications, iOS apps and Android apps across the UK.';
+  'Explore M.A. Studio UK development services: custom web apps from £2,500, iOS & Android mobile apps, £500 bespoke business websites and tailored SEO.';
 const pageUrl = absoluteUrl('/services/');
 
 export const metadata: Metadata = {
@@ -22,16 +24,17 @@ export const metadata: Metadata = {
   alternates: { canonical: '/services/' },
   openGraph: {
     type: 'website',
+    locale: 'en_GB',
     title,
     description,
     url: '/services/',
-    siteName: 'M.A. Studio',
+    siteName: SITE_NAME,
     images: [
       {
-        url: '/og-ma-studio-apps.png',
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'M.A. Studio web, iOS and Android app development',
+        alt: 'M.A. Studio web, iOS and Android app development services UK',
       },
     ],
   },
@@ -39,7 +42,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/og-ma-studio-apps.png'],
+    images: [OG_IMAGE],
   },
 };
 
@@ -77,6 +80,16 @@ const servicesJsonLd = {
             '@type': 'Country',
             name: 'United Kingdom',
           },
+          ...(service.startingPriceGbp
+            ? {
+                offers: {
+                  '@type': 'Offer',
+                  price: String(service.startingPriceGbp),
+                  priceCurrency: 'GBP',
+                  url: absoluteUrl(`/services/${service.slug}/`),
+                },
+              }
+            : {}),
         },
       })),
     },
@@ -144,16 +157,32 @@ export default function ServicesPage() {
                 <h2 id="services-list-heading" className="mt-4 max-w-sm text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
                   Start with the business need.
                 </h2>
+                <p className="mt-5 max-w-sm text-sm leading-6 text-muted">
+                  Still comparing options? Read our{' '}
+                  <Link href="/guides/web-app-vs-mobile-app-for-small-business/" className="font-semibold text-ink underline underline-offset-4 hover:text-accent">
+                    web app vs mobile app guide
+                  </Link>{' '}
+                  or inspect{' '}
+                  <Link href="/work/" className="font-semibold text-ink underline underline-offset-4 hover:text-accent">
+                    live case studies
+                  </Link>
+                  .
+                </p>
               </div>
               <div className="lg:col-span-8">
                 {services.map((service, index) => (
-                  <article key={service.slug} className="border-t border-ink py-8 first:pt-0 first:border-t-0 sm:py-10">
+                  <article key={service.slug} className="border-t border-ink py-8 first:border-t-0 first:pt-0 sm:py-10">
                     <div className="grid gap-5 sm:grid-cols-[3rem_1fr]">
                       <p className="font-mono text-xs text-accent">{String(index + 1).padStart(2, '0')}</p>
                       <div>
-                        <h3 className="text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
-                          {service.shortTitle}
-                        </h3>
+                        <div className="flex flex-wrap items-baseline justify-between gap-3">
+                          <h3 className="text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
+                            {service.shortTitle}
+                          </h3>
+                          <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-accent">
+                            {service.investmentLabel}
+                          </span>
+                        </div>
                         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
                           {service.introduction}
                         </p>
@@ -220,13 +249,21 @@ export default function ServicesPage() {
               <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
                 Describe the problem, budget range and ideal launch date. Tell me who will use the app and what they need to get done.
               </p>
-              <Link
-                href="/#contact"
-                className="mt-8 inline-flex min-h-12 items-center gap-2 bg-ink px-6 text-sm font-semibold text-paper-light transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
-              >
-                Start a project
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link
+                  href="/#contact"
+                  className="inline-flex min-h-12 items-center gap-2 bg-ink px-6 text-sm font-semibold text-paper-light transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+                >
+                  Start a project
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/guides/"
+                  className="inline-flex min-h-12 items-center gap-2 border border-ink px-5 text-sm font-semibold text-ink transition-colors hover:bg-paper-light"
+                >
+                  Read UK pricing &amp; scope guides
+                </Link>
+              </div>
             </div>
           </div>
         </section>

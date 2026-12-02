@@ -7,8 +7,9 @@ import { Menu, X } from 'lucide-react';
 import BrandMark from './BrandMark';
 
 const links = [
-  { href: '/#services', sectionId: 'services', label: 'Services' },
-  { href: '/#projects', sectionId: 'projects', label: 'Projects' },
+  { href: '/services/', routePrefix: '/services', sectionId: 'services', label: 'Services' },
+  { href: '/work/', routePrefix: '/work', sectionId: 'projects', label: 'Work' },
+  { href: '/guides/', routePrefix: '/guides', label: 'Guides' },
   { href: '/#pricing', sectionId: 'pricing', label: 'Pricing' },
   { href: '/#about', sectionId: 'about', label: 'About' },
   { href: '/#contact', sectionId: 'contact', label: 'Contact' },
@@ -54,7 +55,8 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
-    const sections = ['hero', ...links.map((link) => link.sectionId)]
+    const sectionIds = ['hero', ...links.map((link) => link.sectionId).filter((id): id is string => Boolean(id))];
+    const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter((s): s is HTMLElement => s !== null);
     if (sections.length === 0) return;
@@ -114,6 +116,16 @@ export default function Navigation() {
   const toggleMenu = () => setIsOpen((prev) => !prev);
   const closeMenu = () => setIsOpen(false);
 
+  const isLinkActive = (link: (typeof links)[number]) => {
+    if (link.routePrefix && pathname?.startsWith(link.routePrefix)) {
+      return true;
+    }
+    if (pathname === '/' && link.sectionId && activeSection === link.sectionId) {
+      return true;
+    }
+    return false;
+  };
+
   return (
     <nav
       ref={navRef}
@@ -139,12 +151,12 @@ export default function Navigation() {
 
         <div className="hidden min-w-0 flex-wrap items-center gap-x-5 gap-y-2 lg:flex xl:gap-x-7">
           {links.map((link) => {
-            const isActive = activeSection === link.sectionId;
+            const isActive = isLinkActive(link);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                aria-current={isActive ? 'true' : undefined}
+                aria-current={isActive ? 'page' : undefined}
                 className={`relative inline-flex min-h-11 items-center text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:bg-accent after:transition-all after:duration-200 hover:text-ink hover:after:w-full focus-visible:outline-none focus-visible:text-ink focus-visible:after:w-full ${
                   isActive ? 'text-ink after:w-full' : 'text-muted after:w-0'
                 }`}
@@ -180,12 +192,12 @@ export default function Navigation() {
         >
           <div className="page-gutter mx-auto flex max-w-7xl flex-col gap-1 py-5">
             {links.map((link) => {
-              const isActive = activeSection === link.sectionId;
+              const isActive = isLinkActive(link);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  aria-current={isActive ? 'true' : undefined}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`flex min-h-12 items-center border-b border-line text-base font-medium transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     isActive ? 'text-ink' : 'text-muted'
                   }`}

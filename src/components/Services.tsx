@@ -60,7 +60,7 @@ export default function Services() {
           {services.map((service) => (
             <article
               key={service.title}
-              className="flex flex-col border-b border-ink/20 py-8 lg:min-h-[24rem] lg:border-b-0 lg:border-r lg:px-8 lg:py-9 lg:last:border-r-0 lg:first:pl-0 lg:last:pr-0"
+              className="flex flex-col border-b border-ink/20 py-8 lg:min-h-[24rem] lg:border-b-0 lg:border-r lg:px-8 lg:py-9 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
             >
               <div className="flex items-center justify-between text-accent">
                 {service.icon}
@@ -77,11 +77,38 @@ export default function Services() {
                 href={service.href}
                 className="mt-5 inline-flex min-h-11 w-fit items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
               >
-                Explore the service
+                Explore {service.title.toLowerCase()}
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </article>
           ))}
+        </div>
+
+        <div className="mt-10 flex flex-col justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
+          <p className="text-sm leading-6 text-muted">
+            Also available:{' '}
+            <Link
+              href="/services/bespoke-websites/"
+              className="font-semibold text-ink underline underline-offset-4 hover:text-accent"
+            >
+              £500 bespoke business websites
+            </Link>{' '}
+            and{' '}
+            <Link
+              href="/services/tailored-seo/"
+              className="font-semibold text-ink underline underline-offset-4 hover:text-accent"
+            >
+              tailored technical SEO
+            </Link>{' '}
+            for UK businesses.
+          </p>
+          <Link
+            href="/services/"
+            className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            View all services
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

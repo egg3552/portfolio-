@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import Services from '@/components/Services';
@@ -6,10 +7,13 @@ import TrustSignals from '@/components/TrustSignals';
 import Delivery from '@/components/Delivery';
 import Pricing from '@/components/Pricing';
 import About from '@/components/About';
+import HomeFaqAndGuides, { homeFaqs } from '@/components/HomeFaqAndGuides';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
+import { services } from '@/data/services';
 import {
+  OG_IMAGE,
   ORGANIZATION_ID,
   PERSON_ID,
   SITE_DESCRIPTION,
@@ -19,6 +23,12 @@ import {
   WEBSITE_ID,
   absoluteUrl,
 } from '@/lib/site';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
 
 const homepageJsonLd = {
   '@context': 'https://schema.org',
@@ -30,11 +40,13 @@ const homepageJsonLd = {
       url: absoluteUrl('/#about'),
       jobTitle: 'Full-Stack Developer and SaaS Co-Founder',
       description:
-        'Founder of M.A. Studio, building custom web, iOS and Android applications for clients.',
+        'Founder of M.A. Studio, building custom web, iOS and Android applications for UK clients.',
       sameAs: ['https://github.com/egg3552'],
       worksFor: { '@id': ORGANIZATION_ID },
       knowsAbout: [
         'Full-Stack Development',
+        'iOS App Development',
+        'Android App Development',
         'SaaS Product Development',
         'Tailored SEO',
         'React',
@@ -52,16 +64,18 @@ const homepageJsonLd = {
       },
     },
     {
-      '@type': 'Organization',
+      '@type': ['Organization', 'ProfessionalService'],
       '@id': ORGANIZATION_ID,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
       email: 'matthewalden2@gmail.com',
       founder: { '@id': PERSON_ID },
       description: SITE_DESCRIPTION,
+      priceRange: '£500–£10,000+',
+      image: absoluteUrl(OG_IMAGE),
       logo: {
         '@type': 'ImageObject',
-        url: absoluteUrl('/og-ma-studio-apps.png'),
+        url: absoluteUrl(OG_IMAGE),
         width: 1200,
         height: 630,
       },
@@ -74,9 +88,29 @@ const homepageJsonLd = {
         'iOS App Development',
         'Android App Development',
         'Custom Web Application Development',
+        'Bespoke Business Websites',
         'Tailored SEO',
         'Product Design',
       ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'M.A. Studio UK App & Website Development Services',
+        itemListElement: services.map((service) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: service.shortTitle,
+            url: absoluteUrl(`/services/${service.slug}/`),
+            description: service.metaDescription,
+          },
+          ...(service.startingPriceGbp
+            ? {
+                price: String(service.startingPriceGbp),
+                priceCurrency: 'GBP',
+              }
+            : {}),
+        })),
+      },
     },
     {
       '@type': 'WebSite',
@@ -97,6 +131,18 @@ const homepageJsonLd = {
       isPartOf: { '@id': WEBSITE_ID },
       about: [{ '@id': ORGANIZATION_ID }, { '@id': PERSON_ID }],
     },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: homeFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
   ],
 };
 
@@ -113,6 +159,7 @@ export default function Home() {
         <Delivery />
         <Pricing />
         <About />
+        <HomeFaqAndGuides />
         <Contact />
       </main>
       <Footer />
