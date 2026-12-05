@@ -67,6 +67,7 @@ const homepageJsonLd = {
       '@type': ['Organization', 'ProfessionalService'],
       '@id': ORGANIZATION_ID,
       name: SITE_NAME,
+      alternateName: 'M.A. Studio UK',
       url: `${SITE_URL}/`,
       email: 'matthewalden2@gmail.com',
       founder: { '@id': PERSON_ID },
@@ -79,11 +80,16 @@ const homepageJsonLd = {
         width: 1200,
         height: 630,
       },
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'GB',
+      },
       sameAs: ['https://github.com/egg3552'],
       areaServed: {
         '@type': 'Country',
         name: 'United Kingdom',
       },
+      knowsLanguage: 'en-GB',
       knowsAbout: [
         'iOS App Development',
         'Android App Development',

@@ -295,6 +295,36 @@ export default async function ServiceDetailPage({
           </div>
         </section>
 
+        {service.deepDive && (
+          <section aria-labelledby="service-deepdive-heading" className="page-gutter border-t border-line bg-paper-light py-16 sm:py-20 lg:py-24">
+            <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-4">
+                <p className="section-label text-accent">{service.deepDive.eyebrow}</p>
+                <h2 id="service-deepdive-heading" className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
+                  {service.deepDive.heading}
+                </h2>
+              </div>
+              <div className="lg:col-span-8">
+                <div className="space-y-5">
+                  {service.deepDive.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="max-w-3xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+                <div className="mt-10 grid gap-8 border-t border-ink pt-8 sm:grid-cols-2">
+                  {service.deepDive.points.map((point) => (
+                    <div key={point.title} className="border-b border-line pb-6 sm:border-b-0 sm:pb-0">
+                      <h3 className="text-lg font-semibold tracking-[-0.02em] text-ink">{point.title}</h3>
+                      <p className="mt-2.5 text-sm leading-6 text-muted">{point.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         <section aria-labelledby="service-proof-heading" className="page-gutter border-y border-line bg-paper-deep py-16 sm:py-20 lg:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4">

@@ -78,8 +78,8 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-2 pt-7 text-xs text-paper/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {currentYear} M.A. Studio. All rights reserved.</p>
-          <p>Web · iOS · Android · Bespoke Websites · UK-wide</p>
+          <p>&copy; {currentYear} M.A. Studio (United Kingdom). All rights reserved.</p>
+          <p>Web Apps · iOS · Android · Bespoke Websites · United Kingdom</p>
         </div>
       </div>
     </footer>

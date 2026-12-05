@@ -5,7 +5,7 @@ export const SITE_TITLE =
 export const SITE_DESCRIPTION =
   'Custom web, iOS & Android app development for UK businesses and founders. Web apps from £2,500, bespoke websites £500 — built directly with Matthew Alden.';
 export const OG_IMAGE = '/og-ma-studio-apps.png';
-export const SITE_LAST_UPDATED = '2026-12-02';
+export const SITE_LAST_UPDATED = '2026-12-05';
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const PERSON_ID = `${SITE_URL}/#matthew-alden`;

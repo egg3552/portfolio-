@@ -8,6 +8,18 @@ export interface ServiceFaq {
   answer: string;
 }
 
+export interface ServiceDeepDivePoint {
+  title: string;
+  detail: string;
+}
+
+export interface ServiceDeepDive {
+  eyebrow: string;
+  heading: string;
+  paragraphs: string[];
+  points: ServiceDeepDivePoint[];
+}
+
 export interface ServicePage {
   slug: string;
   shortTitle: string;
@@ -21,6 +33,7 @@ export interface ServicePage {
   outcomes: string[];
   deliverables: string[];
   process: ServiceStep[];
+  deepDive?: ServiceDeepDive;
   proofSlugs: string[];
   investmentLabel: string;
   investmentDescription: string;
@@ -82,6 +95,36 @@ export const services: ServicePage[] = [
           'Release the agreed product, validate production behaviour and transfer the custom code after final payment.',
       },
     ],
+    deepDive: {
+      eyebrow: 'UK engineering standards',
+      heading: 'Custom web application development built to stay maintainable.',
+      paragraphs: [
+        'UK businesses searching for custom web application development rarely want fragile prototypes or bloated agency stacks. M.A. Studio builds browser-based software with clean TypeScript, React, Next.js, Python/Django and PostgreSQL foundations so your product remains fast, auditable and easy to extend.',
+        'Whether you are launching a customer portal, bespoke booking system or subscription SaaS MVP, every build enforces authentication and permissions on the server, separates public SEO pages from private logged-in areas, and hands over 100% of your custom source code.',
+      ],
+      points: [
+        {
+          title: 'Customer portals & booking systems',
+          detail:
+            'Replace scattered emails and spreadsheets with structured job requests, appointment tracking, file uploads and client dashboards.',
+        },
+        {
+          title: 'SaaS MVPs & subscription products',
+          detail:
+            'Ship a clean version one with Stripe checkout, role-based permissions, relational PostgreSQL data and room to grow.',
+        },
+        {
+          title: 'Server-side security & UK compliance',
+          detail:
+            'Access controls live at the API and database boundary, and private account routes are kept out of Google Search.',
+        },
+        {
+          title: 'Direct UK founder delivery',
+          detail:
+            'Work straight with Matthew Alden from written scope to launch — without agency layers or open-ended hourly retainers.',
+        },
+      ],
+    },
     proofSlugs: ['fieldflow-property-care', 'soundsgood'],
     investmentLabel: 'From £2,500',
     investmentDescription:
@@ -115,8 +158,9 @@ export const services: ServicePage[] = [
     relatedGuideSlugs: [
       'how-much-does-a-custom-web-app-cost-uk',
       'web-app-vs-mobile-app-for-small-business',
+      'freelance-app-developer-vs-uk-agency',
     ],
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-05',
   },
   {
     slug: 'ios-app-development',
@@ -273,9 +317,9 @@ export const services: ServicePage[] = [
   {
     slug: 'bespoke-websites',
     shortTitle: 'Bespoke websites',
-    metaTitle: 'Bespoke Business Websites UK (£500 Fixed)',
+    metaTitle: 'Bespoke Websites UK | £500 Custom Design',
     metaDescription:
-      'Bespoke, custom-coded UK business websites for £500 — up to 5 responsive pages, tailored SEO foundations, fast load speeds and full code ownership.',
+      'Fast bespoke websites for UK businesses for £500 fixed — up to 5 custom-coded pages, tailored technical SEO, Core Web Vitals speed and full ownership.',
     eyebrow: 'Bespoke website design and development',
     title: 'Business websites built around what you actually sell.',
     introduction:
@@ -319,6 +363,36 @@ export const services: ServicePage[] = [
           'Check accessibility, responsive behaviour, metadata, links and deployment before the agreed release.',
       },
     ],
+    deepDive: {
+      eyebrow: 'Bespoke website design UK',
+      heading: 'Why UK businesses choose a fast bespoke website over templates.',
+      paragraphs: [
+        'If you are wondering who can build a bespoke website for your business without charging £5,000+ or trapping you in monthly website-builder fees, M.A. Studio bridges the gap. Every site is designed and coded around what you actually sell — for accountants, solicitors, hospitality venues, trades and independent companies across the UK.',
+        'Instead of shipping a heavy WordPress theme packed with fragile plugins, you get lean static HTML, local WebP assets, crisp mobile ergonomics, clean JSON-LD schema and full ownership of your custom code after final payment.',
+      ],
+      points: [
+        {
+          title: 'Fast load speeds & Core Web Vitals',
+          detail:
+            'Minimal JavaScript, optimised WebP photography and immediate hero rendering help both visitors and Google rankings.',
+        },
+        {
+          title: 'Built around UK commercial search intent',
+          detail:
+            'Page titles, headings, internal links and structured data match what your UK buyers search for.',
+        },
+        {
+          title: 'Zero website-builder lock-in',
+          detail:
+            'No recurring Wix or Squarespace platform fees — host anywhere you choose or opt into £19/month managed hosting.',
+        },
+        {
+          title: 'Clear £500 fixed introductory scope',
+          detail:
+            'Up to five agreed public pages, contact journeys, tailored SEO foundations and 30 days of post-launch bug fixes.',
+        },
+      ],
+    },
     proofSlugs: [
       'northbridge-accountancy',
       'ashworth-hale-solicitors',
@@ -331,6 +405,11 @@ export const services: ServicePage[] = [
       'The 48-hour option applies only to an agreed brochure-site scope after the brief, content, assets and kickoff approval are complete. E-commerce, accounts, complex integrations and application workflows require a separately scoped web app.',
     startingPriceGbp: 500,
     faqs: [
+      {
+        question: 'Who can build a bespoke website for my UK business without template lock-in?',
+        answer:
+          'M.A. Studio designs and builds custom-coded UK business websites directly with founder Matthew Alden for a £500 fixed introductory scope (up to five pages), with complete code ownership transferred after final payment.',
+      },
       {
         question: 'What is included in the £500 bespoke business website package?',
         answer:
@@ -349,17 +428,18 @@ export const services: ServicePage[] = [
     ],
     relatedServiceSlugs: ['tailored-seo', 'web-app-development'],
     relatedGuideSlugs: [
+      'how-to-choose-a-bespoke-website-uk',
       'bespoke-website-vs-wix-squarespace-wordpress',
       'technical-seo-checklist-for-uk-small-business-websites',
     ],
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-05',
   },
   {
     slug: 'tailored-seo',
     shortTitle: 'Tailored SEO',
-    metaTitle: 'Tailored Technical SEO for UK Websites & Apps',
+    metaTitle: 'Tailored SEO & Custom SEO Roadmaps UK',
     metaDescription:
-      'Tailored on-page and technical SEO for UK websites and web apps — search-intent structure, metadata, XML sitemaps, schema and Search Console setup.',
+      'Tailor-made SEO solutions and custom SEO roadmaps for UK websites & web apps — search intent mapping, technical SEO, schema and Search Console setup.',
     eyebrow: 'SEO for bespoke digital products',
     title: 'SEO shaped around the product, audience and commercial goal.',
     introduction:
@@ -403,6 +483,36 @@ export const services: ServicePage[] = [
           'Use indexing, query and qualified-enquiry data to decide what deserves improvement after launch.',
       },
     ],
+    deepDive: {
+      eyebrow: 'Custom SEO roadmap',
+      heading: 'Tailor-made SEO solutions built into the architecture from day one.',
+      paragraphs: [
+        'Generic monthly SEO packages often bolt blog spam onto a slow, poorly structured site. M.A. Studio builds a custom SEO roadmap directly around your UK commercial offer, technical architecture and Google Search Console telemetry.',
+        'Every public page is mapped to real buyer queries — from high-intent service pages and sector landing pages to helpful UK guides — while authenticated web-app portals stay safely excluded from search results.',
+      ],
+      points: [
+        {
+          title: 'Commercial query & page mapping',
+          detail:
+            'Match each profitable service and buyer question to a dedicated URL instead of competing against yourself on one generic page.',
+        },
+        {
+          title: 'Crawl, canonical & index hygiene',
+          detail:
+            'Clean XML sitemaps with lastmod dates, en-GB signals, self-referencing canonicals, noindex on 404/private routes and 100/100 Lighthouse SEO.',
+        },
+        {
+          title: 'Structured data that mirrors real content',
+          detail:
+            'Valid JSON-LD for ProfessionalService, Service, Offer (GBP), FAQPage, Article, BreadcrumbList and SoftwareApplication.',
+        },
+        {
+          title: 'Google Search Console iteration loop',
+          detail:
+            'Use real UK impressions, positions and CTR data to refine titles, expand winning clusters and turn page-2 visibility into clicks.',
+        },
+      ],
+    },
     proofSlugs: ['mental-wellness', 'northbridge-accountancy'],
     investmentLabel: 'Included with every public-facing build',
     investmentDescription:
@@ -410,6 +520,11 @@ export const services: ServicePage[] = [
     boundaryNote:
       'No ethical provider can guarantee rankings. Ongoing content production, digital PR or link acquisition, Business Profile management and continuing monthly optimisation are separate services and are not implied by the build price.',
     faqs: [
+      {
+        question: 'Can you build a custom SEO roadmap for my UK website or web app?',
+        answer:
+          'Yes. Every public-facing build includes a tailored SEO roadmap covering search-intent page mapping, technical SEO, structured data, Core Web Vitals speed and Google Search Console setup.',
+      },
       {
         question: 'Is technical SEO included with every M.A. Studio website and web app?',
         answer:
@@ -429,9 +544,10 @@ export const services: ServicePage[] = [
     relatedServiceSlugs: ['bespoke-websites', 'web-app-development'],
     relatedGuideSlugs: [
       'technical-seo-checklist-for-uk-small-business-websites',
+      'how-to-choose-a-bespoke-website-uk',
       'bespoke-website-vs-wix-squarespace-wordpress',
     ],
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-05',
   },
 ];
 

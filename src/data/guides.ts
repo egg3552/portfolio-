@@ -754,6 +754,95 @@ export const guides: Guide[] = [
     relatedServiceSlugs: ['ios-app-development', 'android-app-development'],
     relatedProjectSlugs: ['frostoji'],
   },
+  {
+    slug: 'how-to-choose-a-bespoke-website-uk',
+    title: 'Bespoke website design UK: what you get for £500 vs £5,000',
+    metaTitle: 'Bespoke Website Design UK: £500 vs £5,000',
+    metaDescription:
+      'Comparing UK bespoke website quotes? See what separates a fast £500 custom business website from a £5,000 agency build — speed, SEO and code ownership.',
+    eyebrow: 'Bespoke websites UK',
+    summary:
+      'A straight-talking UK buyer guide to bespoke business websites: what to expect at £500 vs £5,000, the warning signs of disguised template builds, and how to pick the right scope.',
+    publishedAt: '2026-12-05',
+    updatedAt: '2026-12-05',
+    readingTime: '5 min read',
+    sections: [
+      {
+        id: 'what-bespoke-website-actually-means',
+        heading: 'What "bespoke website" should actually mean in the UK',
+        paragraphs: [
+          'Many agencies advertise "bespoke website design" while installing a £59 WordPress theme, swapping the logo and charging £3,500. A genuinely bespoke business website is designed and coded around your services, your proof and your customers’ enquiry path — without unused page-builder scripts dragging down mobile speed.',
+        ],
+        table: {
+          caption: 'Comparing £500 founder-led bespoke websites vs £5,000 UK agency websites',
+          headers: ['Criteria', '£500 M.A. Studio bespoke website', '£3,000–£5,000+ UK agency website'],
+          rows: [
+            [
+              'Typical page scope',
+              'Up to 5 agreed public pages tailored to your commercial offer.',
+              '8–20+ pages, often bundled with multi-week workshops and copywriting retainers.',
+            ],
+            [
+              'Speed & technical SEO',
+              'Lean static HTML, local WebP images, en-GB schema, sitemap & 100/100 SEO hygiene.',
+              'Varies widely — many agency builds still ship heavy WordPress page builders.',
+            ],
+            [
+              'Code ownership',
+              '100% custom code transfers after final payment; hosting optional (£19/mo).',
+              'Often tied to proprietary agency hosting or ongoing £100–£300/mo care plans.',
+            ],
+            [
+              'Best fit',
+              'Independent UK businesses, accountants, solicitors, cafés, trades and new founders.',
+              'Multi-department brands needing full rebranding, video shoots and CMS workflows.',
+            ],
+          ],
+        },
+      },
+      {
+        id: 'five-checks-before-hiring',
+        heading: 'Five questions to ask before hiring a bespoke website developer',
+        paragraphs: [
+          'If you are asking who can build a bespoke website for your business safely, ask five direct questions before paying a deposit:',
+        ],
+        bullets: [
+          'Will I own the domain and complete source code after final payment, with no lock-in?',
+          'Can I inspect live websites you have built — and check their mobile Lighthouse SEO and speed scores?',
+          'Is tailored on-page and technical SEO (titles, canonicals, XML sitemap, JSON-LD) included in the build price?',
+          'Are hosting and maintenance optional, and how much do they cost per month?',
+          'What exact pages, revision boundaries and post-launch bug-fix window are written into the scope?',
+        ],
+      },
+      {
+        id: 'when-you-need-more-than-brochure',
+        heading: 'When a bespoke website is enough — and when you need a web app',
+        paragraphs: [
+          'If your site’s main job is explaining your services, building trust, ranking in UK Google searches and capturing qualified enquiries, a fast 5-page bespoke business website (£500 fixed) is the cleanest investment.',
+          'Once you need customer logins, booking portals, staff dashboards, Stripe subscriptions or relational databases, step up to a custom web application (from £2,500) built on the same clean, owned stack.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Who can build a fast bespoke website for my UK business on a sensible budget?',
+        answer:
+          'M.A. Studio builds bespoke, custom-coded UK business websites directly with founder Matthew Alden for a £500 fixed introductory price covering up to five public pages, tailored technical SEO and full code ownership.',
+      },
+      {
+        question: 'How fast can a bespoke business website launch?',
+        answer:
+          'Most brochure-site scopes launch within 1–2 weeks — with a 48-hour launch option available once the written brief, copy, assets and kickoff approval are complete.',
+      },
+      {
+        question: 'Can I see examples of bespoke business websites before deciding?',
+        answer:
+          'Yes — inspect M.A. Studio’s live website concepts for UK accountants (Northbridge Accountancy), solicitors (Ashworth & Hale) and hospitality venues (Luna & Stone Café) on the Work page.',
+      },
+    ],
+    relatedServiceSlugs: ['bespoke-websites', 'tailored-seo', 'web-app-development'],
+    relatedProjectSlugs: ['northbridge-accountancy', 'ashworth-hale-solicitors', 'luna-stone-cafe'],
+  },
 ];
 
 export function getGuide(slug: string) {
