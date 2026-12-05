@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Check, Copy, RotateCcw } from 'lucide-react';
 import { useMemo, useState, useSyncExternalStore } from 'react';
+import { SITE_EMAIL } from '@/lib/site';
 
 type PlatformFilter = 'both' | 'ios' | 'android';
 
@@ -306,7 +307,7 @@ export default function AppLaunchChecklist() {
     }
   };
 
-  const supportHref = `mailto:matthewalden2@gmail.com?subject=${encodeURIComponent(
+  const supportHref = `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(
     `App launch support enquiry (${filter === 'both' ? 'iOS & Android' : filter.toUpperCase()})`,
   )}&body=${encodeURIComponent(
     `Target platform(s): ${filter === 'both' ? 'iOS & Android' : filter.toUpperCase()}\nChecklist progress: ${completedVisibleCount}/${visibleItems.length} complete\n\nWhere I need help:\n`,

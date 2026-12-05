@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Check, Copy, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { SITE_EMAIL } from '@/lib/site';
 
 type PlatformId = 'website' | 'web-app' | 'ios' | 'android' | 'web-and-mobile';
 type RoleId = 'public' | 'single' | 'two-roles' | 'multi-role';
@@ -315,7 +316,7 @@ export default function AppCostCalculator() {
     ].join('\n');
   }, [estimate, isFixedWebsite, selectedPlatform.label]);
 
-  const mailtoHref = `mailto:matthewalden2@gmail.com?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(
     `Project estimate enquiry — ${selectedPlatform.label}`,
   )}&body=${encodeURIComponent(briefText)}`;
 

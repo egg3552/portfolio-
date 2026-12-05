@@ -1,7 +1,8 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
+import { SITE_EMAIL } from '@/lib/site';
 
 const enquiryHref =
-  'mailto:matthewalden2@gmail.com?subject=Project%20enquiry%20%E2%80%94%20M.A.%20Studio&body=Target%20platforms%20(web,%20iOS,%20Android)%3A%0A%0ABudget%20range%3A%0A%0AIdeal%20launch%20date%3A%0A%0AWho%20will%20use%20the%20app%20and%20what%20should%20they%20be%20able%20to%20do%3A%0A';
+  `mailto:${SITE_EMAIL}?subject=Project%20enquiry%20%E2%80%94%20M.A.%20Studio&body=Target%20platforms%20(web,%20iOS,%20Android)%3A%0A%0ABudget%20range%3A%0A%0AIdeal%20launch%20date%3A%0A%0AWho%20will%20use%20the%20app%20and%20what%20should%20they%20be%20able%20to%20do%3A%0A`;
 
 const briefPrompts = [
   { label: 'Platforms', value: 'Web, iOS, Android or a combination' },
@@ -32,7 +33,7 @@ export default function Contact() {
             >
               <span className="flex min-w-0 items-center gap-4">
                 <Mail size={21} className="shrink-0 text-accent" aria-hidden="true" />
-                <span className="break-all text-sm font-semibold min-[380px]:text-base sm:text-xl">matthewalden2@gmail.com</span>
+                <span className="break-all text-sm font-semibold min-[380px]:text-base sm:text-xl">{SITE_EMAIL}</span>
               </span>
               <ArrowUpRight className="shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
             </a>

@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://maportfolio.dev';
 export const SITE_NAME = 'M.A. Studio';
+export const SITE_EMAIL = 'matthewalden4@yahoo.com';
 export const SITE_TITLE =
   'M.A. Studio | Web, iOS & Android App Development UK';
 export const SITE_DESCRIPTION =

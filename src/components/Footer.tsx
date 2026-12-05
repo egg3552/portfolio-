@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { guides } from '@/data/guides';
 import { services } from '@/data/services';
+import { SITE_EMAIL } from '@/lib/site';
 import BrandMark from './BrandMark';
 
 export default function Footer() {
@@ -69,10 +70,10 @@ export default function Footer() {
             </ul>
             <h3 className="section-label mt-6 text-paper/60">Contact</h3>
             <a
-              href="mailto:matthewalden2@gmail.com"
+              href={`mailto:${SITE_EMAIL}`}
               className="mt-2 inline-flex min-h-11 max-w-full items-center break-all border-b border-paper/40 text-sm text-paper/70 transition-colors hover:border-white hover:text-white"
             >
-              matthewalden2@gmail.com
+              {SITE_EMAIL}
             </a>
           </div>
         </div>
