@@ -12,6 +12,10 @@
     "export": "next build",
     "postexport": "node scripts/normalize-static-export.mjs",
     "test:export": "node --test scripts/normalize-static-export.test.mjs",
+    "test:seo": "node --test scripts/seo-automation.test.mjs",
+    "seo:indexnow": "node scripts/submit-indexnow.mjs",
+    "gsc:submit": "node scripts/gsc-sync.mjs submit-sitemap",
+    "gsc:report": "node scripts/gsc-sync.mjs report",
     "start": "next start",
     "lint": "eslint"
   },
