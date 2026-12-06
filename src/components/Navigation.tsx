@@ -12,6 +12,7 @@ const links = [
   { href: '/tools/', routePrefix: '/tools', label: 'Tools' },
   { href: '/guides/', routePrefix: '/guides', label: 'Guides' },
   { href: '/#pricing', sectionId: 'pricing', label: 'Pricing' },
+  { href: '/#about', sectionId: 'about', label: 'Meet me' },
   { href: '/#contact', sectionId: 'contact', label: 'Contact' },
 ];
 
@@ -157,7 +158,7 @@ export default function Navigation() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative inline-flex min-h-11 items-center text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:bg-accent after:transition-all after:duration-200 hover:text-ink hover:after:w-full focus-visible:outline-none focus-visible:text-ink focus-visible:after:w-full ${
+                className={`relative inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:bg-accent after:transition-all after:duration-200 hover:text-ink hover:after:w-full focus-visible:outline-none focus-visible:text-ink focus-visible:after:w-full ${
                   isActive ? 'text-ink after:w-full' : 'text-muted after:w-0'
                 }`}
               >
