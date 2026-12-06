@@ -111,6 +111,10 @@ export default async function GuideDetailPage({
         author: { '@id': PERSON_ID },
         publisher: { '@id': ORGANIZATION_ID },
         mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '#direct-answer'],
+        },
       },
       {
         '@type': 'WebPage',
@@ -263,6 +267,17 @@ export default async function GuideDetailPage({
               </aside>
 
               <div className="space-y-14 lg:col-span-8">
+                <section
+                  id="direct-answer"
+                  aria-label="Direct answer and key takeaway"
+                  className="border-l-2 border-accent bg-paper-light p-6 sm:p-7"
+                >
+                  <p className="section-label text-accent">Key takeaway</p>
+                  <p className="mt-3 text-base font-medium leading-7 text-ink sm:text-lg sm:leading-8">
+                    {guide.directAnswer}
+                  </p>
+                </section>
+
                 {guide.sections.map((section) => (
                   <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`}>
                     <h2

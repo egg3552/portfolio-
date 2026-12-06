@@ -11,6 +11,7 @@ import HomeFaqAndGuides, { homeFaqs } from '@/components/HomeFaqAndGuides';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
+import certificates from '@/data/certificate.json';
 import { services } from '@/data/services';
 import {
   LINKEDIN_URL,
@@ -67,6 +68,36 @@ const homepageJsonLd = {
         name: 'Code Institute',
         url: 'https://codeinstitute.net/',
       },
+      hasCredential: certificates.map((cert) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: cert.name,
+        url: cert.id,
+        datePublished: cert.completionDate,
+        recognizedBy: {
+          '@type': 'EducationalOrganization',
+          name: cert.issuer.name,
+          url: 'https://codeinstitute.net/',
+        },
+      })),
+      subjectOf: [
+        {
+          '@type': 'MobileApplication',
+          name: 'Frostoji Kaomoji Keyboard',
+          url: absoluteUrl('/work/frostoji/'),
+          downloadUrl: 'https://apps.apple.com/gb/app/frostoji-kaomoji-keyboard/id6839859173',
+        },
+        {
+          '@type': 'SoftwareApplication',
+          name: 'StoreVet',
+          url: absoluteUrl('/work/storevet/'),
+          codeRepository: 'https://github.com/egg3552/StoreVet',
+        },
+        {
+          '@type': 'WebApplication',
+          name: 'SoundsGood',
+          url: absoluteUrl('/work/soundsgood/'),
+        },
+      ],
     },
     {
       '@type': ['Organization', 'ProfessionalService'],

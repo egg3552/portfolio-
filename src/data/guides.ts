@@ -24,6 +24,7 @@ export interface Guide {
   metaDescription: string;
   eyebrow: string;
   summary: string;
+  directAnswer: string;
   publishedAt: string;
   updatedAt: string;
   readingTime: string;
@@ -43,6 +44,8 @@ export const guides: Guide[] = [
     eyebrow: 'Pricing & scope guide',
     summary:
       'A practical breakdown of what drives custom web application pricing in the UK, how studio quotes compare with larger agencies, and what to budget after launch.',
+    directAnswer:
+      'In the UK, a focused starter custom web application (customer portal, booking tracker or internal dashboard) typically starts from £2,500 with a founder-led studio like M.A. Studio, expanded multi-role SaaS products with Stripe billing start from £5,000, and complex platforms start from £10,000+, compared with £15,000–£60,000+ at larger UK agencies. Ongoing optional hosting starts from £39/month with full custom-code ownership transferred after final payment.',
     publishedAt: '2026-12-02',
     updatedAt: '2026-12-02',
     readingTime: '6 min read',
@@ -142,6 +145,8 @@ export const guides: Guide[] = [
     eyebrow: 'Mobile app planning',
     summary:
       'What goes into quoting a custom iPhone or Android app in the UK, from first screen flows and backend APIs to Apple App Store and Google Play release requirements.',
+    directAnswer:
+      'Building a custom iOS or Android app in the UK depends on screen scope, backend API requirements and whether you launch on one platform first or both. Focused single-platform builds with a UK studio typically sit in the £4,000–£6,000+ range (or £8,000–£12,000+ for a shared web and mobile suite), plus direct store fees of £79/year for the Apple Developer Program and $25 one-off for Google Play Console.',
     publishedAt: '2026-12-02',
     updatedAt: '2026-12-02',
     readingTime: '6 min read',
@@ -226,6 +231,8 @@ export const guides: Guide[] = [
     eyebrow: 'Platform strategy',
     summary:
       'A clear, commercial comparison of browser-based web apps and native iOS/Android apps so you invest in the platform your customers or team will actually use.',
+    directAnswer:
+      'Choose a custom web app first if customers discover you via Google Search, use the product occasionally (bookings, portals, B2B dashboards) and need instant browser access across desktop and mobile without App Store friction. Choose a native iOS or Android app first when users return daily, rely on offline field access or require phone-native capabilities such as system keyboard extensions.',
     publishedAt: '2026-12-02',
     updatedAt: '2026-12-02',
     readingTime: '5 min read',
@@ -313,6 +320,8 @@ export const guides: Guide[] = [
     eyebrow: 'Website comparison',
     summary:
       'When a DIY website builder is genuinely fine for a UK small business — and when a bespoke, custom-coded website delivers better speed, SEO and ownership.',
+    directAnswer:
+      'DIY builders like Wix and Squarespace suit quick weekend tests or frequent self-edited landing pages, while Shopify excels for large retail catalogues. For UK service businesses focused on Google rankings, Core Web Vitals speed and zero platform lock-in, a bespoke custom-coded website (such as M.A. Studio’s £500 fixed 5-page package) gives full code ownership, faster mobile performance and cleaner technical SEO.',
     publishedAt: '2026-12-02',
     updatedAt: '2026-12-02',
     readingTime: '5 min read',
@@ -395,6 +404,8 @@ export const guides: Guide[] = [
     eyebrow: 'SEO & organic growth',
     summary:
       'The concrete technical foundations that help Google crawl, understand and rank a UK business website or SaaS marketing site — without gimmicks or keyword stuffing.',
+    directAnswer:
+      'A solid UK technical SEO setup rests on four pillars: clean crawlability (consistent HTTPS canonicals, XML sitemap with lastmod, robots.txt and noindex on 404/private dashboard routes), one clear commercial search intent per page with en-GB signals, fast Core Web Vitals (immediate H1 LCP, local WebP assets, zero layout shift) and valid JSON-LD structured data verified in Google Search Console.',
     publishedAt: '2026-12-02',
     updatedAt: '2026-12-02',
     readingTime: '6 min read',
@@ -470,6 +481,8 @@ export const guides: Guide[] = [
     eyebrow: 'Hiring guide',
     summary:
       'When a larger UK digital agency justifies its overhead — and when working directly with a founder-led full-stack studio ships faster at a fraction of the cost.',
+    directAnswer:
+      'For UK SMEs and early-stage founders, a founder-led studio delivers direct engineer communication, faster iterations and significantly lower v1 budgets (£2,500–£10,000+ vs £15,000–£60,000+ at larger agencies) with full source-code ownership. A larger agency makes more sense when enterprise procurement, 24/7 SLAs or 6+ parallel specialists are required.',
     publishedAt: '2026-12-02',
     updatedAt: '2026-12-02',
     readingTime: '5 min read',
@@ -552,6 +565,8 @@ export const guides: Guide[] = [
     eyebrow: 'Timeline planning',
     summary:
       'Realistic week-by-week delivery windows for bespoke business websites, custom web apps and iOS/Android releases — plus the bottlenecks that most often delay launches.',
+    directAnswer:
+      'Once a written scope is agreed, a bespoke 5-page UK business website takes 48 hours to 2 weeks, a starter custom web application takes 3–5 weeks, an expanded SaaS web app takes 5–9 weeks, and a custom iOS or Android app takes 4–10 weeks including TestFlight or Google Play testing and store review.',
     publishedAt: '2026-12-02',
     updatedAt: '2026-12-02',
     readingTime: '5 min read',
@@ -639,6 +654,8 @@ export const guides: Guide[] = [
     eyebrow: 'Startup MVP strategy',
     summary:
       'A practical framework for UK founders turning a product idea into a focused, buildable version one that validates demand without burning cash on premature features.',
+    directAnswer:
+      'To scope a UK startup MVP without overspending, lock version one to a single core user loop (one primary job, essential authentication, server-side permissions and core billing), defer secondary dashboards and automations to version two, and capture everything in a one-page brief tied to fixed milestone payments.',
     publishedAt: '2026-12-02',
     updatedAt: '2026-12-02',
     readingTime: '5 min read',
@@ -701,6 +718,8 @@ export const guides: Guide[] = [
     eyebrow: 'iOS engineering deep-dive',
     summary:
       'Practical engineering and UX decisions behind Frostoji Kaomoji Keyboard — why switching Full Access off builds user trust and how to keep search, favourites and custom faces fast offline.',
+    directAnswer:
+      'Shipping an iOS keyboard extension with Allow Full Access switched off avoids iOS’s intimidating network-transmission privacy warning and speeds up App Review. By bundling the static dataset locally, persisting favourites on-device and offering tap-to-copy alongside direct keyboard typing, apps like Frostoji stay fast and private completely offline.',
     publishedAt: '2026-12-02',
     updatedAt: '2026-12-02',
     readingTime: '6 min read',
@@ -763,6 +782,8 @@ export const guides: Guide[] = [
     eyebrow: 'Bespoke websites UK',
     summary:
       'A straight-talking UK buyer guide to bespoke business websites: what to expect at £500 vs £5,000, the warning signs of disguised template builds, and how to pick the right scope.',
+    directAnswer:
+      'A genuine £500 bespoke UK business website (such as M.A. Studio’s 5-page introductory package) delivers custom-coded responsive pages, fast static HTML with WebP images, tailored technical SEO and 100% code ownership — whereas £3,000–£5,000+ agency quotes typically fund larger 10–20 page scopes, workshops or agency overheads.',
     publishedAt: '2026-12-05',
     updatedAt: '2026-12-05',
     readingTime: '5 min read',
