@@ -13,6 +13,7 @@ import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import { services } from '@/data/services';
 import {
+  LINKEDIN_URL,
   OG_IMAGE,
   ORGANIZATION_ID,
   PERSON_ID,
@@ -24,6 +25,8 @@ import {
   WEBSITE_ID,
   absoluteUrl,
 } from '@/lib/site';
+
+const sameAsLinks = ['https://github.com/egg3552', ...(LINKEDIN_URL ? [LINKEDIN_URL] : [])];
 
 export const metadata: Metadata = {
   alternates: {
@@ -42,12 +45,13 @@ const homepageJsonLd = {
       jobTitle: 'Full-Stack Developer and SaaS Co-Founder',
       description:
         'Founder of M.A. Studio, building custom web, iOS and Android applications for UK clients.',
-      sameAs: ['https://github.com/egg3552'],
+      sameAs: sameAsLinks,
       worksFor: { '@id': ORGANIZATION_ID },
       knowsAbout: [
         'Full-Stack Development',
         'iOS App Development',
         'Android App Development',
+        'App Store & Google Play Compliance',
         'SaaS Product Development',
         'Tailored SEO',
         'React',
@@ -85,7 +89,7 @@ const homepageJsonLd = {
         '@type': 'PostalAddress',
         addressCountry: 'GB',
       },
-      sameAs: ['https://github.com/egg3552'],
+      sameAs: sameAsLinks,
       areaServed: {
         '@type': 'Country',
         name: 'United Kingdom',

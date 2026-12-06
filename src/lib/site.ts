@@ -1,6 +1,11 @@
 export const SITE_URL = 'https://maportfolio.dev';
 export const SITE_NAME = 'M.A. Studio';
-export const SITE_EMAIL = 'matthewalden4@yahoo.com';
+export const SITE_EMAIL =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'matthewalden4@yahoo.com';
+export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim() || '';
+export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL?.trim() || '';
+export const LINKEDIN_URL = process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || '';
+
 export const SITE_TITLE =
   'M.A. Studio | Web, iOS & Android App Development UK';
 export const SITE_DESCRIPTION =

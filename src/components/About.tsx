@@ -1,19 +1,22 @@
-import { Check, Code, Database, ExternalLink, Server } from 'lucide-react';
+import { ArrowRight, Check, Code, Database, ExternalLink, Server } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import certificates from '@/data/certificate.json';
+import { LINKEDIN_URL } from '@/lib/site';
 
 const skills = [
   { category: 'Product engineering', icon: <Code size={18} aria-hidden="true" />, items: ['TypeScript', 'React', 'Next.js', 'Application architecture'] },
-  { category: 'Secure applications', icon: <Server size={18} aria-hidden="true" />, items: ['Authentication', 'Role-based permissions', 'Server-side validation', 'API integrations'] },
-  { category: 'Data & workflows', icon: <Database size={18} aria-hidden="true" />, items: ['PostgreSQL', 'Relational modelling', 'Job-status workflows', 'MongoDB'] },
-  { category: 'Production delivery', icon: <Check size={18} aria-hidden="true" />, items: ['Testing', 'GitHub Actions', 'Heroku', 'Docker', 'Tailored SEO'] },
+  { category: 'Mobile & store release', icon: <Server size={18} aria-hidden="true" />, items: ['iOS & iPadOS', 'Android & Play Console', 'App Review compliance', 'StoreVet CLI & MCP'] },
+  { category: 'Data & workflows', icon: <Database size={18} aria-hidden="true" />, items: ['PostgreSQL', 'Authentication & RBAC', 'Stripe billing', 'Django & REST APIs'] },
+  { category: 'Production & SEO', icon: <Check size={18} aria-hidden="true" />, items: ['Tailored technical SEO', 'Core Web Vitals', 'GitHub Actions', 'Testing & Docker'] },
 ];
 
 const credentials = [
   'Code Institute Certified Full-Stack Developer',
-  'Co-founder and engineer of the live SoundsGood SaaS product',
-  'Full-stack delivery across authentication, databases and business workflows',
-  'Direct founder involvement from project scope through production deployment',
+  'Publisher of Frostoji Kaomoji Keyboard on the Apple App Store',
+  'Creator of StoreVet, an open-source App Store & Google Play preflight CLI and MCP server',
+  'Co-founder and engineer of the live SoundsGood travel-planning SaaS product',
+  'Direct founder involvement from written scope through production launch and code handover',
 ];
 
 export default function About() {
@@ -25,7 +28,7 @@ export default function About() {
             <p className="section-label text-accent">Profile &amp; expertise</p>
             <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-ink sm:text-5xl">Meet the founder</h2>
             <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">
-              M.A. Studio is founder-led, so you work directly with the person designing and building your product.
+              M.A. Studio is founder-led in the United Kingdom, so you work directly with the person designing and building your product.
             </p>
           </div>
 
@@ -33,24 +36,60 @@ export default function About() {
             <div className="grid gap-12 xl:grid-cols-[1.25fr_0.75fr]">
               <div>
                 <p className="text-xl leading-relaxed tracking-[-0.015em] text-ink sm:text-2xl">
-                  I’m Matthew Alden, founder of M.A. Studio and co-founder of SoundsGood, a SaaS product I built from scratch. That experience spans product thinking, user experience, application architecture, deployment, and ongoing iteration.
+                  I’m Matthew Alden, founder of M.A. Studio, publisher of{' '}
+                  <Link href="/work/frostoji/" className="underline underline-offset-4 hover:text-accent">
+                    Frostoji
+                  </Link>{' '}
+                  on the App Store, creator of{' '}
+                  <Link href="/work/storevet/" className="underline underline-offset-4 hover:text-accent">
+                    StoreVet
+                  </Link>
+                  , and co-founder of{' '}
+                  <Link href="/work/soundsgood/" className="underline underline-offset-4 hover:text-accent">
+                    SoundsGood
+                  </Link>
+                  .
                 </p>
                 <p className="mt-7 text-base leading-7 text-muted">
-                  Trained and certified by the Code Institute, I build complete web applications from the ground up — from the user interface through server-side logic and database management. I focus on clean code, maintainable systems, and useful customer experiences.
+                  Trained and certified by the Code Institute, I build complete web applications, mobile apps and bespoke UK business websites from the ground up — from responsive interface design and technical SEO through server-side logic, relational databases and store submission.
                 </p>
 
-                <a
-                  href="https://github.com/egg3552"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub profile (opens in a new tab): Matthew Alden"
-                  className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
-                >
-                  <Code size={17} aria-hidden="true" />
-                  GitHub profile
-                  <ExternalLink size={14} aria-hidden="true" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
+                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                  <a
+                    href="https://github.com/egg3552"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile (opens in a new tab): Matthew Alden"
+                    className="inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+                  >
+                    <Code size={17} aria-hidden="true" />
+                    GitHub profile
+                    <ExternalLink size={14} aria-hidden="true" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+
+                  {LINKEDIN_URL && (
+                    <a
+                      href={LINKEDIN_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn profile (opens in a new tab): Matthew Alden"
+                      className="inline-flex min-h-11 items-center gap-2 border-b border-line text-sm font-semibold text-muted transition-colors hover:border-accent hover:text-accent"
+                    >
+                      LinkedIn
+                      <ExternalLink size={14} aria-hidden="true" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  )}
+
+                  <Link
+                    href="/work/"
+                    className="inline-flex min-h-11 items-center gap-2 border-b border-line text-sm font-semibold text-muted transition-colors hover:border-accent hover:text-accent"
+                  >
+                    Inspect live work
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
 
                 <ul className="mt-10 border-t border-line">
                   {credentials.map((credential) => (
