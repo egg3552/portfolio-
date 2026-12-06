@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowRight, Calculator, ClipboardCheck, Terminal } from 'lucide-react';
+import { ArrowRight, Calculator, ClipboardCheck } from 'lucide-react';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
@@ -15,7 +15,7 @@ import {
 
 const title = 'Free UK App & Website Planning Tools';
 const description =
-  'Free UK app tools from M.A. Studio: GBP app cost calculator, App Store & Google Play launch checklist, and StoreVet open-source submission audit CLI.';
+  'Free interactive UK planning tools from M.A. Studio: estimate custom web, iOS & Android app costs in GBP and track App Store & Google Play launch tasks.';
 const pageUrl = absoluteUrl('/tools/');
 
 export const metadata: Metadata = {
@@ -76,21 +76,6 @@ const tools = [
       'Copy remaining tasks as a plain-text launch list',
     ],
     cta: 'Open launch checklist',
-  },
-  {
-    slug: 'storevet',
-    number: '03',
-    icon: <Terminal size={20} aria-hidden="true" />,
-    eyebrow: 'Open-source CLI · MCP · Skill',
-    title: 'StoreVet App Store & Play Preflight CLI',
-    description:
-      '100% local TypeScript CLI, MCP server and Agent Skill that audits Swift, Android, React Native and Flutter repos for Apple App Store and Google Play rejection traps before submission.',
-    highlights: [
-      'Catches PrivacyInfo.xcprivacy, plist, IAP & targetSdk 35 blockers',
-      'Zero API keys, MIT licensed, GitHub Actions & SARIF 2.1.0 ready',
-      'Works with Antigravity, Claude Code, Cursor & Codex via MCP',
-    ],
-    cta: 'Explore StoreVet',
   },
 ];
 
@@ -181,7 +166,7 @@ export default function ToolsPage() {
             <h2 id="tools-list-heading" className="sr-only">
               Available free tools
             </h2>
-            <div className="grid gap-8 lg:grid-cols-3">
+            <div className="grid gap-8 lg:grid-cols-2">
               {tools.map((tool) => (
                 <article
                   key={tool.slug}

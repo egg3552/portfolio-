@@ -61,8 +61,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/tools/storevet/" className="inline-flex min-h-11 items-center leading-snug transition-colors hover:text-white">
-                  StoreVet Submission Audit CLI &amp; MCP
+                <Link href="/work/storevet/" className="inline-flex min-h-11 items-center leading-snug transition-colors hover:text-white">
+                  StoreVet Submission Audit CLI
                 </Link>
               </li>
               {guides.slice(0, 2).map((guide) => (

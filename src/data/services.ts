@@ -208,7 +208,7 @@ export const services: ServicePage[] = [
           'Prepare screenshots, privacy information and a release build for your developer account.',
       },
     ],
-    proofSlugs: ['frostoji', 'soundsgood'],
+    proofSlugs: ['frostoji', 'storevet', 'soundsgood'],
     investmentLabel: 'Quoted for your iOS release',
     investmentDescription:
       'The quote sets out the screens, backend work, supported devices and release support for your first version.',
@@ -284,7 +284,7 @@ export const services: ServicePage[] = [
           'Complete listing materials and data disclosures with you, then submit through Play Console.',
       },
     ],
-    proofSlugs: ['fieldflow-property-care'],
+    proofSlugs: ['storevet', 'fieldflow-property-care'],
     investmentLabel: 'Quoted for your Android release',
     investmentDescription:
       'Device coverage, integrations and features such as offline access determine the scope and price.',

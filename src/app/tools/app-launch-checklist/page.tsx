@@ -255,7 +255,7 @@ export default function AppLaunchChecklistPage() {
               </p>
               <div className="mt-7 flex flex-wrap gap-4">
                 <Link
-                  href="/tools/storevet/"
+                  href="/work/storevet/"
                   className="inline-flex min-h-12 items-center gap-2 bg-ink px-6 text-sm font-semibold text-paper-light transition-colors hover:bg-accent"
                 >
                   Automate code checks with StoreVet CLI

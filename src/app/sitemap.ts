@@ -27,10 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: project.updatedAt,
     changeFrequency: "monthly",
     priority: 0.8,
-    images: [
+    images: [...new Set([
       absoluteUrl(project.desktopImage),
       absoluteUrl(project.mobileImage),
-    ],
+    ])],
   }));
 
   const guideRoutes: MetadataRoute.Sitemap = guides.map((guide) => ({
@@ -58,12 +58,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_LAST_UPDATED,
       changeFrequency: "monthly",
       priority: 0.9,
-    },
-    {
-      url: absoluteUrl("/tools/storevet/"),
-      lastModified: SITE_LAST_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.95,
     },
   ];
 

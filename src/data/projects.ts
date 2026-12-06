@@ -8,6 +8,9 @@ export interface Project {
   summary: string;
   tags: string[];
   live: string;
+  liveLabel?: string;
+  isSingleMedia?: boolean;
+  quickstart?: string[];
   desktopImage: string;
   desktopWidth: number;
   desktopHeight: number;
@@ -63,6 +66,55 @@ export const projects: Project[] = [
     serviceSlug: 'ios-app-development',
     serviceLabel: 'iOS app development',
     updatedAt: '2026-12-02',
+  },
+  {
+    slug: 'storevet',
+    title: 'StoreVet',
+    seoTitle: 'StoreVet: App Store & Play Audit CLI & MCP',
+    seoDescription:
+      'Open-source local CLI, MCP server and Agent Skill built by Matthew Alden to audit iOS, Android, React Native and Flutter apps for store rejection traps.',
+    contextLabel: 'Open-source CLI · MCP · Skill',
+    category: 'app',
+    summary:
+      'A 100% local TypeScript CLI, stdio MCP server and Agent Skill that audits Swift, Android, React Native and Flutter apps for Apple App Store and Google Play rejection traps before submission — with zero API keys.',
+    tags: ['TypeScript', 'CLI & MCP Server', 'Open Source'],
+    live: 'https://github.com/egg3552/StoreVet',
+    liveLabel: 'View on GitHub',
+    isSingleMedia: true,
+    quickstart: [
+      'npx storevet .',
+      'npx skills add egg3552/StoreVet',
+      'npx -y storevet --mcp',
+    ],
+    desktopImage: 'https://raw.githubusercontent.com/egg3552/StoreVet/main/assets/demo.gif',
+    desktopWidth: 1200,
+    desktopHeight: 750,
+    mobileImage: 'https://raw.githubusercontent.com/egg3552/StoreVet/main/assets/demo.gif',
+    mobileWidth: 1200,
+    mobileHeight: 750,
+    context:
+      'An open-source (MIT) mobile preflight scanner built to catch App Store and Google Play rejection triggers directly in the repository before uploading a build.',
+    role: 'Creator and maintainer responsible for scanner architecture, iOS and Android policy rules, CLI/SARIF output, stdio MCP server, Agent Skill and GitHub Actions workflow.',
+    problem:
+      'Mobile teams regularly lose days to avoidable store rejections — missing Info.plist usage descriptions, incomplete PrivacyInfo.xcprivacy manifests, missing Restore Purchases handlers, outdated Android targetSdk (< 35), or leaked test API keys.',
+    functionality: [
+      'Auto-detects Swift/Xcode, Android/Gradle (Groovy & Kotlin DSL), React Native/Expo and Flutter repositories',
+      'Audits iOS usage descriptions (Apple 5.1.1(i)), PrivacyInfo.xcprivacy (ITMS-91053), export compliance, ATS, Sign in with Apple (4.8), IAP Restore Purchases (3.1.1) and account deletion (5.1.1(v))',
+      'Audits Android manifest security (debuggable, cleartext traffic, exported flags), restricted permissions, targetSdk >= 35 and release R8 minification',
+      'Catches shared dev artifacts including localhost URLs, test API keys and placeholder copy (Apple 2.1)',
+      'Outputs coloured terminal reports, Markdown, JSON and SARIF 2.1.0 for GitHub Actions PR gates with .storevetrc.json suppressions',
+      'Exposes preflight_report, scan_ios and scan_android over a local stdio MCP server plus an installable Agent Skill',
+    ],
+    decisions: [
+      'Kept scanning 100% local with zero API keys and zero external network calls so proprietary app code never leaves the developer’s machine or CI runner.',
+      'Exited with status code 1 on BLOCKERs and emitted SARIF 2.1.0 so teams can drop StoreVet straight into GitHub pull-request checks.',
+      'Bundled Apple Review Guidelines and Google Play policy references alongside the deterministic scanner so coding agents can also review subjective risks.',
+    ],
+    outcome:
+      'Published open-source under the MIT licence on GitHub for Node.js >= 20, ready to run via npx storevet ., GitHub Actions, or local MCP integration with Antigravity, Claude Code, Cursor and Codex.',
+    serviceSlug: 'ios-app-development',
+    serviceLabel: 'iOS app development',
+    updatedAt: '2026-12-06',
   },
   {
     slug: 'fieldflow-property-care',

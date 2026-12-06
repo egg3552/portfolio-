@@ -77,8 +77,9 @@ export default async function ProjectCaseStudy({
     notFound();
   }
 
-  const isIosApp = project.serviceSlug === 'ios-app-development';
-  const liveLabel = isIosApp ? 'View on the App Store' : 'Visit live product';
+  const isSingleMedia = Boolean(project.isSingleMedia);
+  const isIosApp = project.serviceSlug === 'ios-app-development' && !isSingleMedia;
+  const liveLabel = project.liveLabel ?? (isIosApp ? 'View on the App Store' : 'Visit live product');
   const position = projects.findIndex((item) => item.slug === project.slug) + 1;
   const pageUrl = absoluteUrl(`/work/${project.slug}/`);
   const relatedProjects = projects
@@ -103,17 +104,39 @@ export default async function ProjectCaseStudy({
             priceCurrency: 'GBP',
           },
         }
-      : project.slug === 'soundsgood'
+      : project.slug === 'storevet'
         ? {
-            '@type': 'WebApplication',
+            '@type': 'SoftwareApplication',
             '@id': `${pageUrl}#app`,
             name: project.title,
-            applicationCategory: 'TravelApplication',
-            operatingSystem: 'All',
-            url: project.live,
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: 'macOS, Linux, Windows',
+            softwareRequirements: 'Node.js >= 20',
+            programmingLanguage: 'TypeScript',
+            codeRepository: project.live,
+            downloadUrl: project.live,
+            license: 'https://opensource.org/licenses/MIT',
+            isAccessibleForFree: true,
+            url: pageUrl,
+            author: { '@id': PERSON_ID },
             creator: { '@id': PERSON_ID },
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'GBP',
+            },
           }
-        : null;
+        : project.slug === 'soundsgood'
+          ? {
+              '@type': 'WebApplication',
+              '@id': `${pageUrl}#app`,
+              name: project.title,
+              applicationCategory: 'TravelApplication',
+              operatingSystem: 'All',
+              url: project.live,
+              creator: { '@id': PERSON_ID },
+            }
+          : null;
 
   const caseStudyJsonLd = {
     '@context': 'https://schema.org',
@@ -292,43 +315,77 @@ export default async function ProjectCaseStudy({
                 </div>
                 <div className="lg:col-span-8">
                   <h2 id="interface-heading" className="text-4xl font-semibold tracking-[-0.045em] text-paper-light sm:text-5xl">
-                    {isIosApp ? 'Built for iPad and iPhone' : 'Built for desktop and mobile'}
+                    {isSingleMedia
+                      ? 'Terminal preflight demo'
+                      : isIosApp
+                        ? 'Built for iPad and iPhone'
+                        : 'Built for desktop and mobile'}
                   </h2>
                   <p className="mt-5 max-w-2xl text-base leading-7 text-paper/65">
-                    {isIosApp ? 'Screenshots from the published App Store listing.' : 'These screenshots were captured from the live deployed project, not from a design mock-up.'}
+                    {isSingleMedia
+                      ? 'Recorded directly from the StoreVet CLI scanning a demo mobile repository for App Store and Google Play blockers.'
+                      : isIosApp
+                        ? 'Screenshots from the published App Store listing.'
+                        : 'These screenshots were captured from the live deployed project, not from a design mock-up.'}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(220px,0.28fr)] lg:gap-10">
-                <figure className={isIosApp ? 'mx-auto w-full max-w-md' : undefined}>
-                  <div className="overflow-hidden border border-paper/25 bg-paper-light p-2 sm:p-3">
-                    <Image
-                      src={project.desktopImage}
-                      alt={`${project.title} ${isIosApp ? 'on iPad' : 'shown at desktop width'}`}
-                      width={project.desktopWidth}
-                      height={project.desktopHeight}
-                      sizes="(min-width: 1024px) 950px, 100vw"
-                      className="h-auto w-full"
-                    />
-                  </div>
-                  <figcaption className="section-label mt-3 text-paper/70">{isIosApp ? 'iPad library' : 'Desktop interface'}</figcaption>
-                </figure>
+              {isSingleMedia ? (
+                <div className="mt-12 space-y-8">
+                  <figure className="mx-auto max-w-4xl">
+                    <div className="overflow-hidden border border-paper/25 bg-ink p-2 sm:p-3">
+                      <Image
+                        src={project.desktopImage}
+                        alt={`${project.title} terminal preflight audit demo`}
+                        width={project.desktopWidth}
+                        height={project.desktopHeight}
+                        unoptimized
+                        className="h-auto w-full"
+                      />
+                    </div>
+                    <figcaption className="section-label mt-3 text-paper/70">CLI preflight output</figcaption>
+                  </figure>
+                  {project.quickstart && (
+                    <div className="mx-auto max-w-4xl border border-paper/25 bg-paper/5 p-5 sm:p-6">
+                      <p className="section-label text-accent-light">Quickstart commands</p>
+                      <pre className="mt-4 overflow-x-auto font-mono text-xs leading-7 text-paper-light sm:text-sm">
+                        <code>{project.quickstart.join('\n')}</code>
+                      </pre>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(220px,0.28fr)] lg:gap-10">
+                  <figure className={isIosApp ? 'mx-auto w-full max-w-md' : undefined}>
+                    <div className="overflow-hidden border border-paper/25 bg-paper-light p-2 sm:p-3">
+                      <Image
+                        src={project.desktopImage}
+                        alt={`${project.title} ${isIosApp ? 'on iPad' : 'shown at desktop width'}`}
+                        width={project.desktopWidth}
+                        height={project.desktopHeight}
+                        sizes="(min-width: 1024px) 950px, 100vw"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                    <figcaption className="section-label mt-3 text-paper/70">{isIosApp ? 'iPad library' : 'Desktop interface'}</figcaption>
+                  </figure>
 
-                <figure className="mx-auto w-full max-w-[390px] lg:max-w-none">
-                  <div className="overflow-hidden border border-paper/25 bg-paper-light p-2">
-                    <Image
-                      src={project.mobileImage}
-                      alt={`${project.title} ${isIosApp ? 'keyboard on iPhone' : 'shown at mobile width'}`}
-                      width={project.mobileWidth}
-                      height={project.mobileHeight}
-                      sizes="(min-width: 1024px) 300px, 390px"
-                      className="h-auto w-full"
-                    />
-                  </div>
-                  <figcaption className="section-label mt-3 text-paper/70">{isIosApp ? 'iPhone keyboard' : 'Mobile interface'}</figcaption>
-                </figure>
-              </div>
+                  <figure className="mx-auto w-full max-w-[390px] lg:max-w-none">
+                    <div className="overflow-hidden border border-paper/25 bg-paper-light p-2">
+                      <Image
+                        src={project.mobileImage}
+                        alt={`${project.title} ${isIosApp ? 'keyboard on iPhone' : 'shown at mobile width'}`}
+                        width={project.mobileWidth}
+                        height={project.mobileHeight}
+                        sizes="(min-width: 1024px) 300px, 390px"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                    <figcaption className="section-label mt-3 text-paper/70">{isIosApp ? 'iPhone keyboard' : 'Mobile interface'}</figcaption>
+                  </figure>
+                </div>
+              )}
             </div>
           </section>
 

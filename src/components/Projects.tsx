@@ -18,7 +18,7 @@ export default function Projects() {
               Web and mobile apps
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-              Explore Frostoji on the App Store, try the FieldFlow booking demo, or see how I built SoundsGood for travellers.
+              Explore Frostoji on the App Store, inspect StoreVet on GitHub, try the FieldFlow booking demo, or see how I built SoundsGood for travellers.
             </p>
           </div>
         </header>
@@ -32,7 +32,18 @@ export default function Projects() {
                 aria-label={`Project ${String(index + 1).padStart(2, '0')}: Read the ${project.title} case study`}
               >
                 <div className="relative aspect-[16/10] overflow-hidden border border-line bg-paper-deep">
-                  {project.serviceSlug === 'ios-app-development' ? (
+                  {project.isSingleMedia ? (
+                    <div className="flex h-full items-center justify-center bg-ink p-2 sm:p-3">
+                      <Image
+                        src={project.desktopImage}
+                        alt={`${project.title} terminal preflight audit demo`}
+                        width={project.desktopWidth}
+                        height={project.desktopHeight}
+                        unoptimized
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                  ) : project.serviceSlug === 'ios-app-development' ? (
                     <div className="flex h-full items-center justify-center gap-3 bg-ink px-4 py-3 sm:gap-5">
                       <Image
                         src={project.desktopImage}
@@ -90,9 +101,9 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-11 items-center gap-2 border-b border-line text-sm font-semibold text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
-                    aria-label={`${project.serviceSlug === 'ios-app-development' ? 'View on the App Store' : 'Visit live project'} (opens in a new tab): ${project.title}`}
+                    aria-label={`${project.liveLabel ?? (project.serviceSlug === 'ios-app-development' ? 'View on the App Store' : 'Visit live project')} (opens in a new tab): ${project.title}`}
                   >
-                    {project.serviceSlug === 'ios-app-development' ? 'View on the App Store' : 'Visit live project'}
+                    {project.liveLabel ?? (project.serviceSlug === 'ios-app-development' ? 'View on the App Store' : 'Visit live project')}
                     <ArrowUpRight size={15} aria-hidden="true" />
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>

@@ -109,7 +109,8 @@ function ProjectCard({
   project: (typeof projects)[number];
   number: string;
 }) {
-  const isIosApp = project.serviceSlug === 'ios-app-development';
+  const isIosApp = project.serviceSlug === 'ios-app-development' && !project.isSingleMedia;
+  const externalLabel = project.liveLabel ?? (isIosApp ? 'View on the App Store' : 'Visit live project');
   return (
     <article className="group">
       <Link
@@ -118,7 +119,18 @@ function ProjectCard({
         aria-label={`Project ${number}: Read the ${project.title} case study`}
       >
         <div className="relative aspect-[16/10] overflow-hidden border border-line bg-paper-deep">
-          {isIosApp ? (
+          {project.isSingleMedia ? (
+            <div className="flex h-full items-center justify-center bg-ink p-2 sm:p-3">
+              <Image
+                src={project.desktopImage}
+                alt={`${project.title} terminal preflight audit demo`}
+                width={project.desktopWidth}
+                height={project.desktopHeight}
+                unoptimized
+                className="h-full w-full object-contain"
+              />
+            </div>
+          ) : isIosApp ? (
             <div className="flex h-full items-center justify-center gap-3 bg-ink px-4 py-3 sm:gap-5">
               <Image
                 src={project.desktopImage}
@@ -176,9 +188,9 @@ function ProjectCard({
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center gap-2 border-b border-line text-sm font-semibold text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
-            aria-label={`${isIosApp ? 'View on the App Store' : 'Visit live project'} (opens in a new tab): ${project.title}`}
+            aria-label={`${externalLabel} (opens in a new tab): ${project.title}`}
           >
-            {isIosApp ? 'View on the App Store' : 'Visit live project'}
+            {externalLabel}
             <ArrowUpRight size={15} aria-hidden="true" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
