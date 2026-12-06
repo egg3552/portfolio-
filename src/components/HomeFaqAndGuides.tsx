@@ -71,7 +71,7 @@ export default function HomeFaqAndGuides() {
           </div>
 
           <div className="space-y-8 lg:col-span-8">
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid gap-6 sm:grid-cols-3">
               <article className="flex flex-col border border-ink bg-paper-light p-6">
                 <p className="section-label text-accent">Interactive calculator</p>
                 <h3 className="mt-3 text-xl font-semibold leading-snug tracking-[-0.025em] text-ink">
@@ -106,6 +106,25 @@ export default function HomeFaqAndGuides() {
                   className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 border-b border-ink pt-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
                 >
                   Open launch checklist
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </article>
+
+              <article className="flex flex-col border border-ink bg-paper-light p-6">
+                <p className="section-label text-accent">Open-source CLI &amp; MCP</p>
+                <h3 className="mt-3 text-xl font-semibold leading-snug tracking-[-0.025em] text-ink">
+                  <Link href="/tools/storevet/" className="transition-colors hover:text-accent">
+                    StoreVet Submission Audit CLI
+                  </Link>
+                </h3>
+                <p className="mt-2.5 text-sm leading-6 text-muted">
+                  100% local CLI &amp; MCP server catching iOS and Android App Store &amp; Google Play rejection traps before review.
+                </p>
+                <Link
+                  href="/tools/storevet/"
+                  className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 border-b border-ink pt-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                >
+                  Explore StoreVet
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </article>

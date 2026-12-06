@@ -255,15 +255,21 @@ export default function AppLaunchChecklistPage() {
               </p>
               <div className="mt-7 flex flex-wrap gap-4">
                 <Link
-                  href="/tools/app-cost-calculator/"
+                  href="/tools/storevet/"
                   className="inline-flex min-h-12 items-center gap-2 bg-ink px-6 text-sm font-semibold text-paper-light transition-colors hover:bg-accent"
                 >
-                  Open App Cost Calculator
+                  Automate code checks with StoreVet CLI
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/guides/how-much-does-it-cost-to-build-an-app-uk/"
+                  href="/tools/app-cost-calculator/"
                   className="inline-flex min-h-12 items-center gap-2 border border-ink px-5 text-sm font-semibold text-ink transition-colors hover:bg-paper-light"
+                >
+                  Open App Cost Calculator
+                </Link>
+                <Link
+                  href="/guides/how-much-does-it-cost-to-build-an-app-uk/"
+                  className="inline-flex min-h-12 items-center gap-2 border border-line px-5 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-paper-light"
                 >
                   Read UK mobile app cost guide
                 </Link>

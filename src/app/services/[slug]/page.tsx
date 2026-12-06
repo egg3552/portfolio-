@@ -377,12 +377,20 @@ export default async function ServiceDetailPage({
                   Estimate with UK Cost Calculator
                 </Link>
                 {(service.slug === 'ios-app-development' || service.slug === 'android-app-development') && (
-                  <Link
-                    href="/tools/app-launch-checklist/"
-                    className="inline-flex min-h-12 items-center gap-2 border border-line px-5 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-paper-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
-                  >
-                    App Launch Checklist
-                  </Link>
+                  <>
+                    <Link
+                      href="/tools/app-launch-checklist/"
+                      className="inline-flex min-h-12 items-center gap-2 border border-line px-5 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-paper-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+                    >
+                      App Launch Checklist
+                    </Link>
+                    <Link
+                      href="/tools/storevet/"
+                      className="inline-flex min-h-12 items-center gap-2 border border-line px-5 text-sm font-semibold text-ink transition-colors hover:border-ink hover:bg-paper-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+                    >
+                      StoreVet Audit CLI
+                    </Link>
+                  </>
                 )}
                 <Link
                   href="/#contact"

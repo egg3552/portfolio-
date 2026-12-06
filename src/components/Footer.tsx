@@ -60,6 +60,11 @@ export default function Footer() {
                   App Store &amp; Google Play Launch Checklist
                 </Link>
               </li>
+              <li>
+                <Link href="/tools/storevet/" className="inline-flex min-h-11 items-center leading-snug transition-colors hover:text-white">
+                  StoreVet Submission Audit CLI &amp; MCP
+                </Link>
+              </li>
               {guides.slice(0, 2).map((guide) => (
                 <li key={guide.slug}>
                   <Link href={`/guides/${guide.slug}/`} className="inline-flex min-h-11 items-center leading-snug transition-colors hover:text-white">
