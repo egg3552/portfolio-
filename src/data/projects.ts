@@ -14,9 +14,11 @@ export interface Project {
   desktopImage: string;
   desktopWidth: number;
   desktopHeight: number;
+  desktopCaption?: string;
   mobileImage: string;
   mobileWidth: number;
   mobileHeight: number;
+  mobileCaption?: string;
   context: string;
   role: string;
   problem: string;
@@ -44,9 +46,11 @@ export const projects: Project[] = [
     desktopImage: '/projects/frostoji-ipad-library.webp',
     desktopWidth: 900,
     desktopHeight: 1200,
+    desktopCaption: 'iPad library',
     mobileImage: '/projects/frostoji-iphone-keyboard.webp',
     mobileWidth: 506,
     mobileHeight: 1100,
+    mobileCaption: 'iPhone keyboard',
     context:
       'Kaomoji use text characters to express a mood. Frostoji pairs a searchable library with a keyboard for writing them in compatible apps.',
     role: 'I published Frostoji for iPhone and iPad under my name, Matthew Alden.',
@@ -66,6 +70,50 @@ export const projects: Project[] = [
     serviceSlug: 'ios-app-development',
     serviceLabel: 'iOS app development',
     updatedAt: '2026-12-02',
+  },
+  {
+    slug: 'soundsgood-travel',
+    title: 'SoundsGood Travel',
+    seoTitle: 'SoundsGood Travel iOS App Case Study',
+    seoDescription:
+      'Explore SoundsGood Travel on the App Store — Matthew Alden’s iPhone and iPad app for swipe place discovery, city trip plans, budgets and group travel.',
+    contextLabel: 'Published iOS app',
+    category: 'app',
+    summary:
+      'An iPhone and iPad travel-planning app for discovering places by city, building day-by-day itineraries with budgets and checklists, and planning group trips together.',
+    tags: ['iOS', 'iPadOS', 'Travel App'],
+    live: 'https://apps.apple.com/gb/app/soundsgood-travel/id6829770602',
+    desktopImage: '/projects/soundsgood-travel-ipad.webp',
+    desktopWidth: 900,
+    desktopHeight: 1200,
+    desktopCaption: 'iPad discovery',
+    mobileImage: '/projects/soundsgood-travel-iphone.webp',
+    mobileWidth: 506,
+    mobileHeight: 1100,
+    mobileCaption: 'iPhone trip plan',
+    context:
+      'The companion iPhone and iPad app for SoundsGood, published on the Apple App Store for iOS and iPadOS 15+. Existing SoundsGood accounts and active Premium access carry directly across both the website and iOS app.',
+    role: 'Co-founder and developer responsible for iOS and iPadOS implementation, cross-platform account and Premium sync, privacy controls and Apple App Store publication under Matthew Alden.',
+    problem:
+      'Travellers research cafés, restaurants and sights on their phones, yet trip plans quickly fragment across saved maps, spreadsheets and group chats. SoundsGood Travel brings place discovery, daily schedules, budgets and group collaboration into one native mobile flow.',
+    functionality: [
+      'Swipe right to save places by city, swipe left to skip, rewind the last card, or open full photos and ratings before deciding',
+      'Organise saved places into day-by-day city trips with dates, notes, packing checklists and visited markers',
+      'Track planned and actual trip spending alongside daily plans, with saved labels remaining available even when live place details are unavailable',
+      'Create collaborative travel groups to invite friends, compare shared interests, chat in-app and share collections',
+      'Explore community collections and follow other travellers',
+      'Built-in reporting and blocking controls, data access tools and in-app account deletion',
+    ],
+    decisions: [
+      'Shared one SoundsGood account and Premium entitlement across web and iOS so travellers can plan on desktop and use their itinerary on iPhone or iPad without duplicating work.',
+      'Preserved saved place labels and trip checklists locally when live place details are unavailable so itineraries stay usable on the move.',
+      'Shipped universal iPhone and iPad layouts alongside in-app moderation and account-deletion tools to meet Apple App Review requirements cleanly.',
+    ],
+    outcome:
+      'SoundsGood Travel is live on the Apple App Store for iPhone and iPad. Free to download, with discovery, planning and social features unlocked through a SoundsGood account with active Premium access shared across web and iOS.',
+    serviceSlug: 'ios-app-development',
+    serviceLabel: 'iOS app development',
+    updatedAt: '2026-12-07',
   },
   {
     slug: 'storevet',

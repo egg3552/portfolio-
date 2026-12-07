@@ -87,6 +87,12 @@ const homepageJsonLd = {
           downloadUrl: 'https://apps.apple.com/gb/app/frostoji-kaomoji-keyboard/id6839859173',
         },
         {
+          '@type': 'MobileApplication',
+          name: 'SoundsGood Travel',
+          url: absoluteUrl('/work/soundsgood-travel/'),
+          downloadUrl: 'https://apps.apple.com/gb/app/soundsgood-travel/id6829770602',
+        },
+        {
           '@type': 'SoftwareApplication',
           name: 'StoreVet',
           url: absoluteUrl('/work/storevet/'),

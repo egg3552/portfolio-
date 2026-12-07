@@ -18,7 +18,7 @@ export default function Projects() {
               Web and mobile apps
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-              Explore Frostoji on the App Store, inspect StoreVet on GitHub, try the FieldFlow booking demo, or see how I built SoundsGood for travellers.
+              Explore Frostoji and SoundsGood Travel on the App Store, inspect StoreVet on GitHub, try the FieldFlow booking demo, or view the SoundsGood web platform.
             </p>
           </div>
         </header>

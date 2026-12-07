@@ -208,7 +208,7 @@ export const services: ServicePage[] = [
           'Prepare screenshots, privacy information and a release build for your developer account.',
       },
     ],
-    proofSlugs: ['frostoji', 'storevet', 'soundsgood'],
+    proofSlugs: ['frostoji', 'soundsgood-travel', 'storevet'],
     investmentLabel: 'Quoted for your iOS release',
     investmentDescription:
       'The quote sets out the screens, backend work, supported devices and release support for your first version.',
@@ -236,7 +236,7 @@ export const services: ServicePage[] = [
       'how-much-does-it-cost-to-build-an-app-uk',
       'web-app-vs-mobile-app-for-small-business',
     ],
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-07',
   },
   {
     slug: 'android-app-development',
@@ -312,7 +312,7 @@ export const services: ServicePage[] = [
       'how-much-does-it-cost-to-build-an-app-uk',
       'web-app-vs-mobile-app-for-small-business',
     ],
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-07',
   },
   {
     slug: 'bespoke-websites',

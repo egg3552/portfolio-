@@ -104,7 +104,25 @@ export default async function ProjectCaseStudy({
             priceCurrency: 'GBP',
           },
         }
-      : project.slug === 'storevet'
+      : project.slug === 'soundsgood-travel'
+        ? {
+            '@type': 'MobileApplication',
+            '@id': `${pageUrl}#app`,
+            name: project.title,
+            operatingSystem: 'iOS, iPadOS',
+            applicationCategory: 'TravelApplication',
+            softwareVersion: '1.0.0',
+            downloadUrl: project.live,
+            url: pageUrl,
+            author: { '@id': PERSON_ID },
+            creator: { '@id': PERSON_ID },
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'GBP',
+            },
+          }
+        : project.slug === 'storevet'
         ? {
             '@type': 'SoftwareApplication',
             '@id': `${pageUrl}#app`,
@@ -368,21 +386,25 @@ export default async function ProjectCaseStudy({
                         className="h-auto w-full"
                       />
                     </div>
-                    <figcaption className="section-label mt-3 text-paper/70">{isIosApp ? 'iPad library' : 'Desktop interface'}</figcaption>
+                    <figcaption className="section-label mt-3 text-paper/70">
+                      {project.desktopCaption ?? (isIosApp ? 'iPad interface' : 'Desktop interface')}
+                    </figcaption>
                   </figure>
 
                   <figure className="mx-auto w-full max-w-[390px] lg:max-w-none">
                     <div className="overflow-hidden border border-paper/25 bg-paper-light p-2">
                       <Image
                         src={project.mobileImage}
-                        alt={`${project.title} ${isIosApp ? 'keyboard on iPhone' : 'shown at mobile width'}`}
+                        alt={`${project.title} ${isIosApp ? 'on iPhone' : 'shown at mobile width'}`}
                         width={project.mobileWidth}
                         height={project.mobileHeight}
                         sizes="(min-width: 1024px) 300px, 390px"
                         className="h-auto w-full"
                       />
                     </div>
-                    <figcaption className="section-label mt-3 text-paper/70">{isIosApp ? 'iPhone keyboard' : 'Mobile interface'}</figcaption>
+                    <figcaption className="section-label mt-3 text-paper/70">
+                      {project.mobileCaption ?? (isIosApp ? 'iPhone interface' : 'Mobile interface')}
+                    </figcaption>
                   </figure>
                 </div>
               )}

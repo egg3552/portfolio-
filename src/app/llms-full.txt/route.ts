@@ -32,6 +32,7 @@ export function GET() {
         `- ${c.name} — Issued by ${c.issuer.name} (${c.completionDate}): ${c.id}`,
     ),
     `- Frostoji Kaomoji Keyboard (Published iOS/iPadOS App): https://apps.apple.com/gb/app/frostoji-kaomoji-keyboard/id6839859173`,
+    `- SoundsGood Travel (Published iOS/iPadOS App): https://apps.apple.com/gb/app/soundsgood-travel/id6829770602`,
     `- StoreVet (Open-Source App Store & Google Play Preflight CLI + MCP Server, MIT): https://github.com/egg3552/StoreVet`,
     `- SoundsGood (Live UK Travel-Planning SaaS): https://www.soundsgoodofficial.co.uk/`,
     '',

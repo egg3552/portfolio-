@@ -13,7 +13,7 @@ const skills = [
 
 const credentials = [
   'Code Institute Certified Full-Stack Developer',
-  'Publisher of Frostoji Kaomoji Keyboard on the Apple App Store',
+  'Publisher of Frostoji Kaomoji Keyboard and SoundsGood Travel on the Apple App Store',
   'Creator of StoreVet, an open-source App Store & Google Play preflight CLI and MCP server',
   'Co-founder and engineer of the live SoundsGood travel-planning SaaS product',
   'Direct founder involvement from written scope through production launch and code handover',
@@ -39,6 +39,10 @@ export default function About() {
                   I’m Matthew Alden, founder of M.A. Studio, publisher of{' '}
                   <Link href="/work/frostoji/" className="underline underline-offset-4 hover:text-accent">
                     Frostoji
+                  </Link>{' '}
+                  and{' '}
+                  <Link href="/work/soundsgood-travel/" className="underline underline-offset-4 hover:text-accent">
+                    SoundsGood Travel
                   </Link>{' '}
                   on the App Store, creator of{' '}
                   <Link href="/work/storevet/" className="underline underline-offset-4 hover:text-accent">
