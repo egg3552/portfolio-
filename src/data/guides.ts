@@ -1090,6 +1090,142 @@ export const guides: Guide[] = [
     relatedServiceSlugs: ['web-app-development', 'ios-app-development', 'android-app-development'],
     relatedProjectSlugs: ['soundsgood-travel', 'frostoji', 'soundsgood'],
   },
+  {
+    slug: 'syncing-web-saas-and-ios-app-accounts',
+    title: 'How We Sync Accounts & Subscriptions Across Web SaaS and iOS',
+    metaTitle: 'Syncing Web SaaS & iOS App Accounts (Guide)',
+    metaDescription:
+      'First-hand architecture teardown from shipping SoundsGood web SaaS and SoundsGood Travel on iOS — shared accounts, entitlements and offline UX.',
+    eyebrow: 'Engineering teardown',
+    summary:
+      'Lessons from shipping SoundsGood on the web and SoundsGood Travel on the Apple App Store: single-source entitlements, resilient mobile caching and passing Apple App Review cleanly.',
+    directAnswer:
+      'To keep a web SaaS product and companion iOS app seamlessly in sync without duplicating business logic, keep one canonical PostgreSQL user and entitlement backend, verify subscription state server-side on every session refresh, cache saved user labels locally for patchy mobile signal, and expose clear in-app account deletion and privacy controls to pass Apple App Review.',
+    publishedAt: '2026-12-09',
+    updatedAt: '2026-12-09',
+    readingTime: '6 min read',
+    sections: [
+      {
+        id: 'shared-backend-architecture',
+        heading: 'One backend, two clients: why web and iOS should share a single source of truth',
+        paragraphs: [
+          'When we expanded SoundsGood from a live browser SaaS product into SoundsGood Travel on iPhone and iPad, the non-negotiable requirement was zero friction for existing subscribers: a trip planned on desktop had to open identically on iPhone, and valid Premium access had to carry across seamlessly.',
+          'Splitting databases or duplicating permission rules across web and iOS guarantees drift. Instead, treat your relational API as the single authority for authentication, saved collections, trip plans and entitlement status.',
+        ],
+        table: {
+          caption: 'Architecture responsibilities across shared API, web SaaS client and iOS companion app',
+          headers: ['Layer', 'Primary responsibility', 'Key engineering guardrail'],
+          rows: [
+            ['Shared backend & PostgreSQL', 'Auth sessions, trip plans, group chat, entitlement status', 'Server-side RBAC on every endpoint — never trust client flags'],
+            ['Web SaaS client', 'Public interactive preview, SEO landing pages, desktop planning', 'Separate public indexable pages from private authenticated routes'],
+            ['iOS & iPadOS app', 'Native swipe discovery, offline-resilient checklists, universal layouts', 'Preserve saved labels when live place details are unreachable'],
+            ['App Review compliance', 'Account deletion, reporting/blocking, clear subscription disclosures', 'Run StoreVet preflight checks before every App Store upload'],
+          ],
+        },
+      },
+      {
+        id: 'offline-resilience-and-review',
+        heading: 'Handling flaky travel connectivity and Apple App Review requirements',
+        paragraphs: [
+          'Travellers open itineraries on underground trains and roaming connections where external place APIs time out. Rather than showing blank error screens, SoundsGood Travel keeps saved place labels, dates, checklists and budget entries usable even when live place details are temporarily unavailable.',
+          'On the compliance side, any companion mobile app with user accounts and social features must ship in-app account deletion (Guideline 5.1.1(v)), user reporting/blocking tools (Guideline 1.2) and accurate subscription disclosures before submitting to Apple.',
+        ],
+        bullets: [
+          'Provide a working reviewer demo account with pre-populated trips and active entitlement in App Review notes.',
+          'Support both iPhone and iPad layouts cleanly if shipping a universal binary.',
+          'Audit Info.plist usage strings, PrivacyInfo.xcprivacy and production API URLs automatically before archiving.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can an existing web app add a companion iOS or Android app later without a rebuild?',
+        answer:
+          'Yes — provided your web application has a clean server-side API and relational database. Companion iPhone and Android apps connect directly to the same user accounts and business data.',
+      },
+      {
+        question: 'Can existing web SaaS subscribers sign in to our iOS companion app?',
+        answer:
+          'Yes. Existing accounts and entitlements can work across web and iOS cleanly, provided your App Store metadata and in-app flows follow Apple’s current Reader/Multiplatform guidelines.',
+      },
+      {
+        question: 'Can I inspect the live SoundsGood Travel iOS app?',
+        answer:
+          'Yes — inspect the SoundsGood Travel case study on M.A. Studio or view the live listing directly on the Apple App Store.',
+      },
+    ],
+    relatedServiceSlugs: ['ios-app-development', 'web-app-development', 'android-app-development'],
+    relatedProjectSlugs: ['soundsgood-travel', 'soundsgood', 'storevet'],
+  },
+  {
+    slug: 'apple-app-review-rejection-checklist-ios',
+    title: 'Apple App Review Rejection Checklist: 5.1.1(v), PrivacyInfo & IAP',
+    metaTitle: 'Apple App Review Rejection Checklist (2026)',
+    metaDescription:
+      'Avoid Apple App Store rejections before uploading: PrivacyInfo.xcprivacy, 5.1.1(v) account deletion, Restore Purchases, demo accounts and StoreVet.',
+    eyebrow: 'iOS release compliance',
+    summary:
+      'A practical pre-submission checklist built from shipping Frostoji and SoundsGood Travel on the App Store — plus how to catch blockers automatically in your repo with StoreVet.',
+    directAnswer:
+      'Most first-time Apple App Store rejections come from five repeatable checks: vague Info.plist permission strings (5.1.1(i)), missing PrivacyInfo.xcprivacy Required Reason declarations (ITMS-91053), missing in-app account deletion (5.1.1(v)), missing Restore Purchases for IAP/subscriptions (3.1.1) and missing reviewer demo credentials (2.1). Auditing these locally before upload saves days of review back-and-forth.',
+    publishedAt: '2026-12-09',
+    updatedAt: '2026-12-09',
+    readingTime: '6 min read',
+    sections: [
+      {
+        id: 'top-rejection-traps',
+        heading: 'The 6 Apple App Review blockers that delay launches most often',
+        paragraphs: [
+          'Every time a build gets rejected in App Store Connect, you lose 24–72 hours fixing a two-line oversight, rebuilding, re-uploading and waiting in the review queue again.',
+          'These six checks account for the vast majority of preventable rejections across Swift, React Native and Flutter builds.',
+        ],
+        table: {
+          caption: 'Top Apple App Review rejection rules and how to fix each before uploading',
+          headers: ['Apple Rule / Error', 'What triggers rejection', 'Fix before uploading'],
+          rows: [
+            ['Guideline 5.1.1(i) / ITMS-90683', 'Generic or missing Info.plist usage strings', 'Explain exact user-facing purpose for camera, photos & location'],
+            ['ITMS-91053', 'Missing PrivacyInfo.xcprivacy manifest', 'Declare UserDefaults, file timestamp and disk-space Required Reason APIs'],
+            ['Guideline 5.1.1(v)', 'Users can sign up in-app but cannot delete accounts', 'Add a clear, working in-app account deletion flow'],
+            ['Guideline 3.1.1', 'Auto-renewing IAP missing Restore Purchases', 'Add visible Restore Purchases button + price/renewal terms + EULA'],
+            ['Guideline 4.8', 'Google/Facebook login offered without Apple login', 'Add Sign in with Apple alongside third-party social sign-in'],
+            ['Guideline 2.1', 'Placeholder text, localhost URLs or login wall without demo credentials', 'Strip dev artifacts and supply a working demo account in Review Notes'],
+          ],
+        },
+      },
+      {
+        id: 'automate-before-upload',
+        heading: 'Automate your preflight audit before opening Xcode Organizer',
+        paragraphs: [
+          'Manual checklists catch product-level risks like demo credentials and screenshot accuracy, while static scanning catches code-level regressions before every release.',
+          'Run M.A. Studio’s free browser App Store Rejection Risk Checker or run npx storevet . directly in your repository — StoreVet is MIT open-source, runs 100% locally with zero API keys, and outputs SARIF 2.1.0 for GitHub Actions PR gates.',
+        ],
+        bullets: [
+          'Run npx storevet . locally before tagging any TestFlight or release candidate.',
+          'Double-check Privacy Policy and Support URLs return HTTP 200 on mobile Safari without authentication.',
+          'Test your app on an iPad layout if your Info.plist targets universal devices.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How long does Apple App Review take after submitting a clean build?',
+        answer:
+          'Most clean builds are reviewed within 24–48 hours, though first submissions with subscriptions, hardware permissions or account flows can take slightly longer if Apple requests clarification.',
+      },
+      {
+        question: 'Does StoreVet send our private source code to external servers?',
+        answer:
+          'No. StoreVet runs 100% locally on your machine or CI runner with zero API keys and zero external network calls.',
+      },
+      {
+        question: 'Can M.A. Studio handle App Store submission and review fixes for our iOS app?',
+        answer:
+          'Yes. Every M.A. Studio iOS build includes TestFlight distribution, App Store Connect preparation, StoreVet compliance auditing and submission support under your own Apple Developer account.',
+      },
+    ],
+    relatedServiceSlugs: ['ios-app-development', 'android-app-development'],
+    relatedProjectSlugs: ['storevet', 'soundsgood-travel', 'frostoji'],
+  },
 ];
 
 export function getGuide(slug: string) {

@@ -61,6 +61,26 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/tools/software-roi-calculator/" className="inline-flex min-h-11 items-center leading-snug transition-colors hover:text-white">
+                  Spreadsheet vs. Software ROI Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/saas-vs-custom-calculator/" className="inline-flex min-h-11 items-center leading-snug transition-colors hover:text-white">
+                  SaaS Per-Seat vs. Custom Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/app-store-rejection-checker/" className="inline-flex min-h-11 items-center leading-snug transition-colors hover:text-white">
+                  App Store Rejection Risk Checker
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/mvp-timeline-estimator/" className="inline-flex min-h-11 items-center leading-snug transition-colors hover:text-white">
+                  MVP Scope &amp; Timeline Estimator
+                </Link>
+              </li>
+              <li>
                 <Link href="/work/storevet/" className="inline-flex min-h-11 items-center leading-snug transition-colors hover:text-white">
                   StoreVet Submission Audit CLI
                 </Link>

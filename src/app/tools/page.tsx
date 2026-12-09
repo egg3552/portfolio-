@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowRight, Calculator, ClipboardCheck } from 'lucide-react';
+import { ArrowRight, Calculator, CalendarClock, ClipboardCheck, ShieldAlert, TrendingUp, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
@@ -76,6 +76,66 @@ const tools = [
       'Copy remaining tasks as a plain-text launch list',
     ],
     cta: 'Open launch tracker',
+  },
+  {
+    slug: 'software-roi-calculator',
+    number: '03',
+    icon: <TrendingUp size={20} aria-hidden="true" />,
+    eyebrow: 'Operations payback calculator',
+    title: 'Spreadsheet vs. Custom Software ROI Calculator',
+    description:
+      'Measure the real annual staff cost of running operations in shared Excel or Google Sheets and calculate payback period vs. a bespoke internal web app.',
+    highlights: [
+      'Switch between £ GBP and $ USD live',
+      'Calculates payback months and 3-year net ROI',
+      'Pre-fills your free mockup request in one click',
+    ],
+    cta: 'Calculate spreadsheet ROI',
+  },
+  {
+    slug: 'saas-vs-custom-calculator',
+    number: '04',
+    icon: <Wallet size={20} aria-hidden="true" />,
+    eyebrow: 'Build vs. buy calculator',
+    title: 'SaaS Per-Seat vs. Owned Software Calculator',
+    description:
+      'Compare 3-year per-seat SaaS subscription rent (including annual vendor price hikes) against owning a bespoke internal web app with £0 seat fees.',
+    highlights: [
+      'Finds your exact break-even month up to 5 years',
+      'Models annual SaaS price increases automatically',
+      'Zero email gate — copy or send your 3-year comparison',
+    ],
+    cta: 'Compare SaaS vs. custom',
+  },
+  {
+    slug: 'app-store-rejection-checker',
+    number: '05',
+    icon: <ShieldAlert size={20} aria-hidden="true" />,
+    eyebrow: 'Pre-submission risk audit',
+    title: 'App Store & Google Play Rejection Risk Checker',
+    description:
+      'Browser-based audit of the 15 most common Apple App Review and Google Play rejection blockers — built alongside our open-source StoreVet CLI.',
+    highlights: [
+      'Covers PrivacyInfo.xcprivacy, 5.1.1(v), IAP & targetSdk 35+',
+      'Instant readiness score and remaining blocker list',
+      'Pairs with npx storevet . for automated repo scanning',
+    ],
+    cta: 'Check rejection risks',
+  },
+  {
+    slug: 'mvp-timeline-estimator',
+    number: '06',
+    icon: <CalendarClock size={20} aria-hidden="true" />,
+    eyebrow: 'Week-by-week schedule planner',
+    title: 'MVP Scope & Launch Timeline Estimator',
+    description:
+      'Estimate realistic week-by-week launch timelines for web portals, iOS apps and Android builds — comparing direct founder-led delivery vs. agency schedules.',
+    highlights: [
+      'Generates a 4-stage milestone roadmap instantly',
+      'Factors in auth, billing, integrations and store review',
+      'Send your milestone plan directly for a free mockup',
+    ],
+    cta: 'Estimate launch timeline',
   },
 ];
 

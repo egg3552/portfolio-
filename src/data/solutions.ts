@@ -397,6 +397,146 @@ export const solutions: SolutionPage[] = [
     ],
     updatedAt: '2026-12-02',
   },
+  {
+    slug: 'field-service-app-development',
+    shortTitle: 'Field service & trades apps',
+    metaTitle: 'Field Service & Trades App Development',
+    metaDescription:
+      'Custom field-service & trades dispatch apps from £2,500 — job scheduling, mobile engineer checklists, customer portals and 100% code ownership.',
+    eyebrow: 'Field service & trades software',
+    title: 'Field service dispatch and engineer apps without per-seat fees.',
+    introduction:
+      'Stop paying £40–£80 per van every month for bloated job-management SaaS or juggling WhatsApp groups and spreadsheets. M.A. Studio builds custom dispatch portals and mobile field apps tailored to how your engineers actually work.',
+    problemHeading: 'When trades & facilities teams outgrow WhatsApp and spreadsheets',
+    problemSummary:
+      'Office coordinators chase job completion photos over text messages while engineers lose paper job sheets and customers phone asking when someone will arrive. One custom web dispatch portal — paired with an optional iPhone or Android field app — keeps office, engineers and clients looking at the same live job status.',
+    includedFeatures: [
+      'Office dispatch dashboard with clear job-status progression (requested → scheduled → in progress → signed off)',
+      'Mobile-friendly engineer view or native iOS/Android companion for checklists and photo uploads',
+      'Customer portal showing confirmed visit slots, updates and completion records',
+      'Role-based server-side permissions separating office admins, field staff and customers',
+      'Optional Stripe invoicing, deposit collection and automated SMS/email updates',
+      '100% custom code ownership with zero per-engineer seat fees after launch',
+    ],
+    idealFor: [
+      'Property maintenance, plumbing, electrical and HVAC contractors',
+      'Commercial cleaning, inspection and facilities management firms',
+      'Landscaping, pest control and regional multi-van service operators',
+      'Operations directors tired of rising per-seat field-service SaaS bills',
+    ],
+    comparison: {
+      eyebrow: 'Why teams switch',
+      heading: 'Custom field-service app vs. per-seat trades SaaS',
+      intro:
+        'Per-seat trades platforms quickly cost £8,000–£20,000+ over three years for a 15-engineer team while forcing rigid templates.',
+      caption: 'Comparison of custom field-service software, per-seat trades SaaS and spreadsheets',
+      headers: ['Factor', 'Custom field-service software', 'Per-seat trades SaaS', 'Spreadsheets + WhatsApp'],
+      rows: [
+        ['Per-van / staff fees', '£0 per seat after build', '£35–£80/engineer every month', '£0 direct, high admin leak'],
+        ['Job workflow fit', 'Matches your exact checklists & sign-offs', 'Fixed generic job cards', 'Manual copying & lost photos'],
+        ['Customer visibility', 'Branded live client portal', 'Generic vendor email links', 'Manual phone & email chasing'],
+        ['Ownership & lock-in', '100% owned codebase', 'Rented — price hikes every year', 'Fragile manual files'],
+      ],
+    },
+    investmentLabel: 'Web dispatch from £2,500 · Mobile quoted by scope',
+    startingPriceGbp: 2500,
+    serviceSlug: 'web-app-development',
+    serviceLabel: 'Custom web application development',
+    proofSlugs: ['fieldflow-property-care', 'soundsgood-travel'],
+    guideSlugs: [
+      'custom-internal-software-vs-spreadsheets',
+      'bespoke-booking-system-vs-off-the-shelf-saas',
+      'how-to-tell-how-much-an-app-costs',
+    ],
+    faqs: [
+      {
+        question: 'How much does a custom field-service dispatch web app cost?',
+        answer:
+          'A starter dispatch and customer-portal web app begins at £2,500 at M.A. Studio. Expanded multi-team systems with invoicing, automated notifications or native iOS/Android field apps start from £5,000–£10,000+ depending on scope.',
+      },
+      {
+        question: 'Can field engineers use it on both iPhone and Android?',
+        answer:
+          'Yes. You can start with a fast mobile browser app that works immediately on every iPhone and Android device, or scope dedicated native iOS and Android apps connected to the same PostgreSQL backend.',
+      },
+      {
+        question: 'Can we see a visual concept of our dispatch board before committing?',
+        answer:
+          'Yes. Request a free concept mockup and Matthew Alden will share a tailored screen preview alongside a fixed written scope before any deposit.',
+      },
+    ],
+    updatedAt: '2026-12-09',
+  },
+  {
+    slug: 'clinic-booking-portal-development',
+    shortTitle: 'Clinic & practice portals',
+    metaTitle: 'Clinic & Practice Booking Portal Software',
+    metaDescription:
+      'Bespoke booking portals and client dashboards for UK clinics and practices from £2,500 — intake forms, deposits, reminders and zero seat fees.',
+    eyebrow: 'Clinic & practice software',
+    title: 'Custom booking and client portals for busy clinics and practices.',
+    introduction:
+      'Generic calendar widgets cannot handle multi-practitioner rules, pre-appointment intake questionnaires, deposits and returning client histories cleanly. Build a calm, branded portal tailored to your practice.',
+    problemHeading: 'Cut reception admin and missed appointments in one system',
+    problemSummary:
+      'Reception teams spend hours re-entering intake forms, taking card deposits over the phone and chasing reschedules. A bespoke booking and client portal lets patients or clients book cleanly on mobile, complete intake details upfront and manage upcoming visits securely.',
+    includedFeatures: [
+      'Branded mobile-first booking flow tailored to practitioners, rooms or treatment durations',
+      'Structured pre-visit intake forms stored cleanly in PostgreSQL',
+      'Upfront Stripe deposit or cancellation-fee capture to cut no-shows',
+      'Private client portal for upcoming appointments, notes and documents',
+      'Practitioner & reception dashboard with role-based permissions',
+      'Private portal routes blocked from search engines while public pages stay SEO-optimised',
+    ],
+    idealFor: [
+      'Private dental, physio, osteopathy and aesthetics clinics',
+      'Veterinary, wellness and specialist consultation practices',
+      'Multi-practitioner studios outgrowing per-seat booking SaaS',
+      'Practices wanting full ownership of their booking workflow and client portal',
+    ],
+    comparison: {
+      eyebrow: 'Practice software comparison',
+      heading: 'Bespoke clinic portal vs. generic booking SaaS',
+      intro:
+        'See how owning your booking and intake workflow compares against paying recurring practitioner seat fees.',
+      caption: 'Comparison of bespoke clinic booking portal vs per-practitioner booking SaaS',
+      headers: ['Factor', 'Bespoke clinic portal', 'Per-practitioner SaaS', 'Basic contact form'],
+      rows: [
+        ['Intake questionnaires', 'Built straight into booking flow', 'Paid add-on or separate tool', 'Emailed PDF / manual re-entry'],
+        ['Practitioner seat fees', '£0 per practitioner after launch', '£25–£65/practitioner/month', '£0 direct, high reception hours'],
+        ['Deposits & reminders', 'Direct Stripe deposits (no extra SaaS markup)', 'Often adds platform transaction fee', 'Manual phone collection'],
+        ['Client experience', '100% your brand & domain', 'Redirects to third-party subdomain', 'Slow email back-and-forth'],
+      ],
+    },
+    investmentLabel: 'From £2,500',
+    startingPriceGbp: 2500,
+    serviceSlug: 'web-app-development',
+    serviceLabel: 'Custom web application development',
+    proofSlugs: ['fieldflow-property-care'],
+    guideSlugs: [
+      'bespoke-booking-system-vs-off-the-shelf-saas',
+      'custom-internal-software-vs-spreadsheets',
+      'how-much-does-a-custom-web-app-cost-uk',
+    ],
+    faqs: [
+      {
+        question: 'Can clients complete pre-appointment intake forms before arriving?',
+        answer:
+          'Yes. Intake questions are built directly into the booking or client portal flow so reception never re-types paper forms.',
+      },
+      {
+        question: 'How do you keep private client records out of Google Search?',
+        answer:
+          'Every authenticated booking, intake and staff dashboard route is protected by server-side access checks and strict noindex headers, keeping private data completely inaccessible to crawlers.',
+      },
+      {
+        question: 'Can we take upfront deposits via Stripe to reduce no-shows?',
+        answer:
+          'Yes. Stripe Checkout deposits and automated booking confirmation emails can be built cleanly into your written scope.',
+      },
+    ],
+    updatedAt: '2026-12-09',
+  },
 ];
 
 export function getSolution(slug: string) {
