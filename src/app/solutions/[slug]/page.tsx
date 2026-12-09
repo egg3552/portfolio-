@@ -279,6 +279,64 @@ export default async function SolutionDetailPage({
           </div>
         </section>
 
+        {solution.comparison && (
+          <section
+            aria-labelledby="solution-comparison-heading"
+            className="page-gutter border-b border-line bg-paper py-16 sm:py-20"
+          >
+            <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-4">
+                <p className="section-label text-accent">{solution.comparison.eyebrow}</p>
+                <h2
+                  id="solution-comparison-heading"
+                  className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl"
+                >
+                  {solution.comparison.heading}
+                </h2>
+                <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
+                  {solution.comparison.intro}
+                </p>
+              </div>
+              <div className="lg:col-span-8">
+                <div className="overflow-x-auto border border-ink bg-paper-light">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <caption className="sr-only">{solution.comparison.caption}</caption>
+                    <thead>
+                      <tr className="border-b border-ink bg-paper-deep">
+                        {solution.comparison.headers.map((header) => (
+                          <th
+                            key={header}
+                            scope="col"
+                            className="px-4 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-ink"
+                          >
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {solution.comparison.rows.map((row) => (
+                        <tr key={row[0]} className="border-b border-line last:border-b-0">
+                          {row.map((cell, cellIdx) => (
+                            <td
+                              key={`${row[0]}-${cellIdx}`}
+                              className={`px-4 py-4 align-top leading-6 ${
+                                cellIdx === 0 ? 'font-semibold text-ink' : 'text-muted'
+                              }`}
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         <section aria-labelledby="solution-proof-heading" className="page-gutter border-b border-line bg-paper-deep py-16 sm:py-20">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4">
@@ -352,7 +410,7 @@ export default async function SolutionDetailPage({
                     <li key={guide.slug} className="border-b border-line pb-4 last:border-b-0">
                       <Link
                         href={`/guides/${guide.slug}/`}
-                        className="inline-flex items-center gap-2 text-base font-semibold text-ink transition-colors hover:text-accent"
+                        className="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-ink transition-colors hover:text-accent"
                       >
                         {guide.title}
                         <ArrowRight size={15} aria-hidden="true" />
@@ -369,7 +427,7 @@ export default async function SolutionDetailPage({
                     <li key={other.slug} className="border-b border-line pb-4 last:border-b-0">
                       <Link
                         href={`/solutions/${other.slug}/`}
-                        className="inline-flex items-center gap-2 text-base font-semibold text-ink transition-colors hover:text-accent"
+                        className="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-ink transition-colors hover:text-accent"
                       >
                         {other.shortTitle}
                         <ArrowRight size={15} aria-hidden="true" />

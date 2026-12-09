@@ -14,9 +14,9 @@ import {
   absoluteUrl,
 } from '@/lib/site';
 
-const title = 'App Store & Google Play Launch Checklist UK';
+const title = 'App Store & Play Launch Tracker Checklist';
 const description =
-  'Interactive UK checklist for launching an iOS or Android app — Apple Developer (£79/yr), TestFlight, Google Play Console testing, privacy and review.';
+  'Free interactive App Store launch tracker and Google Play checklist — Apple Developer (£79/yr), TestFlight, Play Console closed tests and UK review.';
 const pageUrl = absoluteUrl('/tools/app-launch-checklist/');
 
 export const metadata: Metadata = {
@@ -48,6 +48,11 @@ export const metadata: Metadata = {
 };
 
 const checklistFaqs = [
+  {
+    question: 'How do I use an App Store launch tracker to avoid submission rejections?',
+    answer:
+      'Track developer enrolment, TestFlight or Play Console closed tests, privacy declarations, account deletion flows and screenshots weeks before launch — and run a preflight repository audit with StoreVet CLI before uploading your release build.',
+  },
   {
     question: 'How much do Apple and Google developer accounts cost in the UK?',
     answer:
@@ -167,10 +172,10 @@ export default function AppLaunchChecklistPage() {
               </div>
               <div className="lg:col-span-8">
                 <h1 className="max-w-5xl text-4xl font-semibold leading-[1.06] tracking-[-0.05em] text-ink sm:text-6xl lg:text-7xl">
-                  App Store &amp; Google Play Launch Checklist.
+                  App Store &amp; Google Play Launch Tracker.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-8 text-muted sm:text-xl">
-                  A practical, interactive launch tracker for UK founders shipping iOS or Android apps — covering Apple Developer (£79/yr), Play Console testing tracks, UK GDPR privacy declarations and store review milestones.
+                  A free, interactive App Store launch tracker and Google Play release checklist — covering Apple Developer (£79/yr), TestFlight, Play Console testing tracks, GDPR privacy declarations and review milestones.
                 </p>
               </div>
             </div>
@@ -197,14 +202,21 @@ export default function AppLaunchChecklistPage() {
                 App submission FAQs
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
-                Inspect a live published iOS example in the{' '}
+                Inspect live published iOS apps in the{' '}
+                <Link
+                  href="/work/soundsgood-travel/"
+                  className="font-semibold text-ink underline underline-offset-4 hover:text-accent"
+                >
+                  SoundsGood Travel
+                </Link>{' '}
+                and{' '}
                 <Link
                   href="/work/frostoji/"
                   className="font-semibold text-ink underline underline-offset-4 hover:text-accent"
                 >
-                  Frostoji case study
-                </Link>
-                , or explore{' '}
+                  Frostoji
+                </Link>{' '}
+                case studies, or explore{' '}
                 <Link
                   href="/services/ios-app-development/"
                   className="font-semibold text-ink underline underline-offset-4 hover:text-accent"

@@ -32,8 +32,16 @@ export const homeFaqs = [
   },
 ];
 
+const featuredGuideSlugs = [
+  'custom-internal-software-vs-spreadsheets',
+  'bespoke-booking-system-vs-off-the-shelf-saas',
+  'how-to-tell-how-much-an-app-costs',
+];
+
 export default function HomeFaqAndGuides() {
-  const featuredGuides = guides.slice(0, 3);
+  const featuredGuides = featuredGuideSlugs
+    .map((slug) => guides.find((guide) => guide.slug === slug))
+    .filter((guide): guide is (typeof guides)[number] => Boolean(guide));
 
   return (
     <section
@@ -95,10 +103,10 @@ export default function HomeFaqAndGuides() {
               </article>
 
               <article className="flex flex-col border border-ink bg-paper-light p-6">
-                <p className="section-label text-accent">Interactive checklist</p>
+                <p className="section-label text-accent">Interactive launch tracker</p>
                 <h3 className="mt-3 text-xl font-semibold leading-snug tracking-[-0.025em] text-ink">
                   <Link href="/tools/app-launch-checklist/" className="transition-colors hover:text-accent">
-                    App Store &amp; Google Play Launch Checklist
+                    App Store &amp; Google Play Launch Tracker
                   </Link>
                 </h3>
                 <p className="mt-2.5 text-sm leading-6 text-muted">
@@ -106,10 +114,10 @@ export default function HomeFaqAndGuides() {
                 </p>
                 <TrackedLink
                   href="/tools/app-launch-checklist/"
-                  eventProps={{ location: 'home_tools_card', label: 'Open launch checklist' }}
+                  eventProps={{ location: 'home_tools_card', label: 'Open launch tracker' }}
                   className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 border-b border-ink pt-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
                 >
-                  Open launch checklist
+                  Open launch tracker
                   <ArrowRight size={14} aria-hidden="true" />
                 </TrackedLink>
               </article>

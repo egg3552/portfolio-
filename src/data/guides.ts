@@ -864,6 +864,232 @@ export const guides: Guide[] = [
     relatedServiceSlugs: ['bespoke-websites', 'tailored-seo', 'web-app-development'],
     relatedProjectSlugs: ['northbridge-accountancy', 'ashworth-hale-solicitors', 'luna-stone-cafe'],
   },
+  {
+    slug: 'custom-internal-software-vs-spreadsheets',
+    title: 'Custom Internal Software vs Spreadsheets for Growing SMBs',
+    metaTitle: 'Internal Software vs Spreadsheets for SMBs',
+    metaDescription:
+      'When should a growing SMB replace Excel or Google Sheets with custom internal software? Real break-even signs, UK build costs from £2,500 and ROI.',
+    eyebrow: 'Operations & internal tools',
+    summary:
+      'A practical decision framework for established SMBs outgrowing shared spreadsheets — covering break-even signals, realistic UK build costs and how to migrate one workflow safely.',
+    directAnswer:
+      'An established SMB should replace spreadsheets with custom internal software once staff spend 5+ hours per week reconciling copies, chasing status updates across email, or fixing broken formulas — because a focused web portal starts from £2,500 (~$3,200 USD), carries zero per-seat SaaS fees, and pays back its build cost in saved admin within months.',
+    publishedAt: '2026-12-09',
+    updatedAt: '2026-12-09',
+    readingTime: '6 min read',
+    sections: [
+      {
+        id: 'spreadsheet-breaking-point',
+        heading: 'Five signs your team has outgrown Excel or Google Sheets',
+        paragraphs: [
+          'Spreadsheets are unbeatable for early tracking and ad-hoc financial modelling. They start quietly costing real money when a business grows past five to ten staff and runs core daily operations — job dispatch, client onboarding, quoting or compliance checklists — inside shared tabs.',
+          'You rarely notice a single catastrophic failure. Instead, margin leaks through duplicated entry, version conflicts and managers acting as human glue between staff and customers.',
+        ],
+        bullets: [
+          'Two or more people edit the same workbook daily and overwrite or break formulas.',
+          'Customers phone or email just to ask what stage their order, job or document is in.',
+          'Sensitive pricing, HR or client records sit in one sheet because spreadsheets lack proper role-based permissions.',
+          'Staff copy identical fields across a form, a spreadsheet, an invoicing tool and an email template.',
+          'Field engineers or remote staff struggle to read or update wide tables on iPhone or Android.',
+        ],
+      },
+      {
+        id: 'comparison-table',
+        heading: 'Spreadsheets vs. per-seat SaaS vs. custom internal web app',
+        paragraphs: [
+          'Before commissioning bespoke software, compare all three realistic options across workflow fit, three-year cost and data ownership.',
+        ],
+        table: {
+          caption: 'Comparison of spreadsheets, per-seat SaaS and custom internal web apps for SMBs',
+          headers: ['Factor', 'Shared spreadsheets', 'Off-the-shelf SaaS', 'Custom internal web app'],
+          rows: [
+            ['Upfront cost', '£0 (bundled with Office/Workspace)', 'Low setup, paid onboarding', 'From £2,500 (starter) to £5,000+ (expanded)'],
+            ['3-year seat fees (15 staff)', '£0', '£13,500 – £32,400+ (£25–£60/seat/mo)', '£0 per-seat fees (optional £39/mo hosting)'],
+            ['Permissions & audit trail', 'Coarse file sharing only', 'Fixed vendor roles', 'Exact server-side roles & audit history'],
+            ['Customer self-service', 'Not safe to expose directly', 'Generic third-party portal', 'Branded client login with live status'],
+            ['IP & lock-in', 'Fragile manual structure', 'Vendor lock-in & price hikes', '100% custom code ownership'],
+          ],
+        },
+      },
+      {
+        id: 'migrate-one-workflow',
+        heading: 'How to move off spreadsheets without disrupting operations',
+        paragraphs: [
+          'The biggest mistake SMB directors make is trying to rebuild every spreadsheet in the company on day one. That turns a four-week project into a six-month committee stall.',
+          'Instead, pick the single highest-friction workflow — usually intake → job status → customer visibility — preview it as a free concept mockup first, launch a focused version one backed by PostgreSQL, and import existing CSV records cleanly.',
+        ],
+        bullets: [
+          'Start with two roles (e.g. operations admin and staff/customer) rather than five complex permission trees.',
+          'Keep CSV export built into every dashboard so finance teams can still pull clean reports.',
+          'Verify mobile usability in week one if field staff update records on phones or tablets.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does custom internal software cost to replace a spreadsheet workflow?',
+        answer:
+          'A focused starter internal web app or customer portal with secure login, two user roles, one bespoke dashboard and a PostgreSQL database starts at £2,500 at M.A. Studio. Multi-role systems with billing or external API integrations start at £5,000.',
+      },
+      {
+        question: 'Can we import our existing Excel or Google Sheets data into the new system?',
+        answer:
+          'Yes. Existing spreadsheets are cleaned and imported via CSV into your relational PostgreSQL database during launch so your team does not lose historical records.',
+      },
+      {
+        question: 'Can we see what the internal tool would look like before paying a deposit?',
+        answer:
+          'Yes. M.A. Studio offers a free initial concept mockup of your key workflow screen alongside a fixed-price written scope before you commit to any deposit.',
+      },
+    ],
+    relatedServiceSlugs: ['web-app-development', 'ios-app-development', 'android-app-development'],
+    relatedProjectSlugs: ['fieldflow-property-care', 'soundsgood', 'soundsgood-travel'],
+  },
+  {
+    slug: 'bespoke-booking-system-vs-off-the-shelf-saas',
+    title: 'Bespoke Booking System vs Off-the-Shelf SaaS: When to Build',
+    metaTitle: 'Bespoke Booking System vs Off-the-Shelf SaaS',
+    metaDescription:
+      'Compare a bespoke booking system against Calendly and per-seat SaaS tools — recurring costs, dispatch workflows, customer portals and UK build budgets.',
+    eyebrow: 'Booking & scheduling software',
+    summary:
+      'An honest breakdown of when a generic scheduling tool is enough — and when a bespoke booking system saves recurring seat fees and eliminates manual dispatch admin.',
+    directAnswer:
+      'Keep using an off-the-shelf booking widget if you only schedule simple 1-to-1 calls. Build a bespoke booking system once your bookings involve custom intake fields, multi-stage job statuses, team dispatch or a branded customer portal — because starter bespoke systems begin at £2,500 with zero per-seat fees.',
+    publishedAt: '2026-12-09',
+    updatedAt: '2026-12-09',
+    readingTime: '6 min read',
+    sections: [
+      {
+        id: 'when-off-the-shelf-wins',
+        heading: 'When off-the-shelf booking tools are the right choice',
+        paragraphs: [
+          'Not every business needs custom booking software. If you are a solo consultant booking 30-minute discovery calls or a single-room studio taking standard fixed-slot appointments, tools like Calendly, Acuity or Timely do the job cheaply.',
+          'You should only invest in a bespoke booking system when off-the-shelf limits force your team into spreadsheets, manual chasing or expensive enterprise plan upgrades.',
+        ],
+      },
+      {
+        id: 'cost-and-workflow-comparison',
+        heading: 'Side-by-side: Bespoke booking system vs. SaaS scheduling tools',
+        paragraphs: [
+          'Per-seat booking SaaS looks inexpensive on month one, then compounds rapidly as you add field staff, dispatchers, SMS reminders or custom portal branding.',
+        ],
+        table: {
+          caption: 'Bespoke booking system vs calendar widgets vs per-seat field service SaaS',
+          headers: ['Criteria', 'Bespoke booking system', 'Calendar widget', 'Field-service SaaS'],
+          rows: [
+            ['Custom intake & pricing', 'Tailored rules, deposits & conditional steps', 'Basic form fields only', 'Limited to vendor modules'],
+            ['Job lifecycle tracking', 'Custom statuses (requested → scheduled → complete)', 'Booked / cancelled only', 'Rigid preset pipelines'],
+            ['Staff seat pricing', '£0 per seat — unlimited staff accounts', '£10–£20/seat/month', '£30–£80+/seat/month'],
+            ['Companion mobile app', 'Shared API ready for iOS & Android', 'Vendor app only', 'Vendor branded app only'],
+            ['Code & data ownership', '100% owned after final payment', 'Rented', 'Rented'],
+          ],
+        },
+      },
+      {
+        id: 'what-v1-includes',
+        heading: 'What a focused version-one bespoke booking system includes',
+        paragraphs: [
+          'A clean first release connects the public request journey directly to an internal dispatch queue and a private customer view — as demonstrated in M.A. Studio’s live FieldFlow Property Care portal.',
+        ],
+        bullets: [
+          'Mobile-first booking intake tailored to your exact service types, postcodes or assets.',
+          'Protected customer portal where clients check confirmed dates, notes and job status.',
+          'Administrator dispatch dashboard with server-side role permissions.',
+          'Optional Stripe deposit collection and automated status emails.',
+          'Clean PostgreSQL database ready to power a companion iPhone or Android staff app later.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How much does a bespoke booking system cost in the UK?',
+        answer:
+          'A focused bespoke booking and job-tracking web app starts from £2,500 at M.A. Studio. Expanded systems with Stripe deposits, multi-team dispatch calendars or third-party integrations start from £5,000.',
+      },
+      {
+        question: 'How long does it take to build a custom booking web app?',
+        answer:
+          'Most starter booking and portal builds ship in 4–6 weeks once the written scope is approved, with a working staging build you can test before launch.',
+      },
+      {
+        question: 'Can customers book without creating a password first?',
+        answer:
+          'Yes. We can structure frictionless public intake with magic-link or post-booking account activation so booking conversion stays high while private job records remain secure.',
+      },
+    ],
+    relatedServiceSlugs: ['web-app-development', 'ios-app-development', 'android-app-development'],
+    relatedProjectSlugs: ['fieldflow-property-care', 'soundsgood-travel'],
+  },
+  {
+    slug: 'how-to-tell-how-much-an-app-costs',
+    title: 'How to Tell How Much an App Costs Before You Request Quotes',
+    metaTitle: 'How to Tell How Much an App Costs (2026)',
+    metaDescription:
+      'How to tell how much an app costs before asking agencies for quotes — the 5 scope drivers, UK mobile & web price tiers and how to spot padded proposals.',
+    eyebrow: 'App budgeting & scoping',
+    summary:
+      'Stop guessing from vague £5k-to-£250k agency ranges. Use five concrete scope drivers to estimate mobile and web app development costs accurately before speaking to developers.',
+    directAnswer:
+      'To tell how much an app will cost before requesting quotes, score five concrete drivers: target platforms (web vs iOS/Android), number of user roles, core workflow screens, third-party integrations (payments/APIs) and store compliance. In the UK, a focused founder-built web app starts from £2,500, expanded apps from £5,000 and full multi-platform suites from £10,000+ — roughly 2–3× less than multi-layer agencies.',
+    publishedAt: '2026-12-09',
+    updatedAt: '2026-12-09',
+    readingTime: '6 min read',
+    sections: [
+      {
+        id: 'five-cost-drivers',
+        heading: 'The 5 scope drivers that actually decide mobile and web app cost',
+        paragraphs: [
+          'Most online estimates fail because they price by vague buzzwords ("simple", "medium", "complex"). Real engineering effort comes down to five measurable decisions you can list on one page before talking to any vendor.',
+        ],
+        table: {
+          caption: 'Five scope drivers and their impact on UK web and mobile app development cost',
+          headers: ['Scope driver', 'Lower budget (v1 focus)', 'Mid-tier expansion', 'Higher complexity'],
+          rows: [
+            ['Platforms', 'Responsive web app only (from £2,500)', 'Single mobile platform (iOS or Android) + API', 'Web portal + native iOS & Android suite (£10,000+)'],
+            ['User roles', '1–2 roles (e.g. customer + admin)', '3–4 roles (staff, manager, client, finance)', 'Multi-tenant organisations & granular RBAC'],
+            ['Payments & billing', 'None or simple Stripe Checkout link', 'Subscriptions, deposits & webhooks', 'Marketplace split payouts / multi-currency'],
+            ['Integrations', 'Standalone PostgreSQL database', '1–2 APIs (CRM, email, calendar, maps)', 'Bi-directional ERP / legacy sync & offline queues'],
+            ['Store & compliance', 'Web deployment only', 'App Store or Play Console review prep', 'Dual-store release, subscriptions & strict audits'],
+          ],
+        },
+      },
+      {
+        id: 'estimate-before-quoting',
+        heading: 'How to sanity-check any quote you receive',
+        paragraphs: [
+          'Once you map those five drivers — or run them through M.A. Studio’s free UK App & Web App Cost Calculator — you can spot padded agency proposals immediately.',
+          'Healthy quotes break down exact screens, user roles, milestone dates and code ownership. Vague day-rate estimates with no written acceptance criteria almost always overrun.',
+        ],
+        bullets: [
+          'Ask whether you pay Apple (£79/year) and Google ($25 one-off) directly under your own accounts.',
+          'Verify whether 100% source code ownership transfers after final payment with zero ongoing licence fees.',
+          'Ask who writes the code daily — the person scoping the project or handed-off junior contractors.',
+          'Request a visual concept mockup and fixed written scope before paying a discovery retainer.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the average mobile app development cost in the UK for an SMB?',
+        answer:
+          'Working directly with a founder-led UK studio like M.A. Studio, responsive business web apps start at £2,500, expanded web apps with billing or integrations start at £5,000, and custom iOS, Android or multi-platform releases typically fall between £5,000 and £15,000+ depending on features — whereas larger UK agencies frequently quote £25,000–£75,000+ for equivalent scopes.',
+      },
+      {
+        question: 'Can I calculate my app budget online without giving my email?',
+        answer:
+          'Yes. M.A. Studio’s UK App & Web App Cost Calculator lets you choose platforms, user roles, integrations and hosting for an instant GBP range and timeline with no email gate.',
+      },
+      {
+        question: 'How do I keep version-one app costs down without hurting quality?',
+        answer:
+          'Launch around one high-value workflow on your primary platform first, use proven managed services like Stripe and PostgreSQL instead of reinventing infrastructure, and build on clean owned code so phase two extends rather than rewrites.',
+      },
+    ],
+    relatedServiceSlugs: ['web-app-development', 'ios-app-development', 'android-app-development'],
+    relatedProjectSlugs: ['soundsgood-travel', 'frostoji', 'soundsgood'],
+  },
 ];
 
 export function getGuide(slug: string) {

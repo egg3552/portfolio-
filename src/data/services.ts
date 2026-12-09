@@ -156,11 +156,11 @@ export const services: ServicePage[] = [
     ],
     relatedServiceSlugs: ['ios-app-development', 'android-app-development', 'tailored-seo'],
     relatedGuideSlugs: [
+      'custom-internal-software-vs-spreadsheets',
+      'bespoke-booking-system-vs-off-the-shelf-saas',
       'how-much-does-a-custom-web-app-cost-uk',
-      'web-app-vs-mobile-app-for-small-business',
-      'freelance-app-developer-vs-uk-agency',
     ],
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-09',
   },
   {
     slug: 'ios-app-development',
@@ -208,6 +208,36 @@ export const services: ServicePage[] = [
           'Prepare screenshots, privacy information and a release build for your developer account.',
       },
     ],
+    deepDive: {
+      eyebrow: 'Published App Store experience',
+      heading: 'Custom iOS app development built to pass Apple App Review cleanly.',
+      paragraphs: [
+        'Many mobile builds stall at the final hurdle because of avoidable App Store rejections — missing privacy manifests, unclear subscription disclosures, account deletion requirements or untested iPad layouts. Matthew Alden has shipped both Frostoji Kaomoji Keyboard and SoundsGood Travel on the Apple App Store and built StoreVet, an open-source App Store preflight CLI.',
+        'Whether you need a customer-facing iPhone app or an iPad companion tied into an existing internal portal, every engagement starts with a free concept mockup, clear TestFlight test builds and full code handover under your own Apple Developer account.',
+      ],
+      points: [
+        {
+          title: 'Universal iPhone & iPad layouts',
+          detail:
+            'Responsive Apple interfaces engineered for Dynamic Type, safe areas and real device ergonomics.',
+        },
+        {
+          title: 'Shared backend & account sync',
+          detail:
+            'Connect your iOS app cleanly to existing APIs, PostgreSQL databases or Stripe/App Store entitlements.',
+        },
+        {
+          title: 'App Review preflight checks',
+          detail:
+            'Audited against Apple Review Guidelines (PrivacyInfo.xcprivacy, Restore Purchases, account deletion and usage strings) before upload.',
+        },
+        {
+          title: 'Direct Apple Developer ownership',
+          detail:
+            'Published directly under your company Apple Developer Program account so you own the listing, analytics and payouts.',
+        },
+      ],
+    },
     proofSlugs: ['frostoji', 'soundsgood-travel', 'storevet'],
     investmentLabel: 'Quoted for your iOS release',
     investmentDescription:
@@ -233,10 +263,11 @@ export const services: ServicePage[] = [
     ],
     relatedServiceSlugs: ['android-app-development', 'web-app-development'],
     relatedGuideSlugs: [
+      'how-to-tell-how-much-an-app-costs',
       'how-much-does-it-cost-to-build-an-app-uk',
       'web-app-vs-mobile-app-for-small-business',
     ],
-    updatedAt: '2026-12-07',
+    updatedAt: '2026-12-09',
   },
   {
     slug: 'android-app-development',
@@ -284,6 +315,36 @@ export const services: ServicePage[] = [
           'Complete listing materials and data disclosures with you, then submit through Play Console.',
       },
     ],
+    deepDive: {
+      eyebrow: 'Production Android delivery',
+      heading: 'Android app development for UK field teams and customer services.',
+      paragraphs: [
+        'Android dominates field-service fleets and carries massive reach across consumer markets, yet fragmentation across screen sizes, network reliability and Google Play targetSdk 35+ policy requirements routinely trips up rushed builds.',
+        'M.A. Studio builds dependable Android apps connected to clean server-side APIs — audited for manifest security, restricted permissions and Play Console testing tracks before rollout so your release ships smoothly.',
+      ],
+      points: [
+        {
+          title: 'Field-ready offline resilience',
+          detail:
+            'Graceful handling of patchy mobile signal, photo uploads, form retries and clear sync states.',
+        },
+        {
+          title: 'Google Play Console readiness',
+          detail:
+            'Structured around targetSdk >= 35, Data Safety disclosures, R8 release builds and Play internal/closed testing tracks.',
+        },
+        {
+          title: 'Shared web + Android + iOS architecture',
+          detail:
+            'Pair your Android app with an internal operations dashboard and iPhone app backed by one PostgreSQL database.',
+        },
+        {
+          title: '100% custom code handover',
+          detail:
+            'Full source repository ownership transfers to your business after final payment, with zero vendor lock-in.',
+        },
+      ],
+    },
     proofSlugs: ['storevet', 'fieldflow-property-care'],
     investmentLabel: 'Quoted for your Android release',
     investmentDescription:
@@ -309,10 +370,11 @@ export const services: ServicePage[] = [
     ],
     relatedServiceSlugs: ['ios-app-development', 'web-app-development'],
     relatedGuideSlugs: [
+      'how-to-tell-how-much-an-app-costs',
       'how-much-does-it-cost-to-build-an-app-uk',
       'web-app-vs-mobile-app-for-small-business',
     ],
-    updatedAt: '2026-12-07',
+    updatedAt: '2026-12-09',
   },
   {
     slug: 'bespoke-websites',

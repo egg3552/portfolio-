@@ -3,6 +3,15 @@ export interface SolutionFaq {
   answer: string;
 }
 
+export interface SolutionComparison {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  caption: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface SolutionPage {
   slug: string;
   shortTitle: string;
@@ -15,6 +24,7 @@ export interface SolutionPage {
   problemSummary: string;
   includedFeatures: string[];
   idealFor: string[];
+  comparison?: SolutionComparison;
   investmentLabel: string;
   startingPriceGbp: number;
   serviceSlug: 'web-app-development' | 'bespoke-websites';
@@ -59,6 +69,7 @@ export const solutions: SolutionPage[] = [
     serviceLabel: 'Custom web application development',
     proofSlugs: ['fieldflow-property-care', 'soundsgood'],
     guideSlugs: [
+      'custom-internal-software-vs-spreadsheets',
       'how-much-does-a-custom-web-app-cost-uk',
       'web-app-vs-mobile-app-for-small-business',
     ],
@@ -79,21 +90,21 @@ export const solutions: SolutionPage[] = [
           'Yes. Because you receive full ownership of the custom codebase after final payment, you can add Stripe billing, API integrations or mobile apps later without rebuilding from scratch.',
       },
     ],
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-09',
   },
   {
     slug: 'booking-system-web-app-uk',
     shortTitle: 'Booking system web apps',
-    metaTitle: 'Custom Booking System Web App UK (From £2,500)',
+    metaTitle: 'Bespoke Booking System Web App UK',
     metaDescription:
-      'Bespoke UK booking and job-scheduling web apps from £2,500 — online requests, appointment tracking, admin dispatch dashboards and Stripe deposits.',
-    eyebrow: 'UK booking & scheduling web apps',
+      'Bespoke booking system web app development UK from £2,500 — custom intake, job dispatch dashboards, customer portals, Stripe deposits and full code ownership.',
+    eyebrow: 'UK bespoke booking systems',
     title: 'Bespoke booking systems built around your real workflow.',
     introduction:
-      'Off-the-shelf calendar links break down as soon as you need custom intake questions, multi-stage job statuses, team scheduling or deposits. M.A. Studio builds booking web apps around how your business actually operates.',
+      'Off-the-shelf calendar links break down as soon as you need custom intake questions, multi-stage job statuses, team scheduling or deposits. M.A. Studio builds bespoke booking systems around how your business actually operates.',
     problemHeading: 'When generic calendar widgets stop fitting',
     problemSummary:
-      'Service companies often stitch together a booking form, a spreadsheet and manual follow-up emails. A tailored booking web app connects customer intake, appointment confirmation, status tracking and admin management in one PostgreSQL-backed system.',
+      'Service companies often stitch together a booking form, a spreadsheet and manual follow-up emails. A tailored bespoke booking system connects customer intake, appointment confirmation, status tracking and admin dispatch in one PostgreSQL-backed web application.',
     includedFeatures: [
       'Structured customer booking flow tailored to your services',
       'Appointment confirmation, rescheduling and status progression',
@@ -108,20 +119,35 @@ export const solutions: SolutionPage[] = [
       'Hire, inspection and multi-step service operators',
       'Businesses tired of paying per-seat SaaS booking fees',
     ],
+    comparison: {
+      eyebrow: 'Build vs. off-the-shelf',
+      heading: 'Bespoke booking system vs. off-the-shelf booking SaaS',
+      intro:
+        'Off-the-shelf scheduling tools work well for solo consultants booking simple calls. Once your team runs custom intake rules, multi-stage job statuses or staff dispatch, bespoke software removes recurring seat fees and spreadsheet workarounds.',
+      caption: 'Comparison of bespoke booking systems, calendar widgets and per-seat booking SaaS',
+      headers: ['Factor', 'Bespoke booking system', 'Calendar widget', 'Per-seat booking SaaS'],
+      rows: [
+        ['Workflow fit', 'Built around your exact job stages & dispatch', 'Fixed 1-to-1 time slots only', 'Configurable within rigid templates'],
+        ['Recurring fees', '£0 per-seat fees (optional £39/mo hosting)', 'Low monthly fee', '£25–£80+ per staff seat every month'],
+        ['Customer portal', 'Branded login with live job status & files', 'Confirmation email only', 'Generic third-party portal'],
+        ['Code ownership', '100% owned after final payment', 'No ownership', 'Locked into vendor platform'],
+      ],
+    },
     investmentLabel: 'From £2,500',
     startingPriceGbp: 2500,
     serviceSlug: 'web-app-development',
     serviceLabel: 'Custom web application development',
     proofSlugs: ['fieldflow-property-care'],
     guideSlugs: [
+      'bespoke-booking-system-vs-off-the-shelf-saas',
+      'custom-internal-software-vs-spreadsheets',
       'how-much-does-a-custom-web-app-cost-uk',
-      'web-app-vs-mobile-app-for-small-business',
     ],
     faqs: [
       {
-        question: 'Why build a custom booking web app instead of using Calendly?',
+        question: 'Why build a bespoke booking system instead of using Calendly or off-the-shelf SaaS?',
         answer:
-          'Simple calendar tools are great for 15-minute intro calls, but they cannot model custom job states, customer portals, admin dispatch queues or business-specific pricing rules cleanly.',
+          'Simple calendar tools are great for 15-minute intro calls, but they cannot model custom job states, customer portals, admin dispatch queues or business-specific pricing rules cleanly without expensive per-seat SaaS tiers.',
       },
       {
         question: 'Can customers book on mobile phones without downloading an app?',
@@ -134,21 +160,21 @@ export const solutions: SolutionPage[] = [
           'Yes. Your booking system’s relational backend and API can power companion iPhone and Android apps for engineers or drivers whenever you are ready.',
       },
     ],
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-09',
   },
   {
     slug: 'startup-mvp-development-uk',
     shortTitle: 'Startup MVP development',
-    metaTitle: 'Startup MVP App & SaaS Development UK',
+    metaTitle: 'MVP App Development Company UK | Founder-Led',
     metaDescription:
-      'Founder-led UK MVP development for web, iOS and Android startups. Ship a real, investable v1 with authentication, payments and full code ownership.',
-    eyebrow: 'UK startup MVP development',
+      'Founder-led UK MVP app development company alternative for web, iOS and Android. Ship a real v1 with auth, payments, free mockup and 100% code ownership.',
+    eyebrow: 'UK MVP app development',
     title: 'Ship a real version one without agency bloat.',
     introduction:
-      'As co-founder and engineer of SoundsGood and publisher of Frostoji on the App Store, I work directly with UK founders to narrow an idea to its sharpest v1, build it cleanly and get it in front of real users.',
+      'Looking for an MVP app development company without £40,000 agency overheads? As co-founder of SoundsGood and publisher of Frostoji and SoundsGood Travel on the App Store, I work directly with founders to ship clean web, iOS and Android v1 builds.',
     problemHeading: 'Built by a technical co-founder who ships real products',
     problemSummary:
-      'Early-stage startups rarely need a £40,000 agency discovery phase. They need an honest written scope, rapid working builds they can test with real customers, clean architecture that does not need throwing away after launch, and complete IP ownership.',
+      'Early-stage startups and SMB product teams rarely need a bloated agency discovery phase. They need a visual concept mockup up front, an honest written scope, rapid working builds to test with real users, maintainable code and 100% IP ownership.',
     includedFeatures: [
       'Commercial scoping focused on the single core user loop',
       'Responsive web SaaS MVP or native-ready iOS/Android v1',
@@ -158,20 +184,34 @@ export const solutions: SolutionPage[] = [
       '100% custom-code handover after final payment with zero lock-in',
     ],
     idealFor: [
-      'Non-technical UK founders validating a SaaS or marketplace',
-      'Bootstrapped founders who want clear milestone pricing',
-      'Pre-seed teams needing a live product for customer or investor demos',
+      'Non-technical founders validating a SaaS, portal or mobile app',
+      'Established SMBs spinning out a new internal or customer product',
+      'Bootstrapped teams wanting fixed milestone pricing and zero retainers',
       'Founders choosing between launching on web, iOS or Android first',
     ],
+    comparison: {
+      eyebrow: 'Choosing a build partner',
+      heading: 'Founder-led studio vs. traditional MVP app development company',
+      intro:
+        'Comparing how M.A. Studio delivers a version-one product against a multi-layer UK development agency or a throwaway no-code prototype.',
+      caption: 'Comparison of founder-led studio, traditional MVP app development agency and no-code prototype',
+      headers: ['Criteria', 'M.A. Studio (Founder-led)', 'Traditional MVP agency', 'No-code prototype'],
+      rows: [
+        ['Typical v1 budget', 'Web from £2,500 · Mobile by scope', '£25,000 – £75,000+', 'Low upfront, high rebuild cost'],
+        ['Who builds it', 'Directly with Matthew Alden', 'Sales lead → PM → junior devs', 'Self-built or agency contractor'],
+        ['First step', 'Free concept mockup & fixed scope', 'Paid discovery workshop', 'Template assembly'],
+        ['IP & code ownership', '100% custom codebase handover', 'Usually owned after full payment', 'Platform lock-in & scaling limits'],
+      ],
+    },
     investmentLabel: 'Web MVPs from £2,500 · Mobile quoted by scope',
     startingPriceGbp: 2500,
     serviceSlug: 'web-app-development',
     serviceLabel: 'Custom web application development',
-    proofSlugs: ['soundsgood', 'frostoji', 'fieldflow-property-care'],
+    proofSlugs: ['soundsgood-travel', 'soundsgood', 'frostoji', 'fieldflow-property-care'],
     guideSlugs: [
+      'how-to-tell-how-much-an-app-costs',
       'how-to-scope-an-mvp-without-wasting-budget',
       'freelance-app-developer-vs-uk-agency',
-      'how-long-does-it-take-to-build-an-app-uk',
     ],
     faqs: [
       {
@@ -185,12 +225,12 @@ export const solutions: SolutionPage[] = [
           'Yes. Complete ownership of the custom code transfers to your company upon final payment, so future in-house engineers or investors can inspect and extend it freely.',
       },
       {
-        question: 'Should a UK startup launch a web app or an iOS/Android app first?',
+        question: 'Should a startup or SMB launch a web app or an iOS/Android app first?',
         answer:
-          'Unless your core feature depends on phone hardware, offline habits or iOS extensions, starting with a mobile-friendly web app usually validates demand faster and captures Google Search traffic immediately.',
+          'Unless your core feature depends on phone hardware, offline field workflows or App Store discovery, starting with a mobile-friendly web app usually validates demand faster and captures organic search traffic immediately.',
       },
     ],
-    updatedAt: '2026-12-02',
+    updatedAt: '2026-12-09',
   },
   {
     slug: 'accountancy-website-design-uk',

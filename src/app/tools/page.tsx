@@ -67,15 +67,15 @@ const tools = [
     number: '02',
     icon: <ClipboardCheck size={20} aria-hidden="true" />,
     eyebrow: 'iOS & Android release tracker',
-    title: 'App Store & Google Play Launch Checklist',
+    title: 'App Store & Google Play Launch Tracker',
     description:
-      'Track every UK founder requirement for shipping on iOS and Android — Apple Developer (£79/yr), D-U-N-S company setup, TestFlight, Play Console closed testing, privacy policies and store review.',
+      'Track every founder requirement for shipping on iOS and Android — Apple Developer (£79/yr), D-U-N-S company setup, TestFlight, Play Console closed testing, privacy policies and store review.',
     highlights: [
       'Filter by iOS, Android, or both platforms',
       'Saves progress locally in your browser automatically',
       'Copy remaining tasks as a plain-text launch list',
     ],
-    cta: 'Open launch checklist',
+    cta: 'Open launch tracker',
   },
 ];
 

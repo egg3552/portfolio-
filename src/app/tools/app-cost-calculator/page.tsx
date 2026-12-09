@@ -16,7 +16,7 @@ import {
 
 const title = 'UK App & Web App Cost Calculator';
 const description =
-  'Estimate your UK custom web, iOS or Android app budget in GBP. Pick platforms, user roles, payments and integrations for an honest scope breakdown.';
+  'How to tell how much an app costs in the UK: pick web, iOS or Android platforms, user roles and features for an honest GBP scope estimate — no email gate.';
 const pageUrl = absoluteUrl('/tools/app-cost-calculator/');
 
 export const metadata: Metadata = {
@@ -48,6 +48,11 @@ export const metadata: Metadata = {
 };
 
 const calculatorFaqs = [
+  {
+    question: 'How can you tell how much an app will cost before requesting quotes?',
+    answer:
+      'Break the scope into four cost drivers: target platforms (web, iOS, Android), number of user roles (e.g. customer vs admin), third-party integrations (payments, calendars, CRM APIs) and store compliance. Selecting those options above gives a realistic mobile or web app development cost range in the UK immediately.',
+  },
   {
     question: 'How accurate is this UK app cost estimator?',
     answer:
@@ -197,7 +202,14 @@ export default function AppCostCalculatorPage() {
                 How pricing works
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
-                Want the full breakdown? Read our{' '}
+                Want the full breakdown? Read{' '}
+                <Link
+                  href="/guides/how-to-tell-how-much-an-app-costs/"
+                  className="font-semibold text-ink underline underline-offset-4 hover:text-accent"
+                >
+                  how to tell how much an app costs
+                </Link>
+                , our{' '}
                 <Link
                   href="/guides/how-much-does-a-custom-web-app-cost-uk/"
                   className="font-semibold text-ink underline underline-offset-4 hover:text-accent"
