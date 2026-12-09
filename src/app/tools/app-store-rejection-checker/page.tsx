@@ -85,6 +85,10 @@ const checkerJsonLd = {
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: { '@id': `${pageUrl}#tool` },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['#direct-answer'],
+      },
     },
     {
       '@type': 'BreadcrumbList',
@@ -147,6 +151,12 @@ export default function AppStoreRejectionCheckerPage() {
                 <p className="mt-6 max-w-3xl text-lg leading-8 text-muted sm:text-xl">
                   Catch the 15 most common Apple App Review and Google Play submission blockers in your browser — built from M.A. Studio’s live iOS launches and open-source StoreVet scanner.
                 </p>
+                <div id="direct-answer" className="mt-8 max-w-3xl border-l-2 border-accent bg-paper-light p-5">
+                  <p className="section-label text-accent">Top submission blockers</p>
+                  <p className="mt-2 text-sm font-medium leading-6 text-ink">
+                    Most avoidable App Store and Google Play rejections stem from missing PrivacyInfo.xcprivacy declarations (ITMS-91053), vague Info.plist strings (5.1.1(i)), missing in-app account deletion (5.1.1(v)), missing Restore Purchases (3.1.1) or Android targetSdk below API 35.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

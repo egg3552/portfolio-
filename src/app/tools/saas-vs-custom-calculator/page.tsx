@@ -85,6 +85,10 @@ const saasJsonLd = {
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: { '@id': `${pageUrl}#tool` },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['#direct-answer'],
+      },
     },
     {
       '@type': 'BreadcrumbList',
@@ -147,6 +151,12 @@ export default function SaasVsCustomCalculatorPage() {
                 <p className="mt-6 max-w-3xl text-lg leading-8 text-muted sm:text-xl">
                   Plug in your team size and monthly per-seat subscription costs to find the exact break-even month for switching to bespoke software you own outright.
                 </p>
+                <div id="direct-answer" className="mt-8 max-w-3xl border-l-2 border-accent bg-paper-light p-5">
+                  <p className="section-label text-accent">Build vs. rent rule of thumb</p>
+                  <p className="mt-2 text-sm font-medium leading-6 text-ink">
+                    Once 15 staff pay £45/seat/month for operations SaaS (+8% annual vendor hikes), 3-year subscription rent exceeds £26,000 — whereas owning a custom £5,000 internal portal with £0 per-seat fees typically breaks even in under 9 months.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

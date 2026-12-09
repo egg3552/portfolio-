@@ -106,6 +106,10 @@ const calculatorJsonLd = {
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: { '@id': `${pageUrl}#tool` },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['#direct-answer'],
+      },
     },
     {
       '@type': 'BreadcrumbList',
@@ -177,6 +181,12 @@ export default function AppCostCalculatorPage() {
                 <p className="mt-6 max-w-3xl text-lg leading-8 text-muted sm:text-xl">
                   Select your target platforms, user roles, payments and integrations to see a realistic GBP budget range, estimated timeline and ready-to-send project brief — with no email gate.
                 </p>
+                <div id="direct-answer" className="mt-8 max-w-3xl border-l-2 border-accent bg-paper-light p-5">
+                  <p className="section-label text-accent">How to tell how much an app costs</p>
+                  <p className="mt-2 text-sm font-medium leading-6 text-ink">
+                    In the UK, starter custom web apps begin at £2,500, expanded multi-role apps at £5,000, and full web + mobile platforms at £10,000+. Select your platform, roles and features below for an instant studio vs. agency range — no signup required.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

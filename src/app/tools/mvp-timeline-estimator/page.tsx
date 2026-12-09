@@ -85,6 +85,10 @@ const timelineJsonLd = {
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: { '@id': `${pageUrl}#tool` },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['#direct-answer'],
+      },
     },
     {
       '@type': 'BreadcrumbList',
@@ -147,6 +151,12 @@ export default function MvpTimelineEstimatorPage() {
                 <p className="mt-6 max-w-3xl text-lg leading-8 text-muted sm:text-xl">
                   Map a realistic week-by-week schedule for shipping a custom web portal, iOS app or Android release — and see how founder-led delivery compares against agency timelines.
                 </p>
+                <div id="direct-answer" className="mt-8 max-w-3xl border-l-2 border-accent bg-paper-light p-5">
+                  <p className="section-label text-accent">Typical delivery windows</p>
+                  <p className="mt-2 text-sm font-medium leading-6 text-ink">
+                    With direct founder-led engineering, a focused web portal or SaaS MVP typically launches in 4–7 weeks, single-platform iOS or Android releases in 6–10 weeks, and full web + mobile suites in 10–14 weeks — roughly twice as fast as multi-layer agencies.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

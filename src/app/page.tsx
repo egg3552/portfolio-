@@ -27,7 +27,13 @@ import {
   absoluteUrl,
 } from '@/lib/site';
 
-const sameAsLinks = ['https://github.com/egg3552', ...(LINKEDIN_URL ? [LINKEDIN_URL] : [])];
+const sameAsLinks = [
+  'https://github.com/egg3552',
+  'https://apps.apple.com/gb/developer/matthew-alden/id6829770604',
+  'https://www.npmjs.com/package/storevet',
+  'https://www.soundsgoodofficial.co.uk/',
+  ...(LINKEDIN_URL ? [LINKEDIN_URL] : []),
+];
 
 export const metadata: Metadata = {
   alternates: {

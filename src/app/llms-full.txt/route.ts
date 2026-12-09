@@ -24,6 +24,7 @@ export function GET() {
     `- Founder: Matthew Alden (United Kingdom)`,
     `- Email: ${SITE_EMAIL}`,
     `- GitHub: https://github.com/egg3552`,
+    `- Apple Developer: https://apps.apple.com/gb/developer/matthew-alden/id6829770604`,
     `- Updated: ${SITE_LAST_UPDATED}`,
     '',
     '## Credentials & Published Products',

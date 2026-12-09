@@ -20,6 +20,7 @@ export interface SolutionPage {
   eyebrow: string;
   title: string;
   introduction: string;
+  directAnswer: string;
   problemHeading: string;
   problemSummary: string;
   includedFeatures: string[];
@@ -46,6 +47,8 @@ export const solutions: SolutionPage[] = [
     title: 'Customer portals that cut admin and keep clients informed.',
     introduction:
       'Replace scattered email threads, attachments and manual status updates with one branded portal where customers log in, track progress, upload documents and manage requests.',
+    directAnswer:
+      'A custom customer portal from M.A. Studio starts at £2,500 (~$3,200 USD) and includes secure login, customer and admin roles, live status tracking, document uploads, PostgreSQL persistence, private-route noindex protection and 100% custom code ownership — previewed via a free concept mockup before any deposit.',
     problemHeading: 'Why UK service businesses outgrow email and spreadsheets',
     problemSummary:
       'When job updates, invoices and files live across inboxes and shared folders, staff spend hours answering routine status calls and important details slip through the cracks. A dedicated customer portal keeps both sides looking at the same live record.',
@@ -102,6 +105,8 @@ export const solutions: SolutionPage[] = [
     title: 'Bespoke booking systems built around your real workflow.',
     introduction:
       'Off-the-shelf calendar links break down as soon as you need custom intake questions, multi-stage job statuses, team scheduling or deposits. M.A. Studio builds bespoke booking systems around how your business actually operates.',
+    directAnswer:
+      'M.A. Studio builds bespoke booking system web apps from £2,500 with custom service intake, multi-stage job statuses, admin dispatch dashboards, customer portals and optional Stripe deposits — eliminating recurring per-seat SaaS fees with 100% source code ownership.',
     problemHeading: 'When generic calendar widgets stop fitting',
     problemSummary:
       'Service companies often stitch together a booking form, a spreadsheet and manual follow-up emails. A tailored bespoke booking system connects customer intake, appointment confirmation, status tracking and admin dispatch in one PostgreSQL-backed web application.',
@@ -172,6 +177,8 @@ export const solutions: SolutionPage[] = [
     title: 'Ship a real version one without agency bloat.',
     introduction:
       'Looking for an MVP app development company without £40,000 agency overheads? As co-founder of SoundsGood and publisher of Frostoji and SoundsGood Travel on the App Store, I work directly with founders to ship clean web, iOS and Android v1 builds.',
+    directAnswer:
+      'M.A. Studio is a founder-led alternative to traditional UK MVP app development companies — shipping focused web SaaS MVPs from £2,500 (3–5 weeks) and custom iOS/Android v1 apps with authentication, billing, a free initial concept mockup and 100% IP and codebase ownership.',
     problemHeading: 'Built by a technical co-founder who ships real products',
     problemSummary:
       'Early-stage startups and SMB product teams rarely need a bloated agency discovery phase. They need a visual concept mockup up front, an honest written scope, rapid working builds to test with real users, maintainable code and 100% IP ownership.',
@@ -242,6 +249,8 @@ export const solutions: SolutionPage[] = [
     title: 'Websites for UK accountancy practices that win trust quickly.',
     introduction:
       'Prospective business clients compare accountants on clarity, credibility and responsiveness. M.A. Studio builds bespoke, fast-loading accountancy websites that explain your services and fees clearly without cold generic templates.',
+    directAnswer:
+      'M.A. Studio builds bespoke UK accountancy websites for a £500 fixed introductory scope (up to five custom-coded pages) with clear service positioning, fee transparency, fast Core Web Vitals, tailored technical SEO and 100% custom code ownership — extendable into a private client portal later.',
     problemHeading: 'Structured around the questions UK business owners actually ask',
     problemSummary:
       'Too many accountancy websites hide core services behind stock photography and vague jargon. Your site should make compliance, tax planning, advisory tiers, onboarding steps and enquiry calls effortless to scan on mobile and desktop.',
@@ -297,6 +306,8 @@ export const solutions: SolutionPage[] = [
     title: 'Plain-language websites for solicitors and boutique practices.',
     introduction:
       'People searching for legal help want reassurance, relevant practice expertise and clear fee expectations immediately. M.A. Studio designs calm, authoritative law-firm websites that turn qualified searches into direct enquiries.',
+    directAnswer:
+      'M.A. Studio designs and builds bespoke UK solicitor and law-firm websites for £500 fixed (up to five custom-coded pages), combining plain-language practice areas, accessible mobile layouts, fixed-fee clarity, tailored UK SEO and complete source code ownership without WordPress bloat.',
     problemHeading: 'Clarity and accessibility before legalese',
     problemSummary:
       'Visitors seeking legal representation are often stressed and browsing on a phone. Putting practice areas, transparent fixed-fee guidance, regulatory clarity and direct enquiry routes front and centre builds confidence far better than dense brochure walls of text.',
@@ -352,6 +363,8 @@ export const solutions: SolutionPage[] = [
     title: 'Hospitality websites that answer menu, hours and location in seconds.',
     introduction:
       'Hungry local customers searching on their phone do not want a sluggish PDF menu or a broken template. M.A. Studio designs warm, characterful café and restaurant websites that load instantly and drive real visits.',
+    directAnswer:
+      'M.A. Studio builds bespoke UK café and hospitality websites for £500 fixed (up to five custom-coded pages) featuring fast HTML web menus, prominent opening hours and directions, optimised WebP imagery, tailored local SEO and complete code ownership.',
     problemHeading: 'Atmosphere paired with instant practical answers',
     problemSummary:
       'Most hospitality searches happen on mobile while people are deciding where to eat or grab coffee. Presenting readable web menus, opening hours, dietary notes and directions right at the top converts local searchers into footfall.',
@@ -407,6 +420,8 @@ export const solutions: SolutionPage[] = [
     title: 'Field service dispatch and engineer apps without per-seat fees.',
     introduction:
       'Stop paying £40–£80 per van every month for bloated job-management SaaS or juggling WhatsApp groups and spreadsheets. M.A. Studio builds custom dispatch portals and mobile field apps tailored to how your engineers actually work.',
+    directAnswer:
+      'M.A. Studio builds custom field-service dispatch portals and mobile engineer apps from £2,500 — combining job scheduling, mobile checklists, photo capture and branded customer portals with £0 per-engineer seat fees and 100% source code ownership.',
     problemHeading: 'When trades & facilities teams outgrow WhatsApp and spreadsheets',
     problemSummary:
       'Office coordinators chase job completion photos over text messages while engineers lose paper job sheets and customers phone asking when someone will arrive. One custom web dispatch portal — paired with an optional iPhone or Android field app — keeps office, engineers and clients looking at the same live job status.',
@@ -477,6 +492,8 @@ export const solutions: SolutionPage[] = [
     title: 'Custom booking and client portals for busy clinics and practices.',
     introduction:
       'Generic calendar widgets cannot handle multi-practitioner rules, pre-appointment intake questionnaires, deposits and returning client histories cleanly. Build a calm, branded portal tailored to your practice.',
+    directAnswer:
+      'M.A. Studio builds custom clinic and practice booking portals from £2,500 — uniting mobile booking, pre-visit intake forms, Stripe deposit capture and private client dashboards with £0 per-practitioner seat fees and full code ownership.',
     problemHeading: 'Cut reception admin and missed appointments in one system',
     problemSummary:
       'Reception teams spend hours re-entering intake forms, taking card deposits over the phone and chasing reschedules. A bespoke booking and client portal lets patients or clients book cleanly on mobile, complete intake details upfront and manage upcoming visits securely.',

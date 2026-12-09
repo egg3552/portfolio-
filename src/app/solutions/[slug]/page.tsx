@@ -117,6 +117,10 @@ export default async function SolutionDetailPage({
         isPartOf: { '@id': WEBSITE_ID },
         mainEntity: { '@id': `${pageUrl}#service` },
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['#direct-answer'],
+        },
       },
       {
         '@type': 'BreadcrumbList',
@@ -208,6 +212,16 @@ export default async function SolutionDetailPage({
                     <ArrowLeft size={15} aria-hidden="true" />
                     All solutions
                   </Link>
+                </div>
+
+                <div
+                  id="direct-answer"
+                  className="mt-10 max-w-3xl border-l-2 border-accent bg-paper-light p-5 sm:p-6"
+                >
+                  <p className="section-label text-accent">Quick summary</p>
+                  <p className="mt-2.5 text-sm font-medium leading-7 text-ink sm:text-base">
+                    {solution.directAnswer}
+                  </p>
                 </div>
               </div>
             </div>

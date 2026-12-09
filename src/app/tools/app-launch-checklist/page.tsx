@@ -106,6 +106,10 @@ const checklistJsonLd = {
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: { '@id': `${pageUrl}#tool` },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['#direct-answer'],
+      },
     },
     {
       '@type': 'BreadcrumbList',
@@ -177,6 +181,12 @@ export default function AppLaunchChecklistPage() {
                 <p className="mt-6 max-w-3xl text-lg leading-8 text-muted sm:text-xl">
                   A free, interactive App Store launch tracker and Google Play release checklist — covering Apple Developer (£79/yr), TestFlight, Play Console testing tracks, GDPR privacy declarations and review milestones.
                 </p>
+                <div id="direct-answer" className="mt-8 max-w-3xl border-l-2 border-accent bg-paper-light p-5">
+                  <p className="section-label text-accent">What this launch tracker covers</p>
+                  <p className="mt-2 text-sm font-medium leading-6 text-ink">
+                    Track all 21 Apple App Store (£79/yr) and Google Play ($25 one-off) release milestones in your browser with local auto-save — from D-U-N-S enrolment and TestFlight beta builds to Play 14-day closed testing and privacy compliance.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

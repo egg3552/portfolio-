@@ -28,6 +28,7 @@ export interface ServicePage {
   eyebrow: string;
   title: string;
   introduction: string;
+  directAnswer: string;
   audienceTitle: string;
   audienceDescription: string;
   outcomes: string[];
@@ -56,6 +57,8 @@ export const services: ServicePage[] = [
     title: 'Web applications built around real business workflows.',
     introduction:
       'Bring bookings, customer accounts and day-to-day operations into one browser-based product. I design the screens, build the backend and connect the tools your team already uses.',
+    directAnswer:
+      'M.A. Studio builds custom web applications, customer portals, booking systems and internal dashboards directly with founder Matthew Alden using TypeScript, React, Next.js, Django and PostgreSQL. Starter web apps begin at £2,500 (~$3,200 USD), expanded multi-role builds at £5,000, and platforms at £10,000+ — starting with a free concept mockup and transferring 100% custom code ownership.',
     audienceTitle: 'For products and internal systems that need to do real work',
     audienceDescription:
       'This service suits customer portals, booking systems, staff tools, document platforms and software products whose requirements go beyond a standard website.',
@@ -172,6 +175,8 @@ export const services: ServicePage[] = [
     title: 'Bring your service to iPhone.',
     introduction:
       'Let customers book an appointment, manage their membership or pick up where they left off on the web. We design the iPhone experience around the task they want to finish.',
+    directAnswer:
+      'M.A. Studio designs and builds custom iOS and iPadOS apps directly with Apple App Store publisher Matthew Alden (Frostoji & SoundsGood Travel) — including backend API integration, TestFlight beta builds, StoreVet App Review preflight checks, App Store submission under your own Apple Developer account (£79/yr), and 100% custom code ownership.',
     audienceTitle: 'For services customers return to',
     audienceDescription:
       'An iOS app makes sense when customers have a reason to keep it on their phone. Together we identify that reason and decide what belongs in the first release.',
@@ -279,6 +284,8 @@ export const services: ServicePage[] = [
     title: 'Build for the Android devices your users carry.',
     introduction:
       'A field team might need to photograph a completed job. A customer might need to check its status. We design the app and connect it to the records that keep both sides up to date.',
+    directAnswer:
+      'M.A. Studio builds custom Android apps for customer services and mobile field teams — including offline-aware workflows, shared PostgreSQL/API sync, targetSdk 35+ manifest auditing via StoreVet, Google Play Console internal/closed testing tracks, and full source-code handover under your own Google Play account ($25 one-off).',
     audienceTitle: 'For customer services and teams on the move',
     audienceDescription:
       'Start with where the work happens. The mix of phones, tablets and network coverage helps determine the right layout, permissions and data handling.',
@@ -386,6 +393,8 @@ export const services: ServicePage[] = [
     title: 'Business websites built around what you actually sell.',
     introduction:
       'A brochure website should make the business easy to understand, establish trust quickly, and give the right visitor a clear next step. M.A. Studio designs and develops every site from a blank canvas rather than adapting a restrictive template.',
+    directAnswer:
+      'M.A. Studio’s bespoke business website package delivers up to five custom-coded public pages for a £500 fixed introductory scope — including responsive desktop and mobile design, tailored technical SEO, fast Core Web Vitals, 30 days of bug-fix support and 100% custom code ownership with optional £19/month hosting.',
     audienceTitle: 'For focused businesses that need a credible online presence',
     audienceDescription:
       'This service suits independent businesses, professional practices and early-stage companies that need a clear public website without the complexity of a full application.',
@@ -506,6 +515,8 @@ export const services: ServicePage[] = [
     title: 'SEO shaped around the product, audience and commercial goal.',
     introduction:
       'Useful SEO starts with what the business sells and what a qualified customer is trying to find. M.A. Studio maps that intent to the public site structure, content and technical implementation instead of applying the same keyword checklist to every project.',
+    directAnswer:
+      'M.A. Studio builds tailored technical SEO and custom SEO roadmaps directly into every public-facing web application and website — covering commercial query mapping, unique titles and meta descriptions, self-referencing canonicals, XML sitemaps, valid JSON-LD structured data, private-route noindex protection and Google Search Console handover.',
     audienceTitle: 'For public pages that need to be understood and discovered',
     audienceDescription:
       'The tailored SEO foundation is included in every agreed public-facing build. It applies to brochure websites and the public marketing pages of web applications; private dashboards should stay out of search results.',

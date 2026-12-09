@@ -24,7 +24,7 @@ export function GET() {
     '## Key Facts',
     `- Canonical site: ${SITE_URL}/`,
     '- Location / market: United Kingdom (en-GB, GBP pricing)',
-    `- Founder: Matthew Alden (GitHub: https://github.com/egg3552)`,
+    `- Founder: Matthew Alden (GitHub: https://github.com/egg3552 | Apple Developer: https://apps.apple.com/gb/developer/matthew-alden/id6829770604)`,
     `- Contact: ${SITE_EMAIL}`,
     '- Bespoke business websites: £500 fixed introductory price (up to 5 pages, tailored SEO, optional £19/mo hosting)',
     '- Custom web applications: Starter from £2,500 · Expanded from £5,000 · Complex platforms from £10,000 (optional hosting from £39/mo)',

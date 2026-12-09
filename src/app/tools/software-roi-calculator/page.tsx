@@ -85,6 +85,10 @@ const roiJsonLd = {
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: { '@id': `${pageUrl}#tool` },
       breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['#direct-answer'],
+      },
     },
     {
       '@type': 'BreadcrumbList',
@@ -147,6 +151,12 @@ export default function SoftwareRoiCalculatorPage() {
                 <p className="mt-6 max-w-3xl text-lg leading-8 text-muted sm:text-xl">
                   Measure the true annual staff cost of running operations inside shared Excel or Google Sheets — and see how quickly a bespoke internal web app pays for itself.
                 </p>
+                <div id="direct-answer" className="mt-8 max-w-3xl border-l-2 border-accent bg-paper-light p-5">
+                  <p className="section-label text-accent">Quick benchmark</p>
+                  <p className="mt-2 text-sm font-medium leading-6 text-ink">
+                    An 8-person team spending 4 hours per person weekly on manual spreadsheet chasing at £28/hr loses £43,000+ per year in staff time — meaning a £2,500–£5,000 internal web app typically pays back inside 1–3 months with zero per-seat fees.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
