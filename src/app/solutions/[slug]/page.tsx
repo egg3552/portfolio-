@@ -5,9 +5,11 @@ import { notFound } from 'next/navigation';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import Navigation from '@/components/Navigation';
+import TrackedLink from '@/components/TrackedLink';
 import { getGuide, guides } from '@/data/guides';
 import { getProject, projects } from '@/data/projects';
 import { getSolution, solutions } from '@/data/solutions';
+import { buildContactHref } from '@/lib/track';
 import {
   OG_IMAGE,
   ORGANIZATION_ID,
@@ -182,13 +184,17 @@ export default async function SolutionDetailPage({
                   {solution.introduction}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <Link
-                    href="/#contact"
+                  <TrackedLink
+                    href={buildContactHref({
+                      intent: 'mockup',
+                      pkg: 'Internal web portal / operations tool',
+                    })}
+                    eventProps={{ location: 'solution_hero', solution: solution.slug, intent: 'mockup' }}
                     className="inline-flex min-h-12 items-center gap-2 bg-ink px-6 text-sm font-semibold text-paper-light transition-colors hover:bg-accent"
                   >
-                    Request a written scope
+                    Request a free mockup
                     <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
+                  </TrackedLink>
                   <Link
                     href="/tools/app-cost-calculator/"
                     className="inline-flex min-h-12 items-center gap-2 border border-ink px-5 text-sm font-semibold text-ink transition-colors hover:bg-paper-light"

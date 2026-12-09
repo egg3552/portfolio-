@@ -201,9 +201,9 @@ export default function Home() {
       <Navigation />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        <TrustSignals />
         <Services />
         <Projects />
-        <TrustSignals />
         <Delivery />
         <Pricing />
         <About />

@@ -1,32 +1,34 @@
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { guides } from '@/data/guides';
+import { buildContactHref } from '@/lib/track';
+import TrackedLink from './TrackedLink';
 
 export const homeFaqs = [
   {
-    question: 'How much does a custom web app or website cost in the UK?',
+    question: 'How much does custom internal software or a mobile app cost?',
     answer:
-      'Bespoke business websites of up to five pages have a £500 fixed introductory price. Starter business web applications begin at £2,500, expanded web apps at £5,000 and complex platforms at £10,000, with every final price confirmed in a written scope.',
+      'Starter internal web apps and customer portals begin at £2,500 (~$3,200 USD), expanded multi-role applications with billing or API integrations start at £5,000, and complex platforms start at £10,000. iOS and Android apps are quoted around your agreed first release, and every engagement starts with a free concept mockup and fixed written scope.',
   },
   {
-    question: 'Do you build iOS and Android apps as well as web apps?',
+    question: 'What is included in the free concept mockup?',
     answer:
-      'Yes. M.A. Studio designs and builds web applications, iOS apps for iPhone and iPad, and Android apps — either as a standalone platform or connected through a shared backend and database.',
+      'Share a short brief describing your current workflow bottleneck or mobile app idea. Matthew Alden will prepare a tailored visual concept of the primary screen alongside a fixed-price written scope and timeline — with zero obligation and an NDA available on request.',
   },
   {
-    question: 'Do I own the source code after my project launches?',
+    question: 'Do you build iOS and Android apps as well as internal web apps?',
     answer:
-      'Yes. Complete ownership of your custom code transfers after final payment. Managed hosting and domain management remain optional, with zero website-builder or platform lock-in.',
+      'Yes. M.A. Studio designs and builds internal web portals, iOS apps for iPhone and iPad, and Android apps — either as a focused standalone release or connected through one shared backend and PostgreSQL database.',
   },
   {
-    question: 'Do you work with businesses across the UK?',
+    question: 'Do we own 100% of the source code after launch?',
     answer:
-      'Yes. M.A. Studio works directly with founders, independent businesses and teams across the United Kingdom, with clear written milestones and typical email replies within one business hour.',
+      'Yes. Complete ownership of your custom source code and database schema transfers to your business after final payment. Managed hosting and support retainers remain completely optional, with zero vendor lock-in.',
   },
   {
-    question: 'Is SEO included when you build a website or web application?',
+    question: 'Do you work with businesses outside the UK?',
     answer:
-      'Yes. Every public-facing website and web application includes tailored on-page and technical SEO foundations — clean URLs, metadata, canonicals, XML sitemap, structured data and private dashboard noindex protection.',
+      'Yes. M.A. Studio is based in the UK and works directly with established SMBs across the UK, US, Canada, Australia and other English-speaking markets — using clear written milestones, staging builds and replies within one business day.',
   },
 ];
 
@@ -37,27 +39,27 @@ export default function HomeFaqAndGuides() {
     <section
       id="guides-faq"
       aria-labelledby="guides-faq-heading"
-      className="page-gutter border-t border-line bg-paper py-20 sm:py-24 lg:py-32"
+      className="page-gutter border-t border-line bg-paper py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl space-y-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-            <p className="section-label text-accent">Free UK tools &amp; guides</p>
+            <p className="section-label text-accent">Planning tools &amp; guides</p>
             <h2
               id="guides-faq-heading"
               className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl"
             >
-              Clear answers before you scope.
+              Clear numbers before you scope.
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
-              Estimate your GBP budget, track App Store &amp; Google Play milestones, or read plain-English UK scoping guides.
+              Estimate your build budget, track App Store &amp; Google Play milestones, or read practical software scoping guides.
             </p>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
               <Link
                 href="/tools/"
                 className="inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
               >
-                Try free UK tools
+                Try planning tools
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <Link
@@ -76,19 +78,20 @@ export default function HomeFaqAndGuides() {
                 <p className="section-label text-accent">Interactive calculator</p>
                 <h3 className="mt-3 text-xl font-semibold leading-snug tracking-[-0.025em] text-ink">
                   <Link href="/tools/app-cost-calculator/" className="transition-colors hover:text-accent">
-                    UK App &amp; Web App Cost Calculator
+                    App &amp; Web Software Cost Calculator
                   </Link>
                 </h3>
                 <p className="mt-2.5 text-sm leading-6 text-muted">
-                  Pick platforms, user roles, payments and integrations for a realistic GBP range tied to M.A. Studio’s tiers.
+                  Pick platforms, user roles, payments and integrations for an instant range tied to M.A. Studio’s tiers.
                 </p>
-                <Link
+                <TrackedLink
                   href="/tools/app-cost-calculator/"
+                  eventProps={{ location: 'home_tools_card', label: 'Estimate your project' }}
                   className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 border-b border-ink pt-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
                 >
                   Estimate your project
                   <ArrowRight size={14} aria-hidden="true" />
-                </Link>
+                </TrackedLink>
               </article>
 
               <article className="flex flex-col border border-ink bg-paper-light p-6">
@@ -99,15 +102,16 @@ export default function HomeFaqAndGuides() {
                   </Link>
                 </h3>
                 <p className="mt-2.5 text-sm leading-6 text-muted">
-                  Track Apple Developer (£79/yr), TestFlight, Play Console testing tracks and UK privacy milestones.
+                  Track Apple Developer, TestFlight, Play Console testing tracks and store privacy requirements.
                 </p>
-                <Link
+                <TrackedLink
                   href="/tools/app-launch-checklist/"
+                  eventProps={{ location: 'home_tools_card', label: 'Open launch checklist' }}
                   className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 border-b border-ink pt-4 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
                 >
                   Open launch checklist
                   <ArrowRight size={14} aria-hidden="true" />
-                </Link>
+                </TrackedLink>
               </article>
             </div>
 
@@ -140,6 +144,9 @@ export default function HomeFaqAndGuides() {
             <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
               Quick answers
             </h2>
+            <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
+              Still weighing custom build vs. off-the-shelf tools? Ask directly and get an honest recommendation.
+            </p>
           </div>
 
           <div className="lg:col-span-8">
@@ -157,6 +164,23 @@ export default function HomeFaqAndGuides() {
                   <p className="pb-5 pr-8 text-sm leading-7 text-muted sm:text-base">{faq.answer}</p>
                 </details>
               ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-ink bg-paper-light p-5 sm:p-6">
+              <div>
+                <p className="text-sm font-semibold text-ink">Ready to see what your software could look like?</p>
+                <p className="mt-1 text-xs leading-5 text-muted">
+                  Free concept mockup + written scope · Direct founder reply within 1 business day.
+                </p>
+              </div>
+              <TrackedLink
+                href={buildContactHref({ intent: 'mockup' })}
+                eventProps={{ location: 'home_faq_cta', label: 'Request a free mockup', intent: 'mockup' }}
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 bg-ink px-5 text-sm font-semibold text-paper-light transition-colors hover:bg-accent"
+              >
+                Request a free mockup
+                <ArrowRight size={15} aria-hidden="true" />
+              </TrackedLink>
             </div>
           </div>
         </div>

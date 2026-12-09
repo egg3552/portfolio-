@@ -1,8 +1,10 @@
 'use client';
 
-import { ArrowUpRight, Check, Copy, RotateCcw } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Copy, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { SITE_EMAIL } from '@/lib/site';
+import { buildContactHref, trackEvent } from '@/lib/track';
+import TrackedLink from './TrackedLink';
 
 type PlatformId = 'website' | 'web-app' | 'ios' | 'android' | 'web-and-mobile';
 type RoleId = 'public' | 'single' | 'two-roles' | 'multi-role';
@@ -320,10 +322,32 @@ export default function AppCostCalculator() {
     `Project estimate enquiry — ${selectedPlatform.label}`,
   )}&body=${encodeURIComponent(briefText)}`;
 
+  const calculatorPkg =
+    selectedPlatform.id === 'web-and-mobile'
+      ? 'Web + mobile app suite'
+      : selectedPlatform.id === 'ios' || selectedPlatform.id === 'android'
+        ? 'Custom iOS or Android mobile app'
+        : 'Internal web portal / operations tool';
+
+  const calculatorBudget =
+    estimate.min >= 10000
+      ? '£10,000+ ($13k+)'
+      : estimate.min >= 5000
+        ? '£5,000 – £10,000 (~$6.5k – $13k)'
+        : '£2,500 – £5,000 (~$3k – $6.5k)';
+
+  const enquiryHref = buildContactHref({
+    intent: 'mockup',
+    pkg: calculatorPkg,
+    budget: calculatorBudget,
+    notes: briefText,
+  });
+
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(briefText);
       setCopied(true);
+      trackEvent('calculator_copy_scope', { platform: selectedPlatform.id });
       window.setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
@@ -574,13 +598,15 @@ export default function AppCostCalculator() {
         </p>
 
         <div className="mt-6 flex flex-col gap-3">
-          <a
-            href={mailtoHref}
+          <TrackedLink
+            href={enquiryHref}
+            eventName="calculator_to_enquiry"
+            eventProps={{ location: 'cost_calculator', platform: selectedPlatform.id, tier: estimate.tierName }}
             className="inline-flex min-h-12 items-center justify-center gap-2 bg-paper px-5 text-sm font-semibold text-ink transition-colors hover:bg-accent-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light"
           >
-            Send this scope for a written quote
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+            Request a free mockup with this scope
+            <ArrowRight size={16} aria-hidden="true" />
+          </TrackedLink>
           <button
             type="button"
             onClick={handleCopy}
@@ -589,6 +615,14 @@ export default function AppCostCalculator() {
             {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
             {copied ? 'Scope summary copied' : 'Copy scope summary'}
           </button>
+          <a
+            href={mailtoHref}
+            onClick={() => trackEvent('calculator_mailto_click', { platform: selectedPlatform.id })}
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 text-xs font-medium text-paper/70 underline underline-offset-4 transition-colors hover:text-white"
+          >
+            Or open directly in your email app
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
         </div>
       </aside>
     </div>

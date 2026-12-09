@@ -5,7 +5,9 @@ import Link from 'next/link';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import Navigation from '@/components/Navigation';
+import TrackedLink from '@/components/TrackedLink';
 import { projects } from '@/data/projects';
+import { buildContactHref } from '@/lib/track';
 import {
   OG_IMAGE,
   ORGANIZATION_ID,
@@ -123,10 +125,10 @@ function ProjectCard({
             <div className="flex h-full items-center justify-center bg-ink p-2 sm:p-3">
               <Image
                 src={project.desktopImage}
-                alt={`${project.title} terminal preflight audit demo`}
+                alt={`${project.title} terminal preflight audit report`}
                 width={project.desktopWidth}
                 height={project.desktopHeight}
-                unoptimized
+                sizes="(min-width: 1440px) 624px, (min-width: 1024px) 45vw, 100vw"
                 className="h-full w-full object-contain"
               />
             </div>
@@ -137,6 +139,7 @@ function ProjectCard({
                 alt={`${project.title} on iPad`}
                 width={project.desktopWidth}
                 height={project.desktopHeight}
+                sizes="(min-width: 1024px) 360px, 60vw"
                 className="h-full w-auto max-w-[62%] object-contain"
               />
               <Image
@@ -144,6 +147,7 @@ function ProjectCard({
                 alt={`${project.title} on iPhone`}
                 width={project.mobileWidth}
                 height={project.mobileHeight}
+                sizes="(min-width: 1024px) 190px, 32vw"
                 className="h-full w-auto max-w-[32%] object-contain"
               />
             </div>
@@ -314,13 +318,14 @@ export default function WorkPage() {
                 Compare services and starting prices, or send a short brief with what your users need to do.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link
-                  href="/#contact"
+                <TrackedLink
+                  href={buildContactHref({ intent: 'mockup' })}
+                  eventProps={{ location: 'work_bottom_cta', intent: 'mockup' }}
                   className="inline-flex min-h-12 items-center gap-2 bg-ink px-6 text-sm font-semibold text-paper-light transition-colors hover:bg-accent"
                 >
-                  Start a project
+                  Request a free mockup
                   <ArrowRight size={16} aria-hidden="true" />
-                </Link>
+                </TrackedLink>
                 <Link
                   href="/services/"
                   className="inline-flex min-h-12 items-center gap-2 border border-ink px-5 text-sm font-semibold text-ink transition-colors hover:bg-paper-light"

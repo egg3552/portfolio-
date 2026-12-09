@@ -6,7 +6,9 @@ import { notFound } from 'next/navigation';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import Navigation from '@/components/Navigation';
+import TrackedLink from '@/components/TrackedLink';
 import { getProject, projects } from '@/data/projects';
+import { buildContactHref } from '@/lib/track';
 import {
   ORGANIZATION_ID,
   PERSON_ID,
@@ -355,10 +357,10 @@ export default async function ProjectCaseStudy({
                     <div className="overflow-hidden border border-paper/25 bg-ink p-2 sm:p-3">
                       <Image
                         src={project.desktopImage}
-                        alt={`${project.title} terminal preflight audit demo`}
+                        alt={`${project.title} terminal preflight audit report`}
                         width={project.desktopWidth}
                         height={project.desktopHeight}
-                        unoptimized
+                        sizes="(min-width: 1024px) 896px, 100vw"
                         className="h-auto w-full"
                       />
                     </div>
@@ -479,12 +481,19 @@ export default async function ProjectCaseStudy({
                     Explore the service
                     <ArrowRight size={16} aria-hidden="true" />
                   </Link>
-                  <Link
-                    href="/#contact"
+                  <TrackedLink
+                    href={buildContactHref({
+                      intent: 'mockup',
+                      pkg:
+                        project.serviceSlug === 'ios-app-development'
+                          ? 'Custom iOS or Android mobile app'
+                          : 'Internal web portal / operations tool',
+                    })}
+                    eventProps={{ location: 'case_study_cta', project: project.slug, intent: 'mockup' }}
                     className="inline-flex min-h-12 items-center border border-paper/40 px-5 text-sm font-semibold text-paper-light transition-colors hover:border-accent-light hover:text-accent-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent-light"
                   >
-                    Start a project
-                  </Link>
+                    Request a free mockup
+                  </TrackedLink>
                 </div>
               </div>
             </div>

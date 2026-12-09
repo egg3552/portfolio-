@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
+import { buildContactHref } from '@/lib/track';
 import BrandMark from './BrandMark';
+import TrackedLink from './TrackedLink';
 
 const links = [
   { href: '/services/', routePrefix: '/services', sectionId: 'services', label: 'Services' },
@@ -13,8 +15,9 @@ const links = [
   { href: '/guides/', routePrefix: '/guides', label: 'Guides' },
   { href: '/#pricing', sectionId: 'pricing', label: 'Pricing' },
   { href: '/#about', sectionId: 'about', label: 'Meet me' },
-  { href: '/#contact', sectionId: 'contact', label: 'Contact' },
 ];
+
+const mockupHref = buildContactHref({ intent: 'mockup' });
 
 export default function Navigation() {
   const pathname = usePathname();
@@ -56,7 +59,7 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ['hero', ...links.map((link) => link.sectionId).filter((id): id is string => Boolean(id))];
+    const sectionIds = ['hero', ...links.map((link) => link.sectionId).filter((id): id is string => Boolean(id)), 'contact'];
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter((s): s is HTMLElement => s !== null);
@@ -136,13 +139,13 @@ export default function Navigation() {
           setIsOpen(false);
         }
       }}
-      className={`page-gutter site-navigation relative z-50 isolate w-full border-b pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color,backdrop-filter] duration-300 lg:sticky lg:top-0 ${
+      className={`page-gutter site-navigation sticky top-0 z-50 isolate w-full border-b pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color,backdrop-filter] duration-300 ${
         isScrolled
-          ? 'border-line bg-paper lg:bg-paper/95 lg:backdrop-blur-md'
-          : 'border-line bg-paper lg:border-transparent lg:bg-transparent'
+          ? 'border-line bg-paper/95 backdrop-blur-md'
+          : 'border-line bg-paper lg:border-transparent lg:bg-paper/90'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-[8px] py-3 sm:py-4 lg:flex-wrap lg:gap-2">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 py-3 sm:py-4 lg:flex-wrap">
         <Link
           href="/"
           className="inline-flex min-h-11 items-center whitespace-nowrap text-base font-semibold tracking-[-0.025em] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-lg"
@@ -166,24 +169,35 @@ export default function Navigation() {
               </Link>
             );
           })}
-          <Link
-            href="/#contact"
+          <TrackedLink
+            href={mockupHref}
+            eventProps={{ location: 'nav_desktop', label: 'Get a free mockup', intent: 'mockup' }}
             className="inline-flex min-h-11 items-center border border-ink bg-ink px-4 text-sm font-semibold text-paper-light transition-colors hover:border-accent hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent xl:px-5"
           >
-            Start a project
-          </Link>
+            Get a free mockup
+          </TrackedLink>
         </div>
 
-        <button
-          ref={toggleButtonRef}
-          onClick={toggleMenu}
-          className="flex h-[44px] w-[44px] shrink-0 items-center justify-center text-ink transition-colors hover:bg-paper-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
-          aria-label={isOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-        >
-          {isOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <TrackedLink
+            href={mockupHref}
+            eventProps={{ location: 'nav_mobile_bar', label: 'Free mockup', intent: 'mockup' }}
+            onClick={closeMenu}
+            className="inline-flex min-h-11 items-center border border-ink bg-ink px-3.5 text-xs font-semibold text-paper-light transition-colors hover:border-accent hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4 sm:text-sm"
+          >
+            Free mockup
+          </TrackedLink>
+          <button
+            ref={toggleButtonRef}
+            onClick={toggleMenu}
+            className="flex h-[44px] w-[44px] shrink-0 items-center justify-center text-ink transition-colors hover:bg-paper-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+          >
+            {isOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+          </button>
+        </div>
 
         <div
           ref={menuRef}
@@ -208,13 +222,14 @@ export default function Navigation() {
                 </Link>
               );
             })}
-            <Link
-              href="/#contact"
+            <TrackedLink
+              href={mockupHref}
+              eventProps={{ location: 'nav_mobile_drawer', label: 'Request a free mockup', intent: 'mockup' }}
               className="mt-4 inline-flex min-h-12 w-full items-center justify-center border border-ink bg-ink px-6 text-base font-semibold text-paper-light transition-colors hover:border-accent hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-fit"
               onClick={closeMenu}
             >
-              Start a project
-            </Link>
+              Request a free mockup
+            </TrackedLink>
           </div>
         </div>
       </div>

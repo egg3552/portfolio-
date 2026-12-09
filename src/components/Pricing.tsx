@@ -1,6 +1,8 @@
 import { ArrowRight, Check, ChevronDown, CreditCard, Server, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { buildContactHref } from '@/lib/track';
+import TrackedLink from './TrackedLink';
 
 interface Product {
   number: string;
@@ -12,6 +14,9 @@ interface Product {
   headlineItems: string[];
   detailItems: string[];
   includedNote?: string;
+  prefillPkg: string;
+  prefillBudget: string;
+  ctaLabel: string;
 }
 
 interface OptionalService {
@@ -26,45 +31,51 @@ interface OptionalService {
 const products: Product[] = [
   {
     number: '01',
-    name: 'Starter business web app',
+    name: 'Starter internal web app',
     price: '£2,500',
     from: true,
     priceNote: 'Starting price · written scope required',
     suitableFor:
-      'For a secure customer portal, staff system, booking tracker, document portal or internal management dashboard.',
+      'For a secure customer portal, staff operations tool, booking tracker, document portal or internal management dashboard.',
     headlineItems: [
       'Secure login and password recovery',
-      'Up to two user roles',
-      'One bespoke dashboard',
+      'Up to two user roles (e.g. staff & customer)',
+      'One bespoke operations dashboard',
       'One principal business workflow',
-      'Database and administration controls',
+      'PostgreSQL database and admin controls',
     ],
     detailItems: [
-      'Responsive mobile and desktop design',
-      'A public marketing page',
-      'Tailored SEO for all public-facing pages',
-      'Secure search-engine blocking for private areas',
-      'Deployment and launch',
+      'Responsive desktop and mobile browser UI',
+      'Private search-engine blocking for logged-in areas',
+      'Tailored technical SEO for any public entry pages',
+      'Production deployment and launch',
       '30 days of post-launch bug-fix support',
-      'Complete ownership of the custom application code after final payment',
+      '100% ownership of the custom application code after final payment',
     ],
+    prefillPkg: 'Internal web portal / operations tool',
+    prefillBudget: '£2,500 – £5,000',
+    ctaLabel: 'Request mockup for Starter app',
   },
   {
     number: '02',
     name: 'iOS and Android apps',
     price: 'By quote',
-    priceNote: 'One platform or both',
-    suitableFor: 'For a customer app, a mobile companion to an existing service or a tool your team uses in the field.',
+    priceNote: 'One platform or both · free initial mockup',
+    suitableFor:
+      'For a customer mobile app, mobile companion to an existing business platform, or field-operations tool for staff on the move.',
     headlineItems: [
-      'A first release built around your users’ main tasks',
-      'Mobile screen design and backend integration',
-      'Test builds for the agreed platforms',
-      'App Store or Google Play submission support',
+      'First release focused on core daily tasks',
+      'Native-feel screen design and backend API sync',
+      'TestFlight & Google Play internal test builds',
+      'App Store & Google Play submission support',
     ],
     detailItems: [
-      'We agree supported devices, integrations and testing milestones before quoting.',
-      'Your written scope sets out the release plan, handover and ongoing support.',
+      'We agree supported devices, integrations and testing milestones in writing before work begins.',
+      'Your written scope covers store review preparation, handover and optional ongoing support.',
     ],
+    prefillPkg: 'Custom iOS or Android mobile app',
+    prefillBudget: '£5,000 – £10,000',
+    ctaLabel: 'Request mockup for mobile app',
   },
   {
     number: '03',
@@ -73,22 +84,24 @@ const products: Product[] = [
     from: true,
     priceNote: 'Starting price · written scope required',
     suitableFor:
-      'For products requiring broader functionality, deeper automation or more involved business processes.',
+      'For growing teams requiring multi-role workflows, billing automation, reporting or third-party API integrations.',
     headlineItems: [
-      'Multiple dashboards or user roles',
-      'Payments or subscriptions',
-      'Automated emails and notifications',
-      'External software or API integrations',
-      'Advanced reporting and workflows',
+      'Multiple dashboards and role-based permissions',
+      'Stripe payments, invoicing or subscriptions',
+      'Automated emails and status notifications',
+      'External CRM, ERP or API integrations',
+      'Custom reporting and approval workflows',
     ],
     detailItems: [
       'Document and file management',
       'Customer and staff management systems',
       'Responsive bespoke product design',
-      'Tailored SEO for public-facing pages',
-      'Deployment and launch',
-      'Complete ownership of the custom application code after final payment',
+      'Production deployment and launch',
+      '100% ownership of the custom application code after final payment',
     ],
+    prefillPkg: 'Internal web portal / operations tool',
+    prefillBudget: '£5,000 – £10,000',
+    ctaLabel: 'Request mockup for Expanded app',
   },
   {
     number: '04',
@@ -97,39 +110,42 @@ const products: Product[] = [
     from: true,
     priceNote: 'Individually quoted · written scope required',
     suitableFor:
-      'For substantial automation, many user types, complex integrations, high user volumes, sensitive information or extensive custom functionality.',
+      'For multi-department software, combined web + mobile suites, complex integrations, high volumes or sensitive operational data.',
     headlineItems: [
-      'Bespoke product architecture and design',
-      'Advanced roles, workflows and integrations',
-      'Responsive mobile and desktop delivery',
-      'Tailored SEO for public-facing pages',
-      'Deployment and launch',
+      'Bespoke system architecture and UX design',
+      'Web portal + iOS/Android shared backend',
+      'Advanced roles, audit logs and integrations',
+      'Automated testing and CI/CD deployment',
+      'Production infrastructure planning',
     ],
     detailItems: [
-      'Secure search-engine blocking for private areas',
-      'Infrastructure planned around the agreed usage and data requirements',
-      'Complete ownership of the custom platform code after final payment',
+      'Strict server-side access controls and private area protection',
+      'Infrastructure planned around agreed usage and data requirements',
+      '100% ownership of the custom platform code after final payment',
     ],
     includedNote:
       'Final scope, milestones, support and infrastructure are confirmed in writing before work begins.',
+    prefillPkg: 'Web + mobile app suite',
+    prefillBudget: '£10,000+',
+    ctaLabel: 'Scope a custom platform',
   },
 ];
 
 const optionalServices: OptionalService[] = [
   {
-    icon: <Server size={19} aria-hidden="true" />,
-    name: 'Managed website hosting',
-    price: '£19',
-    suffix: 'per month',
-    details: 'SSL certificate, routine backups, uptime monitoring and basic platform maintenance.',
-  },
-  {
     icon: <ShieldCheck size={19} aria-hidden="true" />,
-    name: 'Web application hosting',
+    name: 'Managed web application hosting',
     price: '£39',
     prefix: 'From',
     suffix: 'per month',
-    details: 'Final price depends on usage, storage, database requirements and infrastructure.',
+    details: 'SSL, automated backups, uptime monitoring and database upkeep. Final price depends on usage and infrastructure.',
+  },
+  {
+    icon: <Server size={19} aria-hidden="true" />,
+    name: 'Ongoing support & feature retainers',
+    price: 'By quote',
+    suffix: 'optional after launch',
+    details: 'Priority maintenance, OS/store updates and iterative feature releases — only if you want ongoing studio cover.',
   },
   {
     icon: <CreditCard size={19} aria-hidden="true" />,
@@ -137,7 +153,7 @@ const optionalServices: OptionalService[] = [
     price: '£25',
     suffix: 'per year for standard domains',
     details:
-      'Premium domains and unusual extensions are charged at registrar price plus a £10 annual management fee. Domains are registered in the client’s name and remain transferable.',
+      'Domains are registered in your business’s name and remain 100% transferable at any time.',
   },
 ];
 
@@ -155,27 +171,27 @@ export default function Pricing() {
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="page-gutter border-y border-line bg-paper py-20 sm:py-24 lg:py-32"
+      className="page-gutter border-b border-line bg-paper py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
         <header className="grid gap-8 border-b border-ink pb-10 sm:pb-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-            <p className="section-label text-accent">M.A. Studio pricing</p>
+            <p className="section-label text-accent">Transparent investment</p>
           </div>
           <div className="lg:col-span-8">
             <h2
               id="pricing-heading"
               className="max-w-4xl text-4xl font-semibold leading-[1.04] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl"
             >
-              What will your app cost?
+              Fixed-scope software pricing.
             </h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted">
-              Web apps start at £2,500. For iOS and Android, we quote around the devices, features and backend your first release needs. Want an interactive ballpark?{' '}
+              Custom web software starts at £2,500 (~$3,200 USD), billed against written milestones — never open-ended agency retainers. Start with a free concept mockup, or{' '}
               <Link
                 href="/tools/app-cost-calculator/"
                 className="font-semibold text-ink underline underline-offset-4 transition-colors hover:text-accent"
               >
-                Try the UK App Cost Calculator
+                estimate your build in the App Cost Calculator
               </Link>
               .
             </p>
@@ -190,7 +206,7 @@ export default function Pricing() {
                 index % 2 === 0 ? 'lg:border-r lg:pl-0' : 'lg:pr-0'
               } ${index > 1 ? 'lg:border-b-0' : ''}`}
             >
-              <p className="section-label text-accent">Product {product.number}</p>
+              <p className="section-label text-accent">Tier {product.number}</p>
               <h3 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-[-0.035em] text-ink sm:text-4xl">
                 {product.name}
               </h3>
@@ -226,26 +242,44 @@ export default function Pricing() {
                   <p className="mb-5 border-l-2 border-accent pl-4 text-sm leading-6 text-muted">{product.includedNote}</p>
                 )}
               </details>
-              <Link
-                href="/#contact"
-                aria-label={`Discuss this package: ${product.name}`}
+              <TrackedLink
+                href={buildContactHref({
+                  intent: 'mockup',
+                  pkg: product.prefillPkg,
+                  budget: product.prefillBudget,
+                })}
+                eventProps={{
+                  location: 'pricing_card',
+                  label: product.ctaLabel,
+                  tier: product.name,
+                  intent: 'mockup',
+                }}
+                aria-label={`${product.ctaLabel}: ${product.name}`}
                 className="mt-6 inline-flex min-h-12 items-center justify-center gap-3 bg-ink px-5 py-3 text-sm font-semibold text-paper-light transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
-                Discuss this package
+                {product.ctaLabel}
                 <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
-              </Link>
+              </TrackedLink>
             </article>
           ))}
         </div>
 
         <section aria-labelledby="optional-services-heading" className="grid gap-8 border-b border-line py-12 lg:grid-cols-12 lg:gap-10 lg:py-16">
           <div className="lg:col-span-4">
-            <p className="section-label text-accent">Optional services</p>
+            <p className="section-label text-accent">Optional infrastructure</p>
             <h3 id="optional-services-heading" className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-ink">
-              Flexible infrastructure
+              Zero platform lock-in
             </h3>
             <p className="mt-4 max-w-sm text-sm leading-6 text-muted">
-              For a standalone website, see the <Link className="underline underline-offset-4" href="/services/bespoke-websites/">£500 business website package</Link>. Hosting and domain management are optional. Your website, application and domain remain transferable.
+              Unsure which tier fits? Start with a{' '}
+              <TrackedLink
+                href={buildContactHref({ intent: 'mockup' })}
+                eventProps={{ location: 'pricing_optional_link', label: 'free concept mockup', intent: 'mockup' }}
+                className="font-semibold text-ink underline underline-offset-4 hover:text-accent"
+              >
+                free concept mockup
+              </TrackedLink>{' '}
+              and written scope before committing. Hosting and support remain completely optional.
             </p>
           </div>
           <div className="divide-y divide-line border-y border-line lg:col-span-8">
@@ -270,26 +304,26 @@ export default function Pricing() {
 
         <details className="group border-b border-ink">
           <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-5 py-4 text-base font-semibold text-ink marker:content-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-            Payment terms, ownership and support boundaries
+            Payment milestones, code ownership and NDA terms
             <ChevronDown size={18} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
           <div className="grid gap-8 pb-10 pt-2 md:grid-cols-2">
             <section>
               <h3 className="section-label text-accent">Payment stages</h3>
               <p className="mt-4 text-sm leading-6 text-muted">
-                Websites: 50% deposit before work begins, then 50% before launch and code handover.
+                Web &amp; mobile applications: 50% deposit once you approve the written scope, 25% after approving the working staging/TestFlight build, then 25% before launch and full code handover.
               </p>
               <p className="mt-3 text-sm leading-6 text-muted">
-                Web applications: 50% deposit before work begins, 25% after approval of the working demonstration, then 25% before launch and code handover.
+                Mutual NDAs are gladly signed before reviewing internal workflows or proprietary operational data.
               </p>
             </section>
             <section>
-              <h3 className="section-label text-accent">Every project</h3>
+              <h3 className="section-label text-accent">Every build includes</h3>
               <ul className="mt-2">
-                <Inclusion>Tailored SEO for public-facing pages</Inclusion>
-                <Inclusion>Bespoke design and development for the agreed scope</Inclusion>
-                <Inclusion>Custom-code ownership after final payment</Inclusion>
-                <Inclusion>Optional hosting, with no platform lock-in</Inclusion>
+                <Inclusion>Free initial concept mockup and written scope before deposit</Inclusion>
+                <Inclusion>Bespoke design and engineering for the agreed workflow</Inclusion>
+                <Inclusion>100% custom-code ownership after final payment</Inclusion>
+                <Inclusion>Optional hosting, with zero proprietary lock-in</Inclusion>
               </ul>
             </section>
           </div>

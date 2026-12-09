@@ -5,7 +5,7 @@
 html {
   --navigation-height: calc(4.25rem + 1px + env(safe-area-inset-top, 0px));
   scroll-behavior: smooth;
-  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+  scroll-padding-top: calc(var(--navigation-height) + 0.75rem);
   background: #f3f0e7;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -35,16 +35,18 @@ h1, h2, h3, h4 {
   min-width: 0;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(28, 28, 25, 0.09) 0.55px, transparent 0.7px);
-  background-size: 4px 4px;
-  opacity: 0.32;
-  mix-blend-mode: multiply;
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(28, 28, 25, 0.09) 0.55px, transparent 0.7px);
+    background-size: 4px 4px;
+    opacity: 0.32;
+    mix-blend-mode: multiply;
+  }
 }
 
 .skip-link {

@@ -5,9 +5,11 @@ import { notFound } from 'next/navigation';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import Navigation from '@/components/Navigation';
+import TrackedLink from '@/components/TrackedLink';
 import { getGuide, guides } from '@/data/guides';
 import { getProject, projects } from '@/data/projects';
 import { getService, services } from '@/data/services';
+import { buildContactHref } from '@/lib/track';
 import {
   OG_IMAGE,
   ORGANIZATION_ID,
@@ -242,7 +244,7 @@ export default async function GuideDetailPage({
                       <li key={section.id} className="border-b border-line">
                         <a
                           href={`#${section.id}`}
-                          className="flex items-baseline gap-3 py-3 text-sm leading-6 text-muted transition-colors hover:text-accent"
+                          className="flex min-h-11 items-center gap-3 py-2.5 text-sm leading-6 text-muted transition-colors hover:text-accent"
                         >
                           <span className="font-mono text-xs text-accent">
                             {String(index + 1).padStart(2, '0')}
@@ -254,7 +256,7 @@ export default async function GuideDetailPage({
                     <li className="border-b border-line">
                       <a
                         href="#guide-faq"
-                        className="flex items-baseline gap-3 py-3 text-sm leading-6 text-muted transition-colors hover:text-accent"
+                        className="flex min-h-11 items-center gap-3 py-2.5 text-sm leading-6 text-muted transition-colors hover:text-accent"
                       >
                         <span className="font-mono text-xs text-accent">
                           {String(guide.sections.length + 1).padStart(2, '0')}
@@ -390,6 +392,19 @@ export default async function GuideDetailPage({
                 >
                   See how M.A. Studio scopes and builds this work.
                 </h2>
+                <p className="mt-4 text-sm leading-6 text-paper/70">
+                  Planning internal software or a custom mobile app? Request a free concept mockup and fixed-price written scope.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <TrackedLink
+                    href={buildContactHref({ intent: 'mockup' })}
+                    eventProps={{ location: 'guide_bottom_cta', guide: guide.slug, intent: 'mockup' }}
+                    className="inline-flex min-h-12 items-center gap-2 bg-paper px-5 text-sm font-semibold text-ink transition-colors hover:bg-accent-light"
+                  >
+                    Request a free mockup
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </TrackedLink>
+                </div>
               </div>
               <div className="grid gap-10 lg:col-span-8 sm:grid-cols-2">
                 <div>

@@ -5,9 +5,11 @@ import { notFound } from 'next/navigation';
 import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import Navigation from '@/components/Navigation';
+import TrackedLink from '@/components/TrackedLink';
 import { getGuide, guides } from '@/data/guides';
 import { getProject, projects } from '@/data/projects';
 import { getService, services } from '@/data/services';
+import { buildContactHref } from '@/lib/track';
 import {
   OG_IMAGE,
   ORGANIZATION_ID,
@@ -205,13 +207,20 @@ export default async function ServiceDetailPage({
                   {service.introduction}
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <Link
-                    href="/#contact"
+                  <TrackedLink
+                    href={buildContactHref({
+                      intent: 'mockup',
+                      pkg:
+                        service.slug === 'ios-app-development' || service.slug === 'android-app-development'
+                          ? 'Custom iOS or Android mobile app'
+                          : 'Internal web portal / operations tool',
+                    })}
+                    eventProps={{ location: 'service_hero', service: service.slug, intent: 'mockup' }}
                     className="inline-flex min-h-12 items-center gap-2 bg-ink px-6 text-sm font-semibold text-paper-light transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                   >
-                    Start a project
+                    Request a free mockup
                     <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
+                  </TrackedLink>
                   <Link
                     href="/services/"
                     className="inline-flex min-h-12 items-center gap-2 border border-ink px-5 text-sm font-semibold text-ink transition-colors hover:bg-paper-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
@@ -392,13 +401,20 @@ export default async function ServiceDetailPage({
                     </Link>
                   </>
                 )}
-                <Link
-                  href="/#contact"
+                <TrackedLink
+                  href={buildContactHref({
+                    intent: 'mockup',
+                    pkg:
+                      service.slug === 'ios-app-development' || service.slug === 'android-app-development'
+                        ? 'Custom iOS or Android mobile app'
+                        : 'Internal web portal / operations tool',
+                  })}
+                  eventProps={{ location: 'service_investment', service: service.slug, intent: 'mockup' }}
                   className="inline-flex min-h-12 items-center gap-2 bg-ink px-6 text-sm font-semibold text-paper-light transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                 >
-                  Discuss a project
+                  Request a free mockup
                   <ArrowRight size={16} aria-hidden="true" />
-                </Link>
+                </TrackedLink>
               </div>
             </div>
           </div>
@@ -444,7 +460,7 @@ export default async function ServiceDetailPage({
                     <li key={rel.slug} className="border-b border-line pb-4 last:border-b-0">
                       <Link
                         href={`/services/${rel.slug}/`}
-                        className="inline-flex items-center gap-2 text-base font-semibold text-ink transition-colors hover:text-accent"
+                        className="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-ink transition-colors hover:text-accent"
                       >
                         {rel.shortTitle}
                         <ArrowRight size={15} aria-hidden="true" />
@@ -461,7 +477,7 @@ export default async function ServiceDetailPage({
                     <li key={guide.slug} className="border-b border-line pb-4 last:border-b-0">
                       <Link
                         href={`/guides/${guide.slug}/`}
-                        className="inline-flex items-center gap-2 text-base font-semibold text-ink transition-colors hover:text-accent"
+                        className="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-ink transition-colors hover:text-accent"
                       >
                         {guide.title}
                         <ArrowRight size={15} aria-hidden="true" />
