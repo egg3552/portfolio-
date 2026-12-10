@@ -11,8 +11,8 @@ const enquiryHref =
 
 const guarantees = [
   'Direct founder reply within 1 business day',
-  'Free concept mockup & written fixed-price scope',
-  'Mutual NDA signed on request before sharing internal data',
+  'Free concept mockup & fixed-price written scope',
+  'Mutual NDA available before sharing internal data',
   'Serving established SMBs across the UK, US, Canada & Australia',
 ];
 
@@ -31,16 +31,16 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="page-gutter border-y border-line bg-paper-deep py-20 sm:py-24 lg:py-28">
+    <section id="contact" className="page-gutter border-y border-line bg-paper-deep py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <p className="section-label text-accent">Start with zero risk</p>
-            <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">
-              Tell me what your team or customers need to do. You speak directly with Matthew Alden — never an account manager or sales script.
+            <p className="mt-4 max-w-sm text-base leading-relaxed text-muted">
+              Tell me what your team or customers need to do. You speak directly with Matthew Alden — never an account manager.
             </p>
 
-            <ul className="mt-8 space-y-3 border-t border-line pt-6">
+            <ul className="mt-6 space-y-2.5 border-t border-line pt-5">
               {guarantees.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-ink">
                   <Check size={16} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
@@ -55,7 +55,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('booking_call_click', { location: 'contact_sidebar' })}
-                className="mt-7 inline-flex min-h-12 items-center gap-2 border border-ink bg-paper-light px-5 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper-light"
+                className="mt-6 inline-flex min-h-11 items-center gap-2 border border-ink bg-paper-light px-5 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper-light"
               >
                 <Calendar size={16} aria-hidden="true" />
                 Book a 15-min intro call
@@ -65,13 +65,13 @@ export default function Contact() {
           </div>
 
           <div className="lg:col-span-8">
-            <h2 className="text-4xl font-semibold leading-[1.03] tracking-[-0.05em] text-ink sm:text-5xl lg:text-6xl">
+            <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-4xl lg:text-5xl">
               Request a free concept mockup or fixed-price scope.
             </h2>
 
             <EnquiryForm />
 
-            <div className="mt-8 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
                 <span>Prefer direct email?</span>
                 <a

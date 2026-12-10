@@ -20,23 +20,23 @@ export default function Projects() {
     .filter((project): project is (typeof projects)[number] => Boolean(project));
 
   return (
-    <section id="projects" className="page-gutter bg-paper py-20 sm:py-24 lg:py-28">
+    <section id="projects" className="page-gutter bg-paper py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl">
-        <header className="grid gap-8 border-b border-line pb-10 sm:pb-12 lg:grid-cols-12 lg:gap-10">
+        <header className="grid gap-6 border-b border-line pb-8 sm:pb-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <p className="section-label text-accent">Shipped products &amp; demos</p>
           </div>
           <div className="lg:col-span-8">
-            <h2 className="text-4xl font-semibold tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
+            <h2 className="text-4xl font-semibold tracking-[-0.045em] text-ink sm:text-5xl">
               Live software and mobile apps you can test today
             </h2>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-              Inspect a live commercial field-dispatch console, two published Apple App Store apps, a subscription SaaS platform, an open-source StoreVet CLI and a full-stack booking portal.
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+              Commercial dispatch, two App Store apps, a live SaaS product, an open-source StoreVet CLI and a full-stack booking portal.
             </p>
           </div>
         </header>
 
-        <div className="grid gap-x-8 gap-y-14 pt-10 sm:gap-y-16 sm:pt-14 lg:grid-cols-2 lg:gap-y-20">
+        <div className="grid gap-x-8 gap-y-12 pt-10 lg:grid-cols-2 lg:gap-y-14">
           {featuredProjects.map((project, index) => (
             <article key={project.slug} className="group">
               <Link
@@ -84,31 +84,33 @@ export default function Projects() {
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
                     />
                   )}
-                  <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-ink/70 to-transparent p-5 text-white sm:p-6">
+                  <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-ink/70 to-transparent p-4 text-white sm:p-5">
                     <span className="section-label text-white">Live 0{index + 1}</span>
-                    <span className="flex h-10 w-10 items-center justify-center border border-white/70 bg-ink/30 backdrop-blur-sm transition-colors group-hover:border-accent group-hover:bg-accent">
-                      <ArrowRight size={18} aria-hidden="true" />
+                    <span className="flex h-9 w-9 items-center justify-center border border-white/70 bg-ink/30 backdrop-blur-sm transition-colors group-hover:border-accent group-hover:bg-accent">
+                      <ArrowRight size={16} aria-hidden="true" />
                     </span>
                   </div>
                 </div>
               </Link>
 
-              <div className="mt-5 border-t border-line pt-5">
-                <p className="section-label text-accent">{project.contextLabel}</p>
-                <h3 className="mt-3 text-3xl font-semibold leading-tight tracking-[-0.04em] text-ink sm:text-4xl">
+              <div className="mt-4 border-t border-line pt-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="section-label text-accent">{project.contextLabel}</p>
+                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-muted">
+                    {project.tags.join(' · ')}
+                  </p>
+                </div>
+                <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.035em] text-ink sm:text-3xl">
                   {project.title}
                 </h3>
-                <p className="mt-4 max-w-xl text-sm leading-6 text-muted">{project.summary}</p>
-                <p className="mt-5 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
-                  {project.tags.join(' · ')}
-                </p>
+                <p className="mt-2.5 line-clamp-2 max-w-xl text-sm leading-6 text-muted">{project.summary}</p>
 
-                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
                   <Link
                     href={`/work/${project.slug}/`}
                     className="inline-flex min-h-11 items-center gap-2 border-b border-ink text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                   >
-                    Read case study
+                    Case study
                     <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                   <a
@@ -128,27 +130,22 @@ export default function Projects() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
-          <p className="text-sm leading-6 text-muted">
-            Want to see every product and sector case study? Browse all {projects.length} live case studies on the Work index.
-          </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link
-              href="/work/"
-              className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 border-b border-line text-sm font-semibold text-muted transition-colors hover:border-accent hover:text-accent"
-            >
-              All {projects.length} case studies
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-            <TrackedLink
-              href={buildContactHref({ intent: 'mockup' })}
-              eventProps={{ location: 'projects_footer', label: 'Request a free mockup', intent: 'mockup' }}
-              className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 bg-ink px-5 text-sm font-semibold text-paper-light transition-colors hover:bg-accent"
-            >
-              Request a free mockup
-              <ArrowRight size={15} aria-hidden="true" />
-            </TrackedLink>
-          </div>
+        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-line pt-7 sm:flex-row sm:items-center">
+          <Link
+            href="/work/"
+            className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 border-b border-line text-sm font-semibold text-muted transition-colors hover:border-accent hover:text-accent"
+          >
+            View all {projects.length} case studies
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+          <TrackedLink
+            href={buildContactHref({ intent: 'mockup' })}
+            eventProps={{ location: 'projects_footer', label: 'Request a free mockup', intent: 'mockup' }}
+            className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 bg-ink px-5 text-sm font-semibold text-paper-light transition-colors hover:bg-accent"
+          >
+            Request a free mockup
+            <ArrowRight size={15} aria-hidden="true" />
+          </TrackedLink>
         </div>
       </div>
     </section>
