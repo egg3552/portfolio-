@@ -142,7 +142,7 @@ export const solutions: SolutionPage[] = [
     startingPriceGbp: 2500,
     serviceSlug: 'web-app-development',
     serviceLabel: 'Custom web application development',
-    proofSlugs: ['fieldflow-property-care'],
+    proofSlugs: ['meridian-fieldops', 'fieldflow-property-care'],
     guideSlugs: [
       'bespoke-booking-system-vs-off-the-shelf-saas',
       'custom-internal-software-vs-spreadsheets',
@@ -457,7 +457,7 @@ export const solutions: SolutionPage[] = [
     startingPriceGbp: 2500,
     serviceSlug: 'web-app-development',
     serviceLabel: 'Custom web application development',
-    proofSlugs: ['fieldflow-property-care', 'soundsgood-travel'],
+    proofSlugs: ['meridian-fieldops', 'fieldflow-property-care', 'soundsgood-travel'],
     guideSlugs: [
       'custom-internal-software-vs-spreadsheets',
       'bespoke-booking-system-vs-off-the-shelf-saas',
@@ -529,7 +529,7 @@ export const solutions: SolutionPage[] = [
     startingPriceGbp: 2500,
     serviceSlug: 'web-app-development',
     serviceLabel: 'Custom web application development',
-    proofSlugs: ['fieldflow-property-care'],
+    proofSlugs: ['meridian-fieldops', 'fieldflow-property-care'],
     guideSlugs: [
       'bespoke-booking-system-vs-off-the-shelf-saas',
       'custom-internal-software-vs-spreadsheets',

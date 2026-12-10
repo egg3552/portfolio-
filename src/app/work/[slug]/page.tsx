@@ -156,7 +156,17 @@ export default async function ProjectCaseStudy({
               url: project.live,
               creator: { '@id': PERSON_ID },
             }
-          : null;
+          : project.slug === 'meridian-fieldops'
+            ? {
+                '@type': 'WebApplication',
+                '@id': `${pageUrl}#app`,
+                name: project.title,
+                applicationCategory: 'BusinessApplication',
+                operatingSystem: 'All',
+                url: project.live,
+                creator: { '@id': PERSON_ID },
+              }
+            : null;
 
   const caseStudyJsonLd = {
     '@context': 'https://schema.org',

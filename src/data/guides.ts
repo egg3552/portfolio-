@@ -944,7 +944,7 @@ export const guides: Guide[] = [
       },
     ],
     relatedServiceSlugs: ['web-app-development', 'ios-app-development', 'android-app-development'],
-    relatedProjectSlugs: ['fieldflow-property-care', 'soundsgood', 'soundsgood-travel'],
+    relatedProjectSlugs: ['meridian-fieldops', 'fieldflow-property-care', 'soundsgood'],
   },
   {
     slug: 'bespoke-booking-system-vs-off-the-shelf-saas',

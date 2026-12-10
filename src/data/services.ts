@@ -128,7 +128,7 @@ export const services: ServicePage[] = [
         },
       ],
     },
-    proofSlugs: ['fieldflow-property-care', 'soundsgood'],
+    proofSlugs: ['meridian-fieldops', 'fieldflow-property-care', 'soundsgood'],
     investmentLabel: 'From £2,500',
     investmentDescription:
       'Starter applications begin at £2,500. Expanded applications begin at £5,000 and complex platforms at £10,000, with every final price tied to a written scope.',

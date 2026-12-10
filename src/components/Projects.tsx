@@ -5,7 +5,14 @@ import { projects } from '@/data/projects';
 import { buildContactHref } from '@/lib/track';
 import TrackedLink from './TrackedLink';
 
-const flagshipSlugs = ['soundsgood-travel', 'frostoji', 'soundsgood', 'storevet'];
+const flagshipSlugs = [
+  'meridian-fieldops',
+  'soundsgood-travel',
+  'frostoji',
+  'soundsgood',
+  'storevet',
+  'fieldflow-property-care',
+];
 
 export default function Projects() {
   const featuredProjects = flagshipSlugs
@@ -17,14 +24,14 @@ export default function Projects() {
       <div className="mx-auto max-w-7xl">
         <header className="grid gap-8 border-b border-line pb-10 sm:pb-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-            <p className="section-label text-accent">Shipped products</p>
+            <p className="section-label text-accent">Shipped products &amp; demos</p>
           </div>
           <div className="lg:col-span-8">
             <h2 className="text-4xl font-semibold tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
-              Live apps and software you can inspect today
+              Live software and mobile apps you can test today
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-              Every project below is live in production — two published Apple App Store apps, a subscription web SaaS platform, and an open-source App Store &amp; Google Play preflight CLI.
+              Inspect a live commercial field-dispatch console, two published Apple App Store apps, a subscription SaaS platform, an open-source StoreVet CLI and a full-stack booking portal.
             </p>
           </div>
         </header>
@@ -78,7 +85,7 @@ export default function Projects() {
                     />
                   )}
                   <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-ink/70 to-transparent p-5 text-white sm:p-6">
-                    <span className="section-label text-white">Shipped 0{index + 1}</span>
+                    <span className="section-label text-white">Live 0{index + 1}</span>
                     <span className="flex h-10 w-10 items-center justify-center border border-white/70 bg-ink/30 backdrop-blur-sm transition-colors group-hover:border-accent group-hover:bg-accent">
                       <ArrowRight size={18} aria-hidden="true" />
                     </span>
@@ -123,14 +130,7 @@ export default function Projects() {
 
         <div className="mt-14 flex flex-col justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
           <p className="text-sm leading-6 text-muted">
-            Also inspect the{' '}
-            <Link
-              href="/work/fieldflow-property-care/"
-              className="font-semibold text-ink underline underline-offset-4 hover:text-accent"
-            >
-              FieldFlow customer &amp; admin portal demo
-            </Link>{' '}
-            or browse all {projects.length} case studies.
+            Want to see every product and sector case study? Browse all {projects.length} live case studies on the Work index.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link

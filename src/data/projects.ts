@@ -32,6 +32,51 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'meridian-fieldops',
+    title: 'Meridian FieldOps',
+    seoTitle: 'Meridian FieldOps Dispatch App Case Study',
+    seoDescription:
+      'Commercial HVAC & facilities dispatch web app demo — Admin Dispatcher queues, Field Technician mobile checklists, photo uploads and digital sign-off.',
+    contextLabel: 'Interactive operations demo',
+    category: 'app',
+    summary:
+      'A commercial HVAC and facilities dispatch web application pairing an Admin Dispatcher console (status queues, SLA KPIs, inline technician assignment, table/board views) with a mobile Field Technician workflow for check-ins, checklists, photo capture and digital client sign-off.',
+    tags: ['Internal Software', 'Field Dispatch', 'Dual-Role Web App'],
+    live: 'https://meridian-fieldops.vercel.app/',
+    liveLabel: 'Try live interactive demo',
+    desktopImage: '/projects/meridian-fieldops-desktop.webp',
+    desktopWidth: 1440,
+    desktopHeight: 900,
+    desktopCaption: 'Admin Dispatcher console',
+    mobileImage: '/projects/meridian-fieldops-mobile.webp',
+    mobileWidth: 390,
+    mobileHeight: 844,
+    mobileCaption: 'Field Technician mobile job view',
+    context:
+      'An interactive portfolio demonstration modelled on a commercial HVAC and facilities dispatch team managing urgent mechanical alarms and planned preventative maintenance across multiple client sites. Seed work orders and technicians are illustrative and can be reset at any time.',
+    role: 'End-to-end product architecture, dual-role UX design (desktop dispatch + mobile field workflows), interactive state management and Vercel deployment.',
+    problem:
+      'Commercial maintenance and field-service SMBs often coordinate urgent work orders across disconnected spreadsheets, phone calls and WhatsApp threads — leaving dispatchers blind to SLA risk and technicians without structured checklists or signed completion records.',
+    functionality: [
+      'Instant dual-role switcher between Admin Dispatcher console and Field Technician mobile route view',
+      'Live status queues (Unassigned, Scheduled, En Route, On Site, Completed) and technician availability roster',
+      'Real-time KPI strip tracking Open Jobs, Urgent counts, Unassigned dispatch needs, Completed Today and On-Time SLA rate',
+      'Searchable work-order table and Kanban board views with priority filters, inline technician assignment and New Job creation',
+      'Mobile Field Technician workflow with Travel → On Site → Complete progression, equipment asset IDs and interactive step checklists',
+      'Field photo upload/capture, resolution notes and on-screen digital client signature sign-off synced back to the dispatcher table',
+    ],
+    decisions: [
+      'Built both the office dispatcher console and the technician mobile route inside one unified interface so operations directors can test the complete dispatch-to-sign-off loop in seconds.',
+      'Structured work orders around real commercial HVAC metadata (equipment asset codes, SLA windows, priority tiers and step-by-step checklists) rather than generic to-do lists.',
+      'Added a one-click Reset data control so prospective clients can assign technicians, complete checklists and capture signatures freely without leaving broken demo state.',
+    ],
+    outcome:
+      'A live, interactive operations demonstration deployed on Vercel showing how M.A. Studio designs and engineers bespoke dispatch portals and field-service workflows without recurring per-seat SaaS fees. It is a functional product demonstration using seed data, not a claim of commercial client metrics.',
+    serviceSlug: 'web-app-development',
+    serviceLabel: 'Custom web application development',
+    updatedAt: '2026-12-10',
+  },
+  {
     slug: 'frostoji',
     title: 'Frostoji Kaomoji Keyboard',
     seoTitle: 'Frostoji iOS Kaomoji Keyboard App Case Study',
